@@ -1,22 +1,19 @@
 'use strict';
-
 const admin = require('firebase-admin');
 const crypto = require('crypto');
-
 const ALLOWED_ORIGINS = new Set([
     'https://creatorweb.cc',
     'https://www.creatorweb.cc'
 ]);
-
 const ALLOWED_COLLECTIONS = new Set([
     'richieste_preventivo',
     'utenti_dashboard',
     'richieste_supporto',
     'stato del servizio',
     'preventivi_emessi',
-    'comunicazioni'
+    'comunicazioni',
+    'codici_promozionali'
 ]);
-
 const USER_FIELDS = new Set([
     'email',
     'nome',
@@ -35,7 +32,6 @@ const USER_FIELDS = new Set([
     'budget_ref',
     'scadenza_dominio'
 ]);
-
 const STATUS_VALUES = new Set([
     'pieno',
     'problemi tecnici',
@@ -43,7 +39,6 @@ const STATUS_VALUES = new Set([
     'servizio in pausa per festività',
     'manutenzione'
 ]);
-
 const MANDATORY_EMAIL_URLS = [
     'https://creatorweb.cc',
     'https://creatorweb.cc/dashboard',
@@ -51,24 +46,19 @@ const MANDATORY_EMAIL_URLS = [
     'https://creatorweb.cc/termini',
     'https://creatorweb.cc/privacy'
 ];
-
 const MANDATORY_NON_MARKETING_TEXT = 'questa email non è a scopo di marketing';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 function httpError(status, message) {
     const err = new Error(message);
     err.status = status;
     return err;
 }
-
 function initFirebase() {
     if (admin.apps.length) return;
-
     const rawServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_WORK;
     if (!rawServiceAccount) {
         throw new Error('Missing FIREBASE_SERVICE_ACCOUNT_WORK');
     }
-
     let serviceAccount;
     try {
         serviceAccount = typeof rawServiceAccount === 'string'
@@ -77,53 +67,42 @@ function initFirebase() {
     } catch {
         throw new Error('FIREBASE_SERVICE_ACCOUNT_WORK non contiene un JSON valido');
     }
-
     admin.initializeApp({
         credential: admin.credential.cert(serviceAccount)
     });
 }
-
 initFirebase();
-
 const db = admin.firestore();
 const rateLimits = new Map();
-
 function setCors(req, res) {
     const origin = req.headers.origin;
     if (!origin || ALLOWED_ORIGINS.has(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin || 'https://www.creatorweb.cc');
     }
-
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('Vary', 'Origin');
     res.setHeader('Cache-Control', 'no-store, max-age=0');
 }
-
 function sendJson(res, status, body) {
     return res.status(status).json(body);
 }
-
 function checkRateLimit(req) {
     const forwarded = req.headers['x-forwarded-for'];
     const ip = (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '')
         || req.socket?.remoteAddress
         || 'unknown';
-
     const now = Date.now();
     const windowMs = 60_000;
     const maxRequests = 100;
     const current = rateLimits.get(ip) || { count: 0, startedAt: now };
-
     if (now - current.startedAt >= windowMs) {
         current.count = 0;
         current.startedAt = now;
     }
-
     current.count += 1;
     rateLimits.set(ip, current);
-
     if (rateLimits.size > 5000) {
         for (const [key, value] of rateLimits.entries()) {
             if (now - value.startedAt >= windowMs) {
@@ -131,19 +110,15 @@ function checkRateLimit(req) {
             }
         }
     }
-
     return current.count > maxRequests;
 }
-
 function cleanString(value, maxLength = 5000) {
     if (typeof value !== 'string') return '';
     return value.trim().slice(0, maxLength);
 }
-
 function isValidEmail(email) {
     return typeof email === 'string' && email.length <= 254 && EMAIL_REGEX.test(email);
 }
-
 function validDocumentId(value) {
     return typeof value === 'string'
         && value.trim().length > 0
@@ -151,7 +126,6 @@ function validDocumentId(value) {
         && !value.includes('/')
         && value.trim() === value;
 }
-
 function escapeHtml(text) {
     return String(text || '')
         .replace(/&/g, '&amp;')
@@ -160,24 +134,19 @@ function escapeHtml(text) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
-
 function buildFallbackEmailHtml({ standardText, extraText, rawHtml }) {
     const trimmedHtml = cleanString(rawHtml, 100_000);
     if (trimmedHtml) return trimmedHtml;
-
     const parts = [standardText, extraText]
         .map(part => cleanString(part, 5000))
         .filter(Boolean)
         .map(part => `<p style="margin:0 0 12px;line-height:1.5;">${escapeHtml(part).replace(/\n/g, '<br>')}</p>`);
-
     return parts.join('\n');
 }
-
 function ensureRequiredEmailFooter(html) {
     let output = String(html || '');
     const missingLinks = MANDATORY_EMAIL_URLS.filter(url => !output.includes(url));
     const missingNotice = !output.toLowerCase().includes(MANDATORY_NON_MARKETING_TEXT);
-
     if (missingLinks.length > 0 || missingNotice) {
         const linksBlock = missingLinks
             .map(url => `<a href="${url}" style="margin-right:10px;">${url}</a>`)
@@ -187,57 +156,45 @@ function ensureRequiredEmailFooter(html) {
             : '';
         output += `<div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;">${linksBlock}${noticeBlock}</div>`;
     }
-
     return output;
 }
-
 function normalizeCommunicationLinks(value) {
     if (value === undefined || value === null) return [];
-
     if (!Array.isArray(value) || value.length > 3) {
         throw httpError(400, 'Puoi associare al massimo 3 link a una comunicazione.');
     }
-
     const links = [];
     for (const item of value) {
         if (!item || typeof item !== 'object' || Array.isArray(item)) {
             throw httpError(400, 'Uno dei link inseriti non è valido.');
         }
-
         const url = cleanString(item.url, 1000);
         if (!url) continue;
-
         let parsedUrl;
         try {
             parsedUrl = new URL(url);
         } catch {
             throw httpError(400, 'Uno dei link inseriti non è un indirizzo valido.');
         }
-
         if (parsedUrl.protocol !== 'https:') {
             throw httpError(400, 'I link devono iniziare con https://.');
         }
-
         links.push({
             label: cleanString(item.label, 80) || 'Apri link',
             url: parsedUrl.toString()
         });
     }
-
     return links;
 }
-
 function isValidDateOnly(value) {
     if (value === '') return true;
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-
     const [year, month, day] = value.split('-').map(Number);
     const date = new Date(Date.UTC(year, month - 1, day));
     return date.getUTCFullYear() === year
         && date.getUTCMonth() === month - 1
         && date.getUTCDate() === day;
 }
-
 function serializeData(value) {
     if (value === null || value === undefined) return value;
     if (typeof value.toDate === 'function') return value.toDate().toISOString();
@@ -252,11 +209,9 @@ function serializeData(value) {
     }
     return value;
 }
-
 function redactSensitiveFields(value) {
     if (Array.isArray(value)) return value.map(redactSensitiveFields);
     if (!value || typeof value !== 'object') return value;
-
     const result = {};
     for (const [key, child] of Object.entries(value)) {
         if (['password', 'passwordHash', 'codici_sicurezza_hash'].includes(key)) continue;
@@ -264,51 +219,41 @@ function redactSensitiveFields(value) {
     }
     return result;
 }
-
 async function verifyAdmin(req) {
     const header = req.headers.authorization || '';
     const match = header.match(/^Bearer\s+(.+)$/i);
     if (!match) {
         throw httpError(401, 'Autenticazione richiesta. Effettua nuovamente l’accesso.');
     }
-
     const allowedUids = (process.env.ADMIN_UIDS || '')
         .split(',')
         .map(uid => uid.trim())
         .filter(Boolean);
-
     if (allowedUids.length === 0) {
         throw httpError(503, 'Configurazione amministratore mancante sul server.');
     }
-
     let decoded;
     try {
         decoded = await admin.auth().verifyIdToken(match[1], true);
     } catch {
         throw httpError(401, 'Sessione non valida o scaduta.');
     }
-
     if (!allowedUids.includes(decoded.uid)) {
         throw httpError(403, 'Non hai i permessi per accedere al pannello amministrativo.');
     }
-
     return decoded;
 }
-
 async function getUserProfileOrThrow(userId) {
     if (!validDocumentId(userId)) {
         throw httpError(400, 'ID utente non valido.');
     }
-
     const ref = db.collection('utenti_dashboard').doc(userId);
     const snap = await ref.get();
     if (!snap.exists) {
         throw httpError(404, 'Profilo cliente non trovato.');
     }
-
     return { ref, snap, data: snap.data() || {} };
 }
-
 async function assertActiveAuthUser(uid) {
     try {
         const authUser = await admin.auth().getUser(uid);
@@ -324,14 +269,11 @@ async function assertActiveAuthUser(uid) {
         throw error;
     }
 }
-
 function pickUserFields(source, creating = false) {
     const result = {};
     if (!source || typeof source !== 'object' || Array.isArray(source)) return result;
-
     for (const [key, value] of Object.entries(source)) {
         if (!USER_FIELDS.has(key)) continue;
-
         if (key === 'stats_access_mode') {
             const mode = cleanString(value, 20).toLowerCase();
             if (!['automatico', 'mostra', 'nascondi'].includes(mode)) {
@@ -340,33 +282,27 @@ function pickUserFields(source, creating = false) {
             result[key] = mode;
             continue;
         }
-
         if (typeof value === 'string') {
             result[key] = cleanString(value, 2000);
         } else if (value === null && !creating) {
             result[key] = null;
         }
     }
-
     if (typeof result.email === 'string') {
         result.email = result.email.toLowerCase();
         if (result.email && !isValidEmail(result.email)) {
             throw httpError(400, 'Indirizzo email non valido.');
         }
     }
-
     if (typeof result.nome_utente === 'string') {
         result.nome_utente = result.nome_utente.toLowerCase();
     }
-
     if (Object.prototype.hasOwnProperty.call(result, 'scadenza_dominio')
         && !isValidDateOnly(result.scadenza_dominio)) {
         throw httpError(400, 'La scadenza del dominio deve essere una data valida (AAAA-MM-GG).');
     }
-
     return result;
 }
-
 function signEmailAudit(payloadObj) {
     const secret = process.env.ACCEPTANCE_AUDIT_SECRET;
     if (!secret || typeof secret !== 'string' || secret.trim().length < 16) {
@@ -377,28 +313,23 @@ function signEmailAudit(payloadObj) {
         .update(JSON.stringify(payloadObj))
         .digest('hex');
 }
-
 async function sendViaResend({ to, subject, html, attachment }) {
     const apiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.RESEND_FROM_EMAIL;
-
     if (!apiKey || !fromEmail) {
         throw httpError(503, 'Configurazione RESEND_API_KEY o RESEND_FROM_EMAIL mancante sul server.');
     }
-
     const bodyPayload = {
         from: cleanString(fromEmail, 254),
         to: Array.isArray(to) ? to : [to],
         subject: cleanString(subject, 200),
         html: ensureRequiredEmailFooter(html)
     };
-
     if (attachment && typeof attachment === 'object') {
         const filename = cleanString(attachment.filename, 180);
         const base64Content = typeof attachment.base64Content === 'string'
             ? attachment.base64Content.replace(/\s+/g, '')
             : '';
-
         if (filename && base64Content) {
             const approxBytes = Math.floor((base64Content.length * 3) / 4);
             if (approxBytes > 5 * 1024 * 1024) {
@@ -410,7 +341,6 @@ async function sendViaResend({ to, subject, html, attachment }) {
             }];
         }
     }
-
     const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -419,16 +349,13 @@ async function sendViaResend({ to, subject, html, attachment }) {
         },
         body: JSON.stringify(bodyPayload)
     });
-
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
         const status = response.status >= 400 && response.status < 600 ? response.status : 502;
         throw httpError(status, data.message || data.error || `Errore Resend HTTP ${response.status}`);
     }
-
     return data;
 }
-
 async function handleCreateQuote(req, res, adminUser) {
     const body = req.body;
     const input = body.quote && typeof body.quote === 'object' && !Array.isArray(body.quote)
@@ -443,7 +370,6 @@ async function handleCreateQuote(req, res, adminUser) {
     const rawItems = Array.isArray(suppliedDocument.items)
         ? suppliedDocument.items
         : (Array.isArray(input.items) ? input.items : []);
-
     const fieldLimits = {
         clientType: 30, quoteNumber: 50, quoteDate: 10, validUntil: 10,
         clientName: 160, clientContact: 160, clientEmail: 254, clientPhone: 80,
@@ -460,7 +386,6 @@ async function handleCreateQuote(req, res, adminUser) {
         withdrawalText: 4000, withdrawalEmail: 254,
         acceptanceText: 3000, specificApproval: 4000, finalNotes: 3000
     };
-
     const fields = {};
     for (const [key, maxLength] of Object.entries(fieldLimits)) {
         if (typeof rawFields[key] === 'string') {
@@ -468,7 +393,6 @@ async function handleCreateQuote(req, res, adminUser) {
         }
     }
     fields.useItemPricing = rawFields.useItemPricing === true;
-
     const clientName = cleanString(fields.clientName || input.clientName, 160);
     const clientEmail = cleanString(fields.clientEmail || input.clientEmail, 254).toLowerCase();
     const rawClientType = cleanString(fields.clientType || input.clientType, 30).toLowerCase();
@@ -489,7 +413,6 @@ async function handleCreateQuote(req, res, adminUser) {
     const paymentTerms = cleanString(fields.paymentTerms || input.paymentTerms, 2000);
     const revisions = cleanString(fields.revisions || input.revisions || '3 cicli di revisione', 200);
     const notes = cleanString(fields.otherTerms || fields.finalNotes || input.notes, 3000);
-
     if (!clientName || !clientEmail || !projectTitle || !description) {
         return sendJson(res, 400, { error: 'Compila il cliente, l’email, il titolo e la descrizione del progetto.' });
     }
@@ -502,18 +425,15 @@ async function handleCreateQuote(req, res, adminUser) {
     if (rawItems.length > 40) {
         return sendJson(res, 400, { error: 'Puoi inserire al massimo 40 voci di prestazione.' });
     }
-
     const itemPricing = suppliedDocument.itemPricing === true || fields.useItemPricing === true;
     const items = [];
     let calculatedCents = 0;
-
     for (const rawItem of rawItems) {
         if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) {
             return sendJson(res, 400, { error: 'Una voce del preventivo non è valida.' });
         }
         const itemDescription = cleanString(rawItem.description, 500);
         if (!itemDescription) continue;
-
         const quantity = itemPricing ? Number(rawItem.quantity) : 1;
         const unitPriceCents = itemPricing ? Number(rawItem.unitPriceCents) : 0;
         if (
@@ -523,16 +443,13 @@ async function handleCreateQuote(req, res, adminUser) {
         ) {
             return sendJson(res, 400, { error: 'Controlla quantità e prezzo unitario delle prestazioni.' });
         }
-
         const lineTotalCents = Math.round(quantity * unitPriceCents);
         if (!Number.isSafeInteger(lineTotalCents) || !Number.isSafeInteger(calculatedCents + lineTotalCents)) {
             return sendJson(res, 400, { error: 'Il totale delle prestazioni supera i limiti consentiti.' });
         }
-
         calculatedCents += lineTotalCents;
         items.push({ description: itemDescription, quantity, unitPriceCents, lineTotalCents });
     }
-
     let totalCents = Number(input.totalCents);
     if (!Number.isSafeInteger(totalCents) && fields.grandTotal !== undefined && fields.grandTotal !== '') {
         const euros = Number(String(fields.grandTotal).replace(',', '.'));
@@ -544,7 +461,6 @@ async function handleCreateQuote(req, res, adminUser) {
     if (!Number.isSafeInteger(totalCents) || totalCents <= 0) {
         return sendJson(res, 400, { error: 'Inserisci un totale preventivo maggiore di zero.' });
     }
-
     const now = new Date();
     const todayIso = now.toISOString().slice(0, 10);
     let validUntilIso = cleanString(fields.validUntil, 10);
@@ -555,24 +471,20 @@ async function handleCreateQuote(req, res, adminUser) {
         }
         validUntilIso = new Date(now.getTime() + fallbackDays * 86_400_000).toISOString().slice(0, 10);
     }
-
     const [validYear, validMonth, validDay] = validUntilIso.split('-').map(Number);
     const validUntil = new Date(Date.UTC(validYear, validMonth - 1, validDay, 23, 59, 59));
     const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     const expiryDayUtc = Date.UTC(validYear, validMonth - 1, validDay);
     const validDays = Math.round((expiryDayUtc - todayUtc) / 86_400_000) + 1;
-
     if (!Number.isFinite(validUntil.getTime()) || validUntil.getTime() <= now.getTime() || validDays < 1 || validDays > 90) {
         return sendJson(res, 400, { error: 'La data di validità deve essere compresa tra oggi e i prossimi 90 giorni.' });
     }
-
     fields.clientName = clientName;
     fields.clientEmail = clientEmail;
     fields.clientType = clientType;
     fields.projectTitle = projectTitle;
     fields.quoteDate = todayIso;
     fields.validUntil = validUntilIso;
-
     const providerRaw = suppliedDocument.provider && typeof suppliedDocument.provider === 'object'
         ? suppliedDocument.provider
         : {};
@@ -587,7 +499,6 @@ async function handleCreateQuote(req, res, adminUser) {
         phone: cleanString(providerRaw.phone, 80),
         website: cleanString(providerRaw.website || 'https://www.creatorweb.cc/', 300)
     };
-
     const legalRaw = suppliedDocument.legal && typeof suppliedDocument.legal === 'object'
         ? suppliedDocument.legal
         : {};
@@ -595,27 +506,22 @@ async function handleCreateQuote(req, res, adminUser) {
         const url = cleanString(value || fallback, 500);
         return /^https:\/\/[^\s]+$/i.test(url) ? url : fallback;
     };
-
     const legal = {
         termsUrl: safeLegalUrl(legalRaw.termsUrl, 'https://www.creatorweb.cc/termini.html'),
         privacyUrl: safeLegalUrl(legalRaw.privacyUrl, 'https://www.creatorweb.cc/privacy.html'),
         taxStatement: cleanString(legalRaw.taxStatement, 1000)
     };
-
     const subscriptionPrices = { Base: 1000, Standard: 2000, Premium: 5000 };
     const recurringPlan = cleanString(fields.recurringPlan, 30);
     const recurringPriceCents = Object.prototype.hasOwnProperty.call(subscriptionPrices, recurringPlan)
         ? subscriptionPrices[recurringPlan]
         : null;
-
     const id = crypto.randomBytes(32).toString('hex');
     const quoteNumber = `CW-${now.getUTCFullYear()}-${id.slice(0, 8).toUpperCase()}`;
     fields.quoteNumber = quoteNumber;
-
     const termsVersion = process.env.TERMS_VERSION || '2026-11-12';
     const siteUrl = (process.env.PUBLIC_SITE_URL || 'https://www.creatorweb.cc').replace(/\/+$/, '');
     const publicUrl = `${siteUrl}/accettazione/${id}`;
-
     const documentSnapshot = {
         fields,
         items,
@@ -624,7 +530,6 @@ async function handleCreateQuote(req, res, adminUser) {
         legal,
         recurringPriceCents
     };
-
     const snapshot = {
         quoteNumber,
         client: { name: clientName, email: clientEmail, type: clientType, address: clientAddress },
@@ -636,10 +541,8 @@ async function handleCreateQuote(req, res, adminUser) {
         termsVersion,
         termsUrl: legal.termsUrl
     };
-
     const quoteHash = crypto.createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
     const quoteRef = db.collection('preventivi_emessi').doc(id);
-
     await quoteRef.create({
         id,
         quoteNumber,
@@ -661,7 +564,6 @@ async function handleCreateQuote(req, res, adminUser) {
         validUntilIso: validUntil.toISOString(),
         createdBy: adminUser.uid
     });
-
     return sendJson(res, 201, {
         success: true,
         id,
@@ -672,55 +574,44 @@ async function handleCreateQuote(req, res, adminUser) {
         status: 'pending'
     });
 }
-
 module.exports = async function handler(req, res) {
     setCors(req, res);
-
     if (req.method === 'OPTIONS') {
         return res.status(204).end();
     }
-
     if (req.headers.origin && !ALLOWED_ORIGINS.has(req.headers.origin)) {
         return sendJson(res, 403, { error: 'Origin non autorizzata' });
     }
-
     if (req.method !== 'POST') {
         return sendJson(res, 405, { error: 'Metodo non consentito' });
     }
-
     if (checkRateLimit(req)) {
         return sendJson(res, 429, { error: 'Troppe richieste. Riprova tra un minuto.' });
     }
-
     try {
         const adminUser = await verifyAdmin(req);
         const body = req.body && typeof req.body === 'object' ? req.body : {};
         const action = cleanString(body.action, 80);
-
         if (action === 'create_quote') {
             return await handleCreateQuote(req, res, adminUser);
         }
-
         if (action === 'create_communication') {
             const title = cleanString(body.title, 150);
             const message = cleanString(body.message, 5000);
             const links = normalizeCommunicationLinks(body.links);
             const targetType = cleanString(body.targetType, 20);
             const targetUid = cleanString(body.targetUid, 150);
-
             if (!title || !message) {
                 return sendJson(res, 400, { error: 'Inserisci un titolo e un messaggio.' });
             }
             if (!['all', 'user'].includes(targetType)) {
                 return sendJson(res, 400, { error: 'Destinatario non valido.' });
             }
-
             let recipientUid = null;
             if (targetType === 'user') {
                 await getUserProfileOrThrow(targetUid);
                 recipientUid = targetUid;
             }
-
             const communicationRef = db.collection('comunicazioni').doc();
             await communicationRef.create({
                 title,
@@ -732,10 +623,8 @@ module.exports = async function handler(req, res) {
                 createdAt: admin.firestore.FieldValue.serverTimestamp(),
                 createdBy: adminUser.uid
             });
-
             return sendJson(res, 201, { success: true, id: communicationRef.id });
         }
-
         if (action === 'update_communication') {
             const communicationId = cleanString(body.communicationId, 150);
             const title = cleanString(body.title, 150);
@@ -743,7 +632,6 @@ module.exports = async function handler(req, res) {
             const targetType = cleanString(body.targetType, 20);
             const targetUid = cleanString(body.targetUid, 150);
             const links = normalizeCommunicationLinks(body.links);
-
             if (!validDocumentId(communicationId)) {
                 return sendJson(res, 400, { error: 'ID comunicazione non valido.' });
             }
@@ -753,19 +641,16 @@ module.exports = async function handler(req, res) {
             if (!['all', 'user'].includes(targetType)) {
                 return sendJson(res, 400, { error: 'Destinatario non valido.' });
             }
-
             let recipientUid = null;
             if (targetType === 'user') {
                 await getUserProfileOrThrow(targetUid);
                 recipientUid = targetUid;
             }
-
             const communicationRef = db.collection('comunicazioni').doc(communicationId);
             const existing = await communicationRef.get();
             if (!existing.exists) {
                 return sendJson(res, 404, { error: 'Comunicazione non trovata.' });
             }
-
             await communicationRef.update({
                 title,
                 message,
@@ -775,38 +660,31 @@ module.exports = async function handler(req, res) {
                 updatedAt: admin.firestore.FieldValue.serverTimestamp(),
                 updatedBy: adminUser.uid
             });
-
             return sendJson(res, 200, { success: true, id: communicationId });
         }
-
         if (action === 'delete_communication') {
             const communicationId = cleanString(body.communicationId, 150);
             if (!validDocumentId(communicationId)) {
                 return sendJson(res, 400, { error: 'ID comunicazione non valido.' });
             }
-
             const communicationRef = db.collection('comunicazioni').doc(communicationId);
             const existing = await communicationRef.get();
             if (!existing.exists) {
                 return sendJson(res, 404, { error: 'Comunicazione non trovata.' });
             }
-
             await communicationRef.delete();
             return sendJson(res, 200, { success: true });
         }
-
         if (action === 'get_collection') {
             const collectionName = cleanString(body.collection, 100);
             if (!ALLOWED_COLLECTIONS.has(collectionName)) {
                 return sendJson(res, 403, { error: 'Collezione non autorizzata' });
             }
-
             const snapshot = await db.collection(collectionName).get();
             const docs = snapshot.docs.map(doc => ({
                 id: doc.id,
                 data: redactSensitiveFields(serializeData(doc.data()))
             }));
-
             docs.sort((a, b) => {
                 const rawA = a.data.data || a.data.createdAt || a.data.ultimo_aggiornamento || '';
                 const rawB = b.data.data || b.data.createdAt || b.data.ultimo_aggiornamento || '';
@@ -817,36 +695,29 @@ module.exports = async function handler(req, res) {
                 }
                 return String(rawB).localeCompare(String(rawA));
             });
-
             return sendJson(res, 200, { data: docs });
         }
-
         if (action === 'get_status') {
             const doc = await db.collection('stato del servizio').doc('current_status').get();
             return sendJson(res, 200, {
                 data: doc.exists ? serializeData(doc.data()) : null
             });
         }
-
         if (action === 'update_form_block') {
             const enabled = body.enabled;
             if (typeof enabled !== 'boolean') {
                 return sendJson(res, 400, { error: 'Valore del blocco non valido.' });
             }
-
             await db.collection('stato del servizio').doc('current_status').set({
                 limite_clienti_attivo: enabled,
                 limite_clienti_aggiornato_il: admin.firestore.FieldValue.serverTimestamp(),
                 limite_clienti_aggiornato_da: adminUser.uid
             }, { merge: true });
-
             return sendJson(res, 200, { success: true, enabled });
         }
-
         if (action === 'configure_project_payment') {
             const userId = body.userId;
             const { ref: profileRef, data: profile } = await getUserProfileOrThrow(userId);
-
             const totalEur = Number(body.totalEur);
             if (
                 !Number.isFinite(totalEur)
@@ -855,7 +726,6 @@ module.exports = async function handler(req, res) {
             ) {
                 return sendJson(res, 400, { error: 'Inserisci un totale progetto valido, in euro e con massimo due decimali.' });
             }
-
             const totalCents = Math.round(totalEur * 100);
             if (!Number.isSafeInteger(totalCents)) {
                 return sendJson(res, 400, { error: 'Importo progetto troppo elevato.' });
@@ -863,34 +733,27 @@ module.exports = async function handler(req, res) {
             if (totalCents < 4) {
                 return sendJson(res, 400, { error: 'Il totale deve essere almeno €0,04 affinché tutte e tre le rate abbiano un importo positivo.' });
             }
-
             const requestedPlan = cleanString(body.plan, 30).toLowerCase();
             if (!['base', 'standard', 'premium'].includes(requestedPlan)) {
                 return sendJson(res, 400, { error: 'Seleziona il piano Base, Standard o Premium.' });
             }
-
             await assertActiveAuthUser(userId);
-
             const payments = profile.pagamenti || {};
             const currentProject = payments.progetto || {};
             const currentPhase = Number(currentProject.fase || 0);
             const currentTotal = Number(currentProject.totale_cent || 0);
             const oldRates = currentProject.rate || {};
-
             const anyPaid = ['rata_1', 'rata_2', 'rata_3'].some(key => oldRates[key]?.stato === 'paid');
             const checkoutStarted = ['rata_1', 'rata_2', 'rata_3'].some(key => oldRates[key]?.stato === 'checkout_pending');
-
             if (currentTotal > 0 && currentTotal !== totalCents && (currentPhase > 0 || anyPaid || checkoutStarted)) {
                 return sendJson(res, 409, {
                     error: 'Il totale non può essere modificato dopo l’avvio delle fasi o l’apertura di un pagamento. Contatta il supporto per una correzione controllata.'
                 });
             }
-
             const firstCents = Math.round(totalCents * 0.20);
             const secondCents = Math.round(totalCents * 0.60);
             const thirdCents = totalCents - firstCents - secondCents;
             const amounts = [firstCents, secondCents, thirdCents];
-
             const rates = {};
             for (let index = 1; index <= 3; index += 1) {
                 const key = `rata_${index}`;
@@ -905,7 +768,6 @@ module.exports = async function handler(req, res) {
                         : (currentPhase >= index ? (oldRate.stato || 'unlocked') : 'locked')
                 };
             }
-
             const oldSubscription = payments.abbonamento || {};
             const subscriptionStatus = String(oldSubscription.stato || '').toLowerCase();
             if (oldSubscription.checkout_lock_id || (
@@ -916,11 +778,9 @@ module.exports = async function handler(req, res) {
                     error: 'Il piano non può essere modificato mentre esiste un abbonamento in corso. Il cliente potrà cambiarlo dal portale Stripe.'
                 });
             }
-
             const paidCents = ['rata_1', 'rata_2', 'rata_3'].reduce((sum, key) => (
                 sum + (rates[key]?.stato === 'paid' ? Number(rates[key].importo_cent || 0) : 0)
             ), 0);
-
             const project = {
                 ...currentProject,
                 fase: currentPhase,
@@ -931,19 +791,16 @@ module.exports = async function handler(req, res) {
                 rate: rates,
                 ultimo_aggiornamento: admin.firestore.FieldValue.serverTimestamp()
             };
-
             const subscription = {
                 ...oldSubscription,
                 piano_scelto: requestedPlan,
                 attivazione_abilitata: oldSubscription.attivazione_abilitata === true,
                 stato: oldSubscription.stato || 'in_attesa'
             };
-
             await profileRef.set({
                 pagamenti: { progetto: project, abbonamento: subscription },
                 pagamenti_aggiornati_il: admin.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
-
             return sendJson(res, 200, {
                 success: true,
                 total_cents: totalCents,
@@ -952,31 +809,25 @@ module.exports = async function handler(req, res) {
                 plan: requestedPlan
             });
         }
-
         if (action === 'advance_project_phase') {
             const userId = body.userId;
             const targetPhase = Number(body.phase);
-
             if (!validDocumentId(userId)) {
                 return sendJson(res, 400, { error: 'ID utente non valido.' });
             }
             if (![1, 2, 3].includes(targetPhase)) {
                 return sendJson(res, 400, { error: 'Fase progetto non valida.' });
             }
-
             await assertActiveAuthUser(userId);
             const profileRef = db.collection('utenti_dashboard').doc(userId);
-
             await db.runTransaction(async (tx) => {
                 const snapshot = await tx.get(profileRef);
                 if (!snapshot.exists) {
                     throw httpError(404, 'Profilo cliente non trovato.');
                 }
-
                 const profile = snapshot.data() || {};
                 const project = profile.pagamenti?.progetto || {};
                 const currentPhase = Number(project.fase || 0);
-
                 if (Number(project.totale_cent || 0) <= 0) {
                     throw httpError(409, 'Prima configura il totale del progetto.');
                 }
@@ -986,7 +837,6 @@ module.exports = async function handler(req, res) {
                 if (targetPhase > 1 && project.rate?.[`rata_${targetPhase - 1}`]?.stato !== 'paid') {
                     throw httpError(409, `Per attivare la fase ${targetPhase} deve prima risultare pagata la rata ${targetPhase - 1}.`);
                 }
-
                 const rateKey = `rata_${targetPhase}`;
                 tx.update(profileRef, {
                     'pagamenti.progetto.fase': targetPhase,
@@ -996,47 +846,38 @@ module.exports = async function handler(req, res) {
                     pagamenti_aggiornati_il: admin.firestore.FieldValue.serverTimestamp()
                 });
             });
-
             return sendJson(res, 200, { success: true, phase: targetPhase, unlocked_installment: targetPhase });
         }
-
         if (action === 'enable_subscription_activation') {
             const userId = body.userId;
             const { ref: profileRef, data: profile } = await getUserProfileOrThrow(userId);
             await assertActiveAuthUser(userId);
-
             const payments = profile.pagamenti || {};
             const project = payments.progetto || {};
             const subscription = payments.abbonamento || {};
-
             if (Number(project.fase || 0) !== 3 || project.rate?.rata_3?.stato !== 'paid') {
                 return sendJson(res, 409, { error: 'Puoi abilitare l’abbonamento solo dopo la fase 3 e il pagamento della rata finale.' });
             }
             if (!['base', 'standard', 'premium'].includes(String(subscription.piano_scelto || '').toLowerCase())) {
                 return sendJson(res, 409, { error: 'Prima seleziona il piano mensile del cliente.' });
             }
-
             await profileRef.update({
                 'pagamenti.abbonamento.attivazione_abilitata': true,
                 'pagamenti.abbonamento.stato': 'in_attesa_conferma_cliente',
                 'pagamenti.abbonamento.attivazione_abilitata_il': admin.firestore.FieldValue.serverTimestamp(),
                 pagamenti_aggiornati_il: admin.firestore.FieldValue.serverTimestamp()
             });
-
             return sendJson(res, 200, { success: true, activation_enabled: true });
         }
-
         if (action === 'create_user') {
             const collectionName = cleanString(body.collection || 'utenti_dashboard', 100);
             if (collectionName !== 'utenti_dashboard') {
                 return sendJson(res, 403, { error: 'Collezione non autorizzata' });
             }
-
             const uid = cleanString(body.uid, 150);
             if (!validDocumentId(uid)) {
                 return sendJson(res, 400, { error: 'Inserisci un UID Firebase Authentication valido.' });
             }
-
             let authUser;
             try {
                 authUser = await admin.auth().getUser(uid);
@@ -1046,15 +887,12 @@ module.exports = async function handler(req, res) {
                 }
                 throw error;
             }
-
             if (authUser.disabled || !isValidEmail(authUser.email)) {
                 return sendJson(res, 400, { error: 'L’account Firebase deve essere attivo e avere un indirizzo email valido.' });
             }
-
             const email = authUser.email.trim().toLowerCase();
             const userData = pickUserFields(body.data, true);
             userData.email = email;
-
             const legacyUserId = cleanString(body.legacyUserId, 150);
             if (legacyUserId && !validDocumentId(legacyUserId)) {
                 return sendJson(res, 400, { error: 'ID del vecchio documento non valido.' });
@@ -1062,11 +900,9 @@ module.exports = async function handler(req, res) {
             if (legacyUserId && legacyUserId === uid) {
                 return sendJson(res, 400, { error: 'Il vecchio ID deve essere diverso dal nuovo UID.' });
             }
-
             const recoveryCodes = Array.isArray(body.recoveryCodes)
                 ? body.recoveryCodes.map(code => cleanString(code, 30).replace(/[\s-]/g, '').toUpperCase())
                 : [];
-
             if (
                 recoveryCodes.length !== 8
                 || new Set(recoveryCodes).size !== 8
@@ -1074,17 +910,14 @@ module.exports = async function handler(req, res) {
             ) {
                 return sendJson(res, 400, { error: 'Devi generare esattamente 8 codici di sicurezza validi e distinti.' });
             }
-
             const userRef = db.collection('utenti_dashboard').doc(uid);
             const legacyRef = legacyUserId ? db.collection('utenti_dashboard').doc(legacyUserId) : null;
             const legacyPrivateRef = legacyUserId ? db.collection('users').doc(legacyUserId) : null;
-
             const emailMatches = await db.collection('utenti_dashboard').where('email', '==', email).get();
             const duplicateEmail = emailMatches.docs.find(doc => doc.id !== legacyUserId && doc.id !== uid);
             if (duplicateEmail) {
                 return sendJson(res, 409, { error: 'Questa email è presente in un altro profilo. Indica il relativo ID come vecchio documento da migrare.' });
             }
-
             const candidateUsername = cleanString(userData.nome_utente, 2000).toLowerCase();
             if (candidateUsername) {
                 const usernameMatches = await db.collection('utenti_dashboard')
@@ -1095,16 +928,13 @@ module.exports = async function handler(req, res) {
                     return sendJson(res, 409, { error: 'Questo nome utente è già utilizzato.' });
                 }
             }
-
             let legacyExists = false;
             let privateDataCopied = false;
-
             await db.runTransaction(async (tx) => {
                 const existingUidDoc = await tx.get(userRef);
                 if (existingUidDoc.exists) {
                     throw httpError(409, 'Esiste già un profilo CreatorWeb associato a questo UID.');
                 }
-
                 let legacySnapshot = null;
                 if (legacyRef) {
                     legacySnapshot = await tx.get(legacyRef);
@@ -1112,20 +942,16 @@ module.exports = async function handler(req, res) {
                         throw httpError(404, 'Il vecchio documento indicato non esiste in utenti_dashboard.');
                     }
                     legacyExists = true;
-
                     const legacyRecord = legacySnapshot.data() || {};
                     if (legacyRecord.migrated_to_uid && legacyRecord.migrated_to_uid !== uid) {
                         throw httpError(409, `Questo vecchio documento risulta già migrato sull’UID ${legacyRecord.migrated_to_uid}.`);
                     }
-
                     const legacyEmail = cleanString(legacyRecord.email, 254).toLowerCase();
                     if (legacyEmail && legacyEmail !== email) {
                         throw httpError(409, 'L’email del vecchio documento non coincide con quella dell’account Firebase.');
                     }
                 }
-
                 const legacyPrivateSnapshot = legacyPrivateRef ? await tx.get(legacyPrivateRef) : null;
-
                 if (legacySnapshot?.exists) {
                     const legacyData = pickUserFields(legacySnapshot.data(), true);
                     const requestedName = userData.nome;
@@ -1135,11 +961,9 @@ module.exports = async function handler(req, res) {
                     userData.nome_utente = requestedUsername || userData.nome_utente;
                     userData.email = email;
                 }
-
                 if (!userData.nome_utente) {
                     throw httpError(400, 'Il nome utente è obbligatorio.');
                 }
-
                 userData.nome_utente = userData.nome_utente.toLowerCase();
                 userData.nome = userData.nome || userData.nome_utente;
                 userData.codici_sicurezza_hash = recoveryCodes.map(code => (
@@ -1152,9 +976,7 @@ module.exports = async function handler(req, res) {
                     created_at: admin.firestore.FieldValue.serverTimestamp()
                 };
                 userData.migrated_from_legacy_id = legacyUserId || null;
-
                 tx.create(userRef, userData);
-
                 if (legacyRef && legacyPrivateSnapshot?.exists) {
                     const privateData = legacyPrivateSnapshot.data() || {};
                     tx.set(db.collection('users').doc(uid), {
@@ -1165,7 +987,6 @@ module.exports = async function handler(req, res) {
                     }, { merge: true });
                     privateDataCopied = true;
                 }
-
                 if (legacyRef) {
                     tx.set(legacyRef, {
                         password: admin.firestore.FieldValue.delete(),
@@ -1175,11 +996,9 @@ module.exports = async function handler(req, res) {
                     }, { merge: true });
                 }
             });
-
             const stripeMappingCounts = {};
             const stripeMappingWarnings = [];
             let stripeEventCount = 0;
-
             if (legacyUserId) {
                 for (const stripeCol of ['stripeCustomers', 'stripeSubscriptions', 'stripeAccounts']) {
                     try {
@@ -1195,7 +1014,6 @@ module.exports = async function handler(req, res) {
                         stripeMappingWarnings.push(stripeCol);
                     }
                 }
-
                 try {
                     const oldEvents = await db.collection('users').doc(legacyUserId)
                         .collection('stripeEvents').get();
@@ -1211,7 +1029,6 @@ module.exports = async function handler(req, res) {
                     stripeMappingWarnings.push('users/{legacyId}/stripeEvents');
                 }
             }
-
             return sendJson(res, 200, {
                 success: true,
                 uid,
@@ -1224,19 +1041,16 @@ module.exports = async function handler(req, res) {
                 stripe_mapping_warnings: stripeMappingWarnings
             });
         }
-
         if (action === 'update_user') {
             const collectionName = cleanString(body.collection || 'utenti_dashboard', 100);
             if (collectionName !== 'utenti_dashboard') {
                 return sendJson(res, 403, { error: 'Collezione non autorizzata' });
             }
-
             const { ref: userRef } = await getUserProfileOrThrow(body.userId);
             const cleanData = pickUserFields(body.data, false);
             if (Object.keys(cleanData).length === 0) {
                 return sendJson(res, 400, { error: 'Nessun campo utente valido da aggiornare' });
             }
-
             if (typeof cleanData.email === 'string' && cleanData.email) {
                 cleanData.email = cleanData.email.toLowerCase();
                 try {
@@ -1246,96 +1060,335 @@ module.exports = async function handler(req, res) {
                     if (error.code !== 'auth/user-not-found') throw error;
                 }
             }
-
             cleanData.ultimo_aggiornamento = admin.firestore.FieldValue.serverTimestamp();
             await userRef.set(cleanData, { merge: true });
             return sendJson(res, 200, { success: true });
         }
-
         if (action === 'update_cloudflare_config') {
             const userId = body.userId;
             const data = body.data && typeof body.data === 'object' ? body.data : {};
-
             if (!validDocumentId(userId)) {
                 return sendJson(res, 400, { error: 'ID utente non valido' });
             }
-
             const apiToken = cleanString(data.api_token || data.apitoken_cf || '', 1000);
             const accountId = cleanString(data.account_id || data.accid_cf || '', 200);
             const zoneId = cleanString(data.zone_id || '', 200);
-
             const hasChanges = Boolean(
                 apiToken || accountId || zoneId
                 || data.clear_apitoken_cf === true
                 || data.clear_accid_cf === true
                 || data.clear_zone_id === true
             );
-
             if (!hasChanges) {
                 return sendJson(res, 400, { error: 'Nessuna modifica Cloudflare da salvare' });
             }
-
             const userRef = db.collection('users').doc(userId);
             const snap = await userRef.get();
             const existing = snap.exists ? (snap.data() || {}) : {};
             const cloudflare = { ...(existing.cloudflare || {}) };
-
             if (!cloudflare.api_token && existing.apitoken_cf) cloudflare.api_token = existing.apitoken_cf;
             if (!cloudflare.account_id && existing.accid_cf) cloudflare.account_id = existing.accid_cf;
             if (!cloudflare.zone_id && existing.zone_id) cloudflare.zone_id = existing.zone_id;
-
             if (data.clear_apitoken_cf === true) delete cloudflare.api_token;
             else if (apiToken) cloudflare.api_token = apiToken;
-
             if (data.clear_accid_cf === true) delete cloudflare.account_id;
             else if (accountId) cloudflare.account_id = accountId;
-
             if (data.clear_zone_id === true) delete cloudflare.zone_id;
             else if (zoneId) cloudflare.zone_id = zoneId;
-
             await userRef.set({ cloudflare }, { merge: true });
-
             const savedSnapshot = await userRef.get();
             const savedCloudflare = savedSnapshot.exists ? (savedSnapshot.data().cloudflare || {}) : {};
             const missingFields = ['api_token', 'account_id', 'zone_id']
                 .filter(field => !savedCloudflare[field]);
-
             return sendJson(res, 200, {
                 success: true,
                 config_complete: missingFields.length === 0,
                 missing_fields: missingFields
             });
         }
-
-        if (action === 'delete_support_request') {
+if (action === 'update_google_search_console_config') {
+    const userId = cleanString(body.userId, 150);
+    const data = body.data &&
+        typeof body.data === 'object' &&
+        !Array.isArray(body.data)
+            ? body.data
+            : {};
+    if (!validDocumentId(userId)) {
+        return sendJson(res, 400, {
+            error: 'ID utente non valido.'
+        });
+    }
+    const { data: profile } = await getUserProfileOrThrow(userId);
+    const userRef = db.collection('users').doc(userId);
+    if (data.clear === true) {
+        await userRef.set({
+            google_search_console:
+                admin.firestore.FieldValue.delete()
+        }, {
+            merge: true
+        });
+        return sendJson(res, 200, {
+            success: true,
+            config_complete: false
+        });
+    }
+    const snapshot = await userRef.get();
+    const existing = snapshot.exists
+        ? (snapshot.data() || {})
+        : {};
+    const config = {
+        ...(existing.google_search_console || {})
+    };
+    const clientId = cleanString(data.google_client_id, 2000);
+    const clientSecret = cleanString(data.google_client_secret, 4000);
+    const refreshToken = cleanString(data.google_refresh_token, 5000);
+    const googleEmail = cleanString(data.goggle_email, 254)
+        .toLowerCase();
+    const propertyInput = cleanString(
+        data.search_console_property,
+        1000
+    );
+    if (googleEmail && !isValidEmail(googleEmail)) {
+        return sendJson(res, 400, {
+            error: 'L’indirizzo email Google non è valido.'
+        });
+    }
+    if (clientId) {
+        config.google_client_id = clientId;
+    }
+    if (clientSecret) {
+        config.google_client_secret = clientSecret;
+    }
+    if (refreshToken) {
+        config.google_refresh_token = refreshToken;
+    }
+    if (googleEmail) {
+        config.goggle_email = googleEmail;
+    }
+    function isValidDomainName(domain) {
+        const value = String(domain || '')
+            .toLowerCase()
+            .replace(/^www\./i, '');
+        if (
+            !value ||
+            value.length > 253 ||
+            !value.includes('.')
+        ) {
+            return false;
+        }
+        return value.split('.').every(label => (
+            /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)
+        ));
+    }
+    if (propertyInput) {
+        if (/^sc-domain:/i.test(propertyInput)) {
+            const domain = propertyInput
+                .slice('sc-domain:'.length)
+                .toLowerCase()
+                .replace(/^www\./i, '');
+            if (!isValidDomainName(domain)) {
+                return sendJson(res, 400, {
+                    error: 'La proprietà Dominio Search Console non è valida.'
+                });
+            }
+            config.search_console_property =
+                `sc-domain:${domain}`;
+        } else if (/^https?:\/\//i.test(propertyInput)) {
+            let parsedProperty;
+            try {
+                parsedProperty = new URL(propertyInput);
+            } catch (_error) {
+                return sendJson(res, 400, {
+                    error: 'La proprietà Search Console indicata non è un URL valido.'
+                });
+            }
+            if (
+                !['https:', 'http:'].includes(parsedProperty.protocol) ||
+                !isValidDomainName(parsedProperty.hostname)
+            ) {
+                return sendJson(res, 400, {
+                    error: 'La proprietà URL Search Console non è valida.'
+                });
+            }
+            config.search_console_property =
+                parsedProperty.toString();
+        } else {
+            const domain = propertyInput
+                .toLowerCase()
+                .replace(/^www\./i, '');
+            if (!isValidDomainName(domain)) {
+                return sendJson(res, 400, {
+                    error: 'Inserisci una proprietà sc-domain:esempio.it oppure un URL completo.'
+                });
+            }
+            config.search_console_property =
+                `sc-domain:${domain}`;
+        }
+    } else if (!config.search_console_property) {
+        const rawSite = cleanString(
+            profile.url_sito || profile.sito_web || profile.sito || '',
+            1000
+        );
+        if (rawSite) {
+            try {
+                const candidate = /^https?:\/\//i.test(rawSite)
+                    ? rawSite
+                    : `https://${rawSite}`;
+                const parsedSite = new URL(candidate);
+                const domain = parsedSite.hostname
+                    .toLowerCase()
+                    .replace(/^www\./i, '');
+                if (isValidDomainName(domain)) {
+                    config.search_console_property =
+                        `sc-domain:${domain}`;
+                }
+            } catch (_error) {
+            }
+        }
+    }
+    const hasChanges = Boolean(
+        clientId ||
+        clientSecret ||
+        refreshToken ||
+        googleEmail ||
+        propertyInput ||
+        config.search_console_property
+    );
+    if (!hasChanges) {
+        return sendJson(res, 400, {
+            error: 'Inserisci almeno un campo Google Search Console oppure seleziona la rimozione della configurazione.'
+        });
+    }
+    config.updated_at =
+        admin.firestore.FieldValue.serverTimestamp();
+    config.updated_by = adminUser.uid;
+    await userRef.set({
+        google_search_console: config
+    }, {
+        merge: true
+    });
+    const configComplete = Boolean(
+        config.google_client_id &&
+        config.google_client_secret &&
+        config.google_refresh_token &&
+        config.search_console_property
+    );
+    return sendJson(res, 200, {
+        success: true,
+        config_complete: configComplete,
+        property: config.search_console_property || null
+    });
+}
+if (action === 'create_promo_code') {
+    const codice = cleanString(body.codice, 40)
+        .toUpperCase();
+    const dataScadenza = cleanString(
+        body.data_scadenza,
+        10
+    );
+    const dettagliCodice = cleanString(
+        body.dettagli_codice,
+        1000
+    );
+    if (!/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(codice)) {
+        return sendJson(res, 400, {
+            error: 'Il codice può contenere solo lettere, numeri, trattini e underscore.'
+        });
+    }
+    if (!dataScadenza || !isValidDateOnly(dataScadenza)) {
+        return sendJson(res, 400, {
+            error: 'Inserisci una data di scadenza valida nel formato AAAA-MM-GG.'
+        });
+    }
+    const promoRef = db
+        .collection('codici_promozionali')
+        .doc(codice);
+    const promoData = {
+        codice,
+        valido: true,
+        data_scadenza: dataScadenza,
+        dettagli_codice: dettagliCodice,
+        created_at:
+            admin.firestore.FieldValue.serverTimestamp(),
+        created_by: adminUser.uid
+    };
+    try {
+        await promoRef.create(promoData);
+    } catch (error) {
+        if (
+            error.code === 6 ||
+            error.code === 'already-exists'
+        ) {
+            return sendJson(res, 409, {
+                error: 'Questo codice promozionale esiste già.'
+            });
+        }
+        throw error;
+    }
+    return sendJson(res, 201, {
+        success: true,
+        id: codice
+    });
+}
+if (action === 'set_promo_code_validity') {
+    const codice = cleanString(body.codice, 40)
+        .toUpperCase();
+    const valido = body.valido;
+    if (!/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(codice)) {
+        return sendJson(res, 400, {
+            error: 'Codice promozionale non valido.'
+        });
+    }
+    if (typeof valido !== 'boolean') {
+        return sendJson(res, 400, {
+            error: 'Lo stato del codice deve essere true oppure false.'
+        });
+    }
+    const promoRef = db
+        .collection('codici_promozionali')
+        .doc(codice);
+    const snapshot = await promoRef.get();
+    if (!snapshot.exists) {
+        return sendJson(res, 404, {
+            error: 'Codice promozionale non trovato.'
+        });
+    }
+    await promoRef.update({
+        valido,
+        aggiornato_il:
+            admin.firestore.FieldValue.serverTimestamp(),
+        aggiornato_da: adminUser.uid
+    });
+    return sendJson(res, 200, {
+        success: true,
+        codice,
+        valido
+    });
+}
+if (action === 'delete_support_request') {
             const requestId = body.requestId;
             if (!validDocumentId(requestId)) {
                 return sendJson(res, 400, { error: 'ID richiesta non valido' });
             }
-
             const ref = db.collection('richieste_supporto').doc(requestId);
             const snapshot = await ref.get();
             if (!snapshot.exists) {
                 return sendJson(res, 404, { error: 'Richiesta non trovata' });
             }
-
             await ref.delete();
             return sendJson(res, 200, { success: true, message: 'Richiesta eliminata' });
         }
-
         if (action === 'update_status') {
             const stato = cleanString(body.stato, 100).toLowerCase();
             if (!STATUS_VALUES.has(stato)) {
                 return sendJson(res, 400, { error: 'Stato del servizio non valido' });
             }
-
             const updatePayload = {
                 stato,
                 status: stato,
                 ultimo_aggiornamento: admin.firestore.FieldValue.serverTimestamp(),
                 aggiornato_da: adminUser.uid
             };
-
             if (body.messaggio !== undefined) {
                 updatePayload.messaggio = cleanString(body.messaggio, 3000);
             }
@@ -1346,11 +1399,9 @@ module.exports = async function handler(req, res) {
                 }
                 updatePayload.link_responsabilita = link || null;
             }
-
             await db.collection('stato del servizio').doc('current_status').set(updatePayload, { merge: true });
             return sendJson(res, 200, { success: true });
         }
-
         if (action === 'send_resend_email') {
             const recipientMode = cleanString(body.recipientMode, 20);
             const recipientUid = cleanString(body.recipientUid, 150);
@@ -1362,22 +1413,18 @@ module.exports = async function handler(req, res) {
             const attachment = body.attachment && typeof body.attachment === 'object'
                 ? body.attachment
                 : null;
-
             if (!['single', 'all'].includes(recipientMode)) {
                 return sendJson(res, 400, { error: 'Modalità destinatari non valida.' });
             }
             if (!subject) {
                 return sendJson(res, 400, { error: 'L’oggetto dell’email è obbligatorio.' });
             }
-
             const composedHtml = buildFallbackEmailHtml({ standardText, extraText, rawHtml });
             if (!composedHtml) {
                 return sendJson(res, 400, { error: 'Il contenuto dell’email è vuoto.' });
             }
-
             let targetEmails = [];
             let targetSummary = '';
-
             if (recipientMode === 'single') {
                 const { data: userData } = await getUserProfileOrThrow(recipientUid);
                 const userEmail = cleanString(userData.email, 254).toLowerCase();
@@ -1403,10 +1450,8 @@ module.exports = async function handler(req, res) {
                 }
                 targetSummary = `all:${targetEmails.length}`;
             }
-
             const finalHtml = ensureRequiredEmailFooter(composedHtml);
             const resendResults = [];
-
             for (const emailAddr of targetEmails) {
                 const resendRes = await sendViaResend({
                     to: emailAddr,
@@ -1419,14 +1464,12 @@ module.exports = async function handler(req, res) {
                     resendId: resendRes?.id || null
                 });
             }
-
             const auditRef = db.collection('email_audit_logs').doc();
             const auditTimestamp = new Date().toISOString();
             const contentDigest = crypto
                 .createHash('sha256')
                 .update(`${subject}\n${finalHtml}\n${targetEmails.join(',')}`)
                 .digest('hex');
-
             const auditSignature = signEmailAudit({
                 auditId: auditRef.id,
                 adminUid: adminUser.uid,
@@ -1437,7 +1480,6 @@ module.exports = async function handler(req, res) {
                 contentDigest,
                 timestamp: auditTimestamp
             });
-
             await auditRef.set({
                 id: auditRef.id,
                 templateKey,
@@ -1454,7 +1496,6 @@ module.exports = async function handler(req, res) {
                 sentBy: adminUser.uid,
                 createdAt: admin.firestore.FieldValue.serverTimestamp()
             });
-
             return sendJson(res, 200, {
                 success: true,
                 sentCount: targetEmails.length,
@@ -1462,11 +1503,9 @@ module.exports = async function handler(req, res) {
                 results: resendResults
             });
         }
-
         return sendJson(res, 400, { error: 'Azione non riconosciuta' });
     } catch (error) {
         if (!error.status) {
-            console.error('[admin-handler] Unhandled error:', error);
         }
         return sendJson(res, error.status || 500, {
             error: error.status ? error.message : 'Errore interno del server'
