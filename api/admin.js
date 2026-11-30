@@ -1393,9 +1393,14 @@ if (action === 'delete_support_request') {
             if (!STATUS_VALUES.has(stato)) {
                 return sendJson(res, 400, { error: 'Stato del servizio non valido' });
             }
+            const titoloPersonalizzato = cleanString(body.titolo_personalizzato, 100);
+            if (stato === 'personalizzato' && !titoloPersonalizzato) {
+                return sendJson(res, 400, { error: 'Inserisci il titolo personalizzato per questo stato.' });
+            }
             const updatePayload = {
                 stato,
                 status: stato,
+                titolo_personalizzato: stato === 'personalizzato' ? titoloPersonalizzato : null,
                 ultimo_aggiornamento: admin.firestore.FieldValue.serverTimestamp(),
                 aggiornato_da: adminUser.uid
             };
