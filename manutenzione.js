@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const MAINTENANCE_CONFIG = {
-        enabled: true, 
+        enabled: false, 
         bypassHash: '095eaa09cd36d1f1e7a963c9ad618edab13f466882c9027ab81ffc18b0eb727e',
         statusUrl: '/statodelservizio',
         storageKey: 'creatorweb_maintenance_bypass_v1'
