@@ -30,7 +30,8 @@ const USER_FIELDS = new Set([
     'tipo_servizio',
     'budget',
     'budget_ref',
-    'scadenza_dominio'
+    'scadenza_dominio',
+    'google_search_console_access_mode'
 ]);
 const STATUS_VALUES = new Set([
     'pieno',
@@ -278,6 +279,14 @@ function pickUserFields(source, creating = false) {
             const mode = cleanString(value, 20).toLowerCase();
             if (!['automatico', 'mostra', 'nascondi'].includes(mode)) {
                 throw httpError(400, 'Modalità di accesso alle statistiche non valida.');
+            }
+            result[key] = mode;
+            continue;
+        }
+        if (key === 'google_search_console_access_mode') {
+            const mode = cleanString(value, 20).toLowerCase();
+            if (!['automatico', 'mostra', 'nascondi'].includes(mode)) {
+                throw httpError(400, 'Modalità di accesso a Google Search Console non valida.');
             }
             result[key] = mode;
             continue;
