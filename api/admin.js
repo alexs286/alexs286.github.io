@@ -38,7 +38,8 @@ const STATUS_VALUES = new Set([
     'problemi tecnici',
     'errori di terzi',
     'servizio in pausa per festività',
-    'manutenzione'
+    'manutenzione',
+    'personalizzato'
 ]);
 const MANDATORY_EMAIL_URLS = [
     'https://creatorweb.cc',
