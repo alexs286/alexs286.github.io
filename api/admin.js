@@ -12,7 +12,8 @@ const ALLOWED_COLLECTIONS = new Set([
     'stato del servizio',
     'preventivi_emessi',
     'comunicazioni',
-    'codici_promozionali'
+    'codici_promozionali',
+    'admin_calendar_events'
 ]);
 const USER_FIELDS = new Set([
     'email',
@@ -82,7 +83,7 @@ function setCors(req, res) {
         res.setHeader('Access-Control-Allow-Origin', origin || 'https://www.creatorweb.cc');
     }
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Session');
     res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('Vary', 'Origin');
     res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -221,7 +222,54 @@ function redactSensitiveFields(value) {
     }
     return result;
 }
-async function verifyAdmin(req) {
+function getAdminSecuritySecret() {
+    const secret = process.env.ACCEPTANCE_AUDIT_SECRET;
+    if (!secret || typeof secret !== 'string' || secret.trim().length < 16) {
+        throw httpError(503, 'Configurazione ACCEPTANCE_AUDIT_SECRET mancante o non valida sul server.');
+    }
+    return secret.trim();
+}
+function createAdminPanelSession(uid, email) {
+    const issuedAt = Math.floor(Date.now() / 1000);
+    const payload = {
+        uid,
+        email,
+        scope: 'creatorweb-admin-panel',
+        iat: issuedAt,
+        exp: issuedAt + (30 * 24 * 60 * 60),
+        nonce: crypto.randomBytes(16).toString('hex')
+    };
+    const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const signature = crypto.createHmac('sha256', getAdminSecuritySecret())
+        .update(encodedPayload)
+        .digest('base64url');
+    return `${encodedPayload}.${signature}`;
+}
+function verifyAdminPanelSession(token, uid) {
+    try {
+        if (typeof token !== 'string' || !token) return false;
+        const parts = token.split('.');
+        if (parts.length !== 2) return false;
+        const [encodedPayload, suppliedSignature] = parts;
+        const expectedSignature = crypto.createHmac('sha256', getAdminSecuritySecret())
+            .update(encodedPayload)
+            .digest();
+        const suppliedBuffer = Buffer.from(suppliedSignature, 'base64url');
+        if (suppliedBuffer.length !== expectedSignature.length) return false;
+        if (!crypto.timingSafeEqual(suppliedBuffer, expectedSignature)) return false;
+        const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
+        const now = Math.floor(Date.now() / 1000);
+        return payload.uid === uid
+            && payload.scope === 'creatorweb-admin-panel'
+            && Number.isInteger(payload.exp)
+            && payload.exp > now
+            && Number.isInteger(payload.iat)
+            && payload.iat <= now + 60;
+    } catch (_error) {
+        return false;
+    }
+}
+async function verifyAdmin(req, requireSecondFactor = true) {
     const header = req.headers.authorization || '';
     const match = header.match(/^Bearer\s+(.+)$/i);
     if (!match) {
@@ -237,11 +285,17 @@ async function verifyAdmin(req) {
     let decoded;
     try {
         decoded = await admin.auth().verifyIdToken(match[1], true);
-    } catch {
-        throw httpError(401, 'Sessione non valida o scaduta.');
+    } catch (_error) {
+        throw httpError(401, 'Sessione Firebase non valida o scaduta.');
     }
     if (!allowedUids.includes(decoded.uid)) {
         throw httpError(403, 'Non hai i permessi per accedere al pannello amministrativo.');
+    }
+    if (requireSecondFactor) {
+        const sessionToken = req.headers['x-admin-session'] || '';
+        if (!verifyAdminPanelSession(sessionToken, decoded.uid)) {
+            throw httpError(401, 'Verifica email richiesta o sessione di verifica scaduta.');
+        }
     }
     return decoded;
 }
@@ -365,6 +419,110 @@ async function sendViaResend({ to, subject, html, attachment }) {
         throw httpError(status, data.message || data.error || `Errore Resend HTTP ${response.status}`);
     }
     return data;
+}
+function maskAdminEmail(email) {
+    const [localPart, domain] = String(email || '').split('@');
+    if (!localPart || !domain) return '';
+    const visible = localPart.slice(0, 1);
+    const hidden = '*'.repeat(Math.min(8, Math.max(3, localPart.length - 1)));
+    return `${visible}${hidden}@${domain}`;
+}
+function hashAdminEmailCode(uid, salt, code) {
+    return crypto.createHmac('sha256', getAdminSecuritySecret())
+        .update(`${uid}:${salt}:${code}`)
+        .digest('hex');
+}
+async function sendAdminEmailVerificationCode(adminUser) {
+    const authUser = await admin.auth().getUser(adminUser.uid);
+    const email = cleanString(authUser.email, 254).toLowerCase();
+    if (!isValidEmail(email)) {
+        throw httpError(400, 'L’account amministratore non ha un indirizzo email valido.');
+    }
+    const ref = db.collection('admin_email_verification_codes').doc(adminUser.uid);
+    const now = Date.now();
+    const existing = await ref.get();
+    const previousSentAt = existing.exists ? existing.get('sentAt') : null;
+    const previousSentMs = previousSentAt && typeof previousSentAt.toMillis === 'function'
+        ? previousSentAt.toMillis()
+        : 0;
+    if (previousSentMs && now - previousSentMs < 60_000) {
+        const secondsLeft = Math.ceil((60_000 - (now - previousSentMs)) / 1000);
+        throw httpError(429, `Attendi ${secondsLeft} secondi prima di richiedere un nuovo codice.`);
+    }
+    const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
+    const salt = crypto.randomBytes(16).toString('hex');
+    const expiresAt = new Date(now + (10 * 60 * 1000));
+    await ref.set({
+        email,
+        salt,
+        codeHash: hashAdminEmailCode(adminUser.uid, salt, code),
+        attempts: 0,
+        sentAt: admin.firestore.Timestamp.fromDate(new Date(now)),
+        expiresAt: admin.firestore.Timestamp.fromDate(expiresAt)
+    });
+    const html = `
+      <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;color:#172033">
+        <h2 style="margin:0 0 12px">Verifica accesso amministratore</h2>
+        <p>Usa il codice seguente per completare l'accesso al pannello CreatorWeb:</p>
+        <div style="margin:22px 0;padding:18px;text-align:center;background:#f1f5f9;border-radius:12px;font-size:30px;font-weight:800;letter-spacing:9px">${code}</div>
+        <p>Il codice scade tra 10 minuti. Se non hai richiesto tu l'accesso, ignora questa email e modifica la password del tuo account.</p>
+      </div>`;
+    try {
+        await sendViaResend({
+            to: email,
+            subject: 'Codice di verifica accesso amministratore',
+            html
+        });
+    } catch (error) {
+        await ref.delete();
+        throw error;
+    }
+    return { success: true, emailMasked: maskAdminEmail(email) };
+}
+async function verifyAdminEmailVerificationCode(adminUser, inputCode) {
+    const code = cleanString(inputCode, 6);
+    if (!/^\d{6}$/.test(code)) {
+        throw httpError(400, 'Inserisci il codice numerico di 6 cifre.');
+    }
+    const ref = db.collection('admin_email_verification_codes').doc(adminUser.uid);
+    const snapshot = await ref.get();
+    if (!snapshot.exists) {
+        throw httpError(400, 'Codice non disponibile. Richiedi un nuovo codice.');
+    }
+    const data = snapshot.data() || {};
+    const expiresAtMs = data.expiresAt && typeof data.expiresAt.toMillis === 'function'
+        ? data.expiresAt.toMillis()
+        : 0;
+    if (!expiresAtMs || expiresAtMs <= Date.now()) {
+        await ref.delete();
+        throw httpError(410, 'Il codice è scaduto. Richiedine uno nuovo.');
+    }
+    const attempts = Number(data.attempts || 0);
+    if (attempts >= 5) {
+        await ref.delete();
+        throw httpError(429, 'Hai superato il numero massimo di tentativi. Richiedi un nuovo codice.');
+    }
+    const expectedHash = Buffer.from(String(data.codeHash || ''), 'hex');
+    const actualHash = Buffer.from(hashAdminEmailCode(adminUser.uid, String(data.salt || ''), code), 'hex');
+    const matches = expectedHash.length === actualHash.length
+        && crypto.timingSafeEqual(expectedHash, actualHash);
+    if (!matches) {
+        const nextAttempts = attempts + 1;
+        if (nextAttempts >= 5) {
+            await ref.delete();
+            throw httpError(429, 'Codice errato. Hai esaurito i tentativi: richiedi un nuovo codice.');
+        }
+        await ref.update({ attempts: nextAttempts });
+        throw httpError(400, `Codice errato. Tentativi rimasti: ${5 - nextAttempts}.`);
+    }
+    await ref.delete();
+    const authUser = await admin.auth().getUser(adminUser.uid);
+    const sessionToken = createAdminPanelSession(adminUser.uid, cleanString(authUser.email, 254).toLowerCase());
+    return {
+        success: true,
+        sessionToken,
+        expiresIn: 30 * 24 * 60 * 60
+    };
 }
 async function handleCreateQuote(req, res, adminUser) {
     const body = req.body;
@@ -598,10 +756,19 @@ module.exports = async function handler(req, res) {
     if (checkRateLimit(req)) {
         return sendJson(res, 429, { error: 'Troppe richieste. Riprova tra un minuto.' });
     }
-    try {
-        const adminUser = await verifyAdmin(req);
+        try {
         const body = req.body && typeof req.body === 'object' ? req.body : {};
         const action = cleanString(body.action, 80);
+        const isVerificationAction = ['send_admin_email_code', 'verify_admin_email_code'].includes(action);
+        const adminUser = await verifyAdmin(req, !isVerificationAction);
+        if (action === 'send_admin_email_code') {
+            const result = await sendAdminEmailVerificationCode(adminUser);
+            return sendJson(res, 200, result);
+        }
+        if (action === 'verify_admin_email_code') {
+            const result = await verifyAdminEmailVerificationCode(adminUser, body.code);
+            return sendJson(res, 200, result);
+        }
         if (action === 'create_quote') {
             return await handleCreateQuote(req, res, adminUser);
         }
@@ -1518,7 +1685,86 @@ if (action === 'delete_support_request') {
                 results: resendResults
             });
         }
-        return sendJson(res, 400, { error: 'Azione non riconosciuta' });
+                if (action === 'get_calendar_events') {
+            const year = Number(body.year);
+            if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+                return sendJson(res, 400, { error: 'Anno del calendario non valido.' });
+            }
+            const startDate = `${year}-01-01`;
+            const endDate = `${year}-12-31`;
+            const snapshot = await db.collection('admin_calendar_events')
+                .where('date', '>=', startDate)
+                .where('date', '<=', endDate)
+                .orderBy('date', 'asc')
+                .get();
+            const events = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...serializeData(doc.data())
+            }));
+            events.sort((a, b) => {
+                const dateOrder = String(a.date).localeCompare(String(b.date));
+                return dateOrder || String(a.time || '').localeCompare(String(b.time || ''));
+            });
+            return sendJson(res, 200, { data: events });
+        }
+        if (action === 'save_calendar_event') {
+            const eventId = cleanString(body.eventId, 150);
+            const date = cleanString(body.date, 10);
+            const title = cleanString(body.title, 160);
+            const time = cleanString(body.time, 5);
+            const notes = cleanString(body.notes, 4000);
+            const eventYear = Number(date.slice(0, 4));
+            if (!date || eventYear < 2000 || eventYear > 2100 || !isValidDateOnly(date)) {
+                return sendJson(res, 400, { error: 'Inserisci una data valida compresa tra il 2000 e il 2100.' });
+            }
+            if (!title) {
+                return sendJson(res, 400, { error: 'Il titolo del promemoria è obbligatorio.' });
+            }
+            if (time && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+                return sendJson(res, 400, { error: 'L’orario deve essere nel formato HH:MM.' });
+            }
+            const eventData = {
+                date,
+                title,
+                time,
+                notes,
+                updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+                updatedBy: adminUser.uid
+            };
+            if (eventId) {
+                if (!validDocumentId(eventId)) {
+                    return sendJson(res, 400, { error: 'ID promemoria non valido.' });
+                }
+                const eventRef = db.collection('admin_calendar_events').doc(eventId);
+                const existing = await eventRef.get();
+                if (!existing.exists) {
+                    return sendJson(res, 404, { error: 'Promemoria non trovato.' });
+                }
+                await eventRef.update(eventData);
+                return sendJson(res, 200, { success: true, id: eventId });
+            }
+            const eventRef = db.collection('admin_calendar_events').doc();
+            await eventRef.create({
+                ...eventData,
+                createdAt: admin.firestore.FieldValue.serverTimestamp(),
+                createdBy: adminUser.uid
+            });
+            return sendJson(res, 201, { success: true, id: eventRef.id });
+        }
+        if (action === 'delete_calendar_event') {
+            const eventId = cleanString(body.eventId, 150);
+            if (!validDocumentId(eventId)) {
+                return sendJson(res, 400, { error: 'ID promemoria non valido.' });
+            }
+            const eventRef = db.collection('admin_calendar_events').doc(eventId);
+            const existing = await eventRef.get();
+            if (!existing.exists) {
+                return sendJson(res, 404, { error: 'Promemoria non trovato.' });
+            }
+            await eventRef.delete();
+            return sendJson(res, 200, { success: true, id: eventId });
+        }
+return sendJson(res, 400, { error: 'Azione non riconosciuta' });
     } catch (error) {
         if (!error.status) {
         }
