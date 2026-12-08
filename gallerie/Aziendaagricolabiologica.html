@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podere Valverdi — Azienda Agricola Biologica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg-1:#f5f1e6;--bg-2:#e9e3d2;--bg-3:#dfe6d5;--surface:#fbf9f3;--surface-alt:#f0ebe0;--ink:#1e261c;--ink-muted:#546050;--accent:#3d6b35;--accent-2:#9e5a2b;--border:rgba(30,38,28,.14);--shadow:0 14px 36px rgba(30,38,28,.08);--overlay-bg:rgba(20,26,19,.72);--bar-grad:linear-gradient(90deg,#3d6b35,#9e5a2b);--drift-a:rgba(61,107,53,.11);--drift-b:rgba(158,90,43,.1)}
+[data-theme="dark"]{--bg-1:#141913;--bg-2:#1b2219;--bg-3:#172018;--surface:#1e261c;--surface-alt:#263023;--ink:#eef1ea;--ink-muted:#a9b5a4;--accent:#7ab06b;--accent-2:#d68952;--border:rgba(238,241,234,.15);--shadow:0 16px 40px rgba(0,0,0,.42);--overlay-bg:rgba(10,14,10,.82);--bar-grad:linear-gradient(90deg,#7ab06b,#d68952);--drift-a:rgba(122,176,107,.11);--drift-b:rgba(214,137,82,.09)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-1);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background-color .45s ease,color .4s ease}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+@keyframes leafDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(28px,-22px,0) scale(1.06)}}
+@keyframes gentlePulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ambient-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(64px);animation:leafDrift 14s ease-in-out infinite}
+.ambient-orb.one{width:380px;height:380px;top:-90px;right:-70px;background:var(--drift-a)}
+.ambient-orb.two{width:320px;height:320px;bottom:8%;left:-90px;background:var(--drift-b);animation-delay:-6s}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg-1) 84%,transparent);border-bottom:1px solid var(--border);transition:background-color .4s ease,border-color .4s ease}
+.nav-wrap{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:24px;height:24px;color:var(--accent);animation:gentlePulse 5s ease-in-out infinite}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:.9rem}
+.nav-links a{text-decoration:none;color:var(--ink-muted);font-weight:500;transition:color .25s ease}
+.nav-links a:hover{color:var(--accent)}
+.theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--ink);transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s ease,border-color .35s ease}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.05);border-color:var(--accent);color:var(--accent)}
+.theme-toggle svg{width:19px;height:19px}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}
+.band{position:relative;z-index:1;padding:76px 24px;transition:background-color .45s ease}
+.band-1{background:var(--bg-1)}
+.band-2{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.band-3{background:var(--bg-3)}
+.container{max-width:1120px;margin:0 auto}
+.prose-narrow{max-width:68ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:12px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.12}
+h1{font-size:clamp(2.5rem,5vw,4.1rem);margin-bottom:18px}
+h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:14px}
+h3{font-size:1.45rem;margin-bottom:6px}
+.lead{font-size:1.05rem;color:var(--ink-muted);max-width:60ch}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn-primary{background:var(--accent);color:#fff}
+[data-theme="dark"] .btn-primary{color:#11180f}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-ghost{border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.hero-media{border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface)}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s ease}
+.hero-media:hover img{transform:scale(1.03)}
+.hero-caption{padding:12px 16px;font-size:.82rem;color:var(--ink-muted);display:flex;justify-content:space-between;gap:12px}
+.filters-bar{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 15px;border-radius:999px;font-size:.84rem;font-weight:500;background:var(--surface);color:var(--ink-muted);border:1px solid var(--border);transition:all .22s ease}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] .chip.active{color:#11180f}
+.month-row{display:flex;flex-wrap:wrap;gap:6px}
+.month-btn{padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:500;background:var(--surface-alt);color:var(--ink-muted);border:1px solid transparent;transition:all .2s ease}
+.month-btn:hover{color:var(--ink);border-color:var(--border)}
+.month-btn.active{background:var(--accent-2);color:#fff}
+[data-theme="dark"] .month-btn.active{color:#14110d}
+.produce-grid{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.produce-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease}
+.produce-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.produce-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.produce-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.produce-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.produce-price{font-size:.92rem;font-weight:600;color:var(--accent-2);white-space:nowrap}
+.produce-desc{font-size:.88rem;color:var(--ink-muted);max-width:44ch}
+.produce-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--ink-muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.produce-meta time{font-weight:500;color:var(--ink)}
+.add-btn{margin-top:10px;width:100%;padding:10px 14px;border-radius:11px;background:var(--surface-alt);color:var(--ink);border:1px solid var(--border);font-size:.86rem;font-weight:500;transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+.add-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] .add-btn:hover{color:#11180f}
+.crate-layout{margin-top:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.crate-panel,.crate-summary{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.crate-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.crate-item:last-child{border-bottom:none}
+.crate-item-info strong{display:block;font-size:.94rem;font-weight:600}
+.crate-item-info span{font-size:.8rem;color:var(--ink-muted)}
+.qty-box{display:inline-flex;align-items:center;gap:8px}
+.qty-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);font-size:1rem;font-weight:600;display:grid;place-items:center;transition:background-color .2s ease,color .2s ease}
+.qty-btn:hover{background:var(--accent);color:#fff}
+.qty-val{min-width:20px;text-align:center;font-weight:600;font-size:.9rem}
+.meter-track{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden;margin:14px 0 18px;border:1px solid var(--border)}
+.meter-fill{height:100%;width:0;background:var(--bar-grad);transition:width .35s ease}
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.stat-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.stat-box span{display:block;font-size:.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em}
+.stat-box strong{font-size:1.25rem;font-weight:600}
+.basket-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px;font-size:.88rem}
+.basket-list li{display:flex;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px dashed var(--border);color:var(--ink-muted)}
+.basket-list li strong{color:var(--ink)}
+.crate-actions{display:flex;gap:10px;flex-wrap:wrap}
+.status-note{margin-top:12px;font-size:.82rem;color:var(--accent);min-height:1.2em}
+.site-footer{padding:36px 24px;background:var(--bg-2);border-top:1px solid var(--border);font-size:.85rem;color:var(--ink-muted)}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.dv-popup-overlay{position:fixed;inset:0;background:var(--overlay-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:var(--shadow);transform:translateY(40px) scale(.92);transition:transform .45s cubic-bezier(.16,1,.3,1),background-color .4s ease}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:var(--bar-grad)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .35s ease,background-color .3s ease,color .3s ease}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:var(--surface-alt);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,44px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.75;color:var(--ink-muted);margin-bottom:18px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--ink-muted);opacity:.85}
+@media(max-width:900px){.hero-grid,.produce-grid,.crate-layout{grid-template-columns:1fr}}
+@media(max-width:640px){.nav-links{display:none}.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body data-theme="light">
+<div class="ambient-field" aria-hidden="true">
+  <div class="ambient-orb one"></div>
+  <div class="ambient-orb two"></div>
+</div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      <span>Podere Valverdi</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#raccolto">Raccolto</a>
+      <a href="#cassetta">Cassetta Mista</a>
+      <a href="#campi">Campi e Stagioni</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="band band-1">
+    <div class="container hero-grid">
+      <div class="prose-narrow reveal">
+        <span class="eyebrow">Agricoltura Biologica Certificata</span>
+        <h1>Coltiviamo con il ritmo delle stagioni, senza forzature.</h1>
+        <p class="lead">Sottobosco, orti a rotazione e frutteti in collina. Raccogliamo ogni settimana solo ciò che il suolo offre in modo naturale, portando in tavola ortaggi e frutta a maturazione piena.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cassetta">Componi la cassetta</a>
+          <a class="btn btn-ghost" href="#raccolto">Esplora il raccolto</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQwpy06kGTDIinnlRQ08FPd00rHUMegz2TUJkisAaZh0-goDK_H7q7qnMvFETHPKoCPLEi5jKgz0pbF2Rk" alt="Cassetta in legno con ortaggi e frutta biologici appena raccolti">
+        <div class="hero-caption">
+          <span>Raccolta settimanale in campo</span>
+          <time datetime="2026-12">Dicembre 2026</time>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band band-2" id="raccolto">
+    <div class="container">
+      <div class="prose-narrow reveal">
+        <span class="eyebrow">Calendario e Produzione</span>
+        <h2>Prodotti di stagione</h2>
+        <p class="lead">Filtra per stagione o seleziona un mese per vedere quali raccolti sono disponibili e aggiungerli alla tua cassetta mista.</p>
+      </div>
+      <div class="filters-bar reveal">
+        <div class="chip-row" id="seasonFilters">
+          <button class="chip active" type="button" data-season="all">Tutte le stagioni</button>
+          <button class="chip" type="button" data-season="inverno">Inverno</button>
+          <button class="chip" type="button" data-season="primavera">Primavera</button>
+          <button class="chip" type="button" data-season="estate">Estate</button>
+          <button class="chip" type="button" data-season="autunno">Autunno</button>
+        </div>
+        <div class="month-row" id="monthFilters"></div>
+      </div>
+      <div class="produce-grid" id="produceGrid"></div>
+    </div>
+  </section>
+  <section class="band band-3" id="cassetta">
+    <div class="container">
+      <div class="prose-narrow reveal">
+        <span class="eyebrow">Ritiro in Azienda o Consegna Locale</span>
+        <h2>Cassetta mista componibile</h2>
+        <p class="lead">Scegli le quantità per ciascun raccolto. Il peso complessivo, il prezzo e la composizione della cassetta si aggiornano automaticamente.</p>
+      </div>
+      <div class="crate-layout reveal">
+        <div class="crate-panel" id="crateBuilder"></div>
+        <aside class="crate-summary">
+          <h3>Riepilogo cassetta</h3>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="weightMeter"></div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span>Peso totale</span>
+              <strong id="totalWeight">0,0 kg</strong>
+            </div>
+            <div class="stat-box">
+              <span>Totale stimato</span>
+              <strong id="totalPrice">€ 0,00</strong>
+            </div>
+          </div>
+          <ul class="basket-list" id="basketList">
+            <li><span>Nessun prodotto selezionato</span><strong>0 kg</strong></li>
+          </ul>
+          <div class="crate-actions">
+            <button class="btn btn-primary" id="confirmCrateBtn" type="button">Prenota cassetta</button>
+            <button class="btn btn-ghost" id="clearCrateBtn" type="button">Svuota</button>
+          </div>
+          <p class="status-note" id="crateStatus"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="band band-1" id="campi">
+    <div class="container hero-grid">
+      <div class="hero-media reveal">
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSmCXsFioNtYcDecPuxAR9GZnQqgeIyQfOyksD5IE_JxVu3o4tOP2mnApmzafrS2ThNKd1bkno4sR00K0I" alt="Casale rurale e colline coltivate illuminate dalla luce del mattino">
+        <div class="hero-caption">
+          <span>Rotazione colturale e sovesci naturali</span>
+          <time datetime="2026-01-01">Ciclo annuale</time>
+        </div>
+      </div>
+      <div class="prose-narrow reveal">
+        <span class="eyebrow">Pratiche Agronomiche</span>
+        <h2>Suolo vivo, acqua misurata, zero chimica di sintesi.</h2>
+        <p class="lead">Alterniamo leguminose, brassiche, ortaggi da radice e frutteti per preservare la sostanza organica e favorire la biodiversità utile lungo i margini dei campi.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="#raccolto">Torna ai raccolti</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Podere Valverdi — Coltivazione biologica su parcelle collinari</span>
+    <time datetime="2026">Anno agricolo 2026</time>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button" aria-label="Chiudi avviso">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const months=[
+  {num:1,short:"Gen",name:"Gennaio",season:"inverno"},
+  {num:2,short:"Feb",name:"Febbraio",season:"inverno"},
+  {num:3,short:"Mar",name:"Marzo",season:"primavera"},
+  {num:4,short:"Apr",name:"Aprile",season:"primavera"},
+  {num:5,short:"Mag",name:"Maggio",season:"primavera"},
+  {num:6,short:"Giu",name:"Giugno",season:"estate"},
+  {num:7,short:"Lug",name:"Luglio",season:"estate"},
+  {num:8,short:"Ago",name:"Agosto",season:"estate"},
+  {num:9,short:"Set",name:"Settembre",season:"autunno"},
+  {num:10,short:"Ott",name:"Ottobre",season:"autunno"},
+  {num:11,short:"Nov",name:"Novembre",season:"autunno"},
+  {num:12,short:"Dic",name:"Dicembre",season:"inverno"}
+];
+const products=[
+  {
+    id:"cavolo-riccio",
+    name:"Cavolo Riccio e Pomodori da Serbo",
+    pricePerKg:3.4,
+    unitKg:0.5,
+    season:"inverno",
+    months:[11,12,1,2],
+    harvestLabel:"Raccolta Nov – Feb",
+    isoDate:"2026-12",
+    img:"https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcT0aeInq8WnRhU-3Afzppt-Wo8VSPU-WEU4JKizJTPs-8sqs8ZZ8C18__Um6CUlUmdaSg0kHI0Z2CSfvnE",
+    alt:"Foglie di cavolo riccio e pomodori maturi su cassetta in legno",
+    desc:"Foglie croccanti temprate dal freddo e pomodori conservati su graticcio."
+  },
+  {
+    id:"mele-frutteto",
+    name:"Mele Antiche del Frutteto",
+    pricePerKg:2.8,
+    unitKg:1.0,
+    season:"autunno",
+    months:[9,10,11,12,1],
+    harvestLabel:"Raccolta Set – Gen",
+    isoDate:"2026-10",
+    img:"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSPQ4A-oQm8QpkFP9H8ISsemrDUh0pGzgc2Tg4YeHt20DyaZx92C0iYqzZ46iG-9HlUmLk44mtLq5QXn3E",
+    alt:"Cassette con mele verdi e gialle raccolte nell'orto frutteto",
+    desc:"Polpa aromatica e compatta, ideale per consumo fresco, cottura o conserve."
+  },
+  {
+    id:"cesta-ortaggi",
+    name:"Cesta Ortaggi di Campo",
+    pricePerKg:3.6,
+    unitKg:1.0,
+    season:"estate",
+    months:[5,6,7,8,9,10],
+    harvestLabel:"Raccolta Mag – Ott",
+    isoDate:"2026-07",
+    img:"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQwpy06kGTDIinnlRQ08FPd00rHUMegz2TUJkisAaZh0-goDK_H7q7qnMvFETHPKoCPLEi5jKgz0pbF2Rk",
+    alt:"Cassetta piena di ortaggi misti, zucche, cavolfiori e frutta estiva",
+    desc:"Selezione mista di ortaggi di stagione raccolti all'alba nei campi aperti."
+  },
+  {
+    id:"zucche-radici",
+    name:"Zucche, Patate e Radici d'Inverno",
+    pricePerKg:2.5,
+    unitKg:1.0,
+    season:"inverno",
+    months:[10,11,12,1,2,3],
+    harvestLabel:"Raccolta Ott – Mar",
+    isoDate:"2026-12",
+    img:"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQwpy06kGTDIinnlRQ08FPd00rHUMegz2TUJkisAaZh0-goDK_H7q7qnMvFETHPKoCPLEi5jKgz0pbF2Rk",
+    alt:"Ortaggi invernali e tuberi in cassetta di legno",
+    desc:"Colture da serbo ricche di sapore, perfette per zuppe, vellutate e forni."
+  },
+  {
+    id:"primizie-orto",
+    name:"Primizie e Foglie Tenere",
+    pricePerKg:3.9,
+    unitKg:0.5,
+    season:"primavera",
+    months:[3,4,5,6],
+    harvestLabel:"Raccolta Mar – Giu",
+    isoDate:"2026-04",
+    img:"https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcT0aeInq8WnRhU-3Afzppt-Wo8VSPU-WEU4JKizJTPs-8sqs8ZZ8C18__Um6CUlUmdaSg0kHI0Z2CSfvnE",
+    alt:"Foglie verdi fresche e ortaggi di primavera",
+    desc:"Germogli e foglie giovani dal sapore delicato dopo il risveglio primaverile."
+  },
+  {
+    id:"frutta-autunnale",
+    name:"Frutta d'Autunno e Raccolto Tardivo",
+    pricePerKg:3.2,
+    unitKg:1.0,
+    season:"autunno",
+    months:[9,10,11],
+    harvestLabel:"Raccolta Set – Nov",
+    isoDate:"2026-10",
+    img:"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSPQ4A-oQm8QpkFP9H8ISsemrDUh0pGzgc2Tg4YeHt20DyaZx92C0iYqzZ46iG-9HlUmLk44mtLq5QXn3E",
+    alt:"Frutta fresca raccolta nelle cassette del frutteto",
+    desc:"Raccolte autunnali equilibrati tra dolcezza e acidità naturale."
+  }
+];
+const state={
+  season:"all",
+  month:null,
+  units:Object.fromEntries(products.map(p=>[p.id,p.id==="cavolo-riccio"||p.id==="mele-frutteto"?1:0]))
+};
+const produceGrid=document.getElementById("produceGrid");
+const seasonFilters=document.getElementById("seasonFilters");
+const monthFilters=document.getElementById("monthFilters");
+const crateBuilder=document.getElementById("crateBuilder");
+const totalWeightEl=document.getElementById("totalWeight");
+const totalPriceEl=document.getElementById("totalPrice");
+const basketListEl=document.getElementById("basketList");
+const weightMeterEl=document.getElementById("weightMeter");
+const crateStatusEl=document.getElementById("crateStatus");
+const fmtKg=v=>`${v.toFixed(1).replace(".",",")} kg`;
+const fmtEur=v=>`€ ${v.toFixed(2).replace(".",",")}`;
+function renderMonths(){
+  monthFilters.innerHTML=months.map(m=>
+    `<button class="month-btn${state.month===m.num?" active":""}" type="button" data-month="${m.num}">${m.short}</button>`
+  ).join("");
+}
+function getFilteredProducts(){
+  return products.filter(p=>{
+    const matchSeason=state.season==="all"||p.season===state.season;
+    const matchMonth=!state.month||p.months.includes(state.month);
+    return matchSeason&&matchMonth;
+  });
+}
+function renderProducts(){
+  const list=getFilteredProducts();
+  if(!list.length){
+    produceGrid.innerHTML=`<article class="produce-card"><div class="produce-body"><h3>Nessun raccolto in questo filtro</h3><p class="produce-desc">Seleziona un altro mese o torna a tutte le stagioni.</p></div></article>`;
+    return;
+  }
+  produceGrid.innerHTML=list.map(p=>`
+    <article class="produce-card">
+      <img src="${p.img}" alt="${p.alt}">
+      <div class="produce-body">
+        <div class="produce-top">
+          <h3>${p.name}</h3>
+          <span class="produce-price">${fmtEur(p.pricePerKg)}/kg</span>
+        </div>
+        <p class="produce-desc">${p.desc}</p>
+        <div class="produce-meta">
+          <span>Stagione: <strong>${p.season}</strong></span>
+          <time datetime="${p.isoDate}">${p.harvestLabel}</time>
+        </div>
+        <button class="add-btn" type="button" data-add="${p.id}">Aggiungi +${fmtKg(p.unitKg)}</button>
+      </div>
+    </article>
+  `).join("");
+}
+function renderCrateBuilder(){
+  crateBuilder.innerHTML=products.map(p=>{
+    const count=state.units[p.id]||0;
+    const kg=count*p.unitKg;
+    return `
+      <div class="crate-item">
+        <div class="crate-item-info">
+          <strong>${p.name}</strong>
+          <span>Passo ${fmtKg(p.unitKg)} · ${fmtEur(p.pricePerKg)}/kg · Attuali: ${fmtKg(kg)}</span>
+        </div>
+        <div class="qty-box">
+          <button class="qty-btn" type="button" data-step="${p.id}" data-dir="-1" aria-label="Riduci ${p.name}">−</button>
+          <span class="qty-val">${count}</span>
+          <button class="qty-btn" type="button" data-step="${p.id}" data-dir="1" aria-label="Aumenta ${p.name}">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+function updateSummary(){
+  let weight=0,price=0;
+  const rows=[];
+  for(const p of products){
+    const count=state.units[p.id]||0;
+    if(count>0){
+      const kg=count*p.unitKg;
+      const sub=kg*p.pricePerKg;
+      weight+=kg;
+      price+=sub;
+      rows.push(`<li><span>${p.name} (${fmtKg(kg)})</span><strong>${fmtEur(sub)}</strong></li>`);
+    }
+  }
+  totalWeightEl.textContent=fmtKg(weight);
+  totalPriceEl.textContent=fmtEur(price);
+  basketListEl.innerHTML=rows.length?rows.join(""):`<li><span>Nessun prodotto selezionato</span><strong>0,0 kg</strong></li>`;
+  const targetKg=10;
+  const pct=Math.min(100,Math.round((weight/targetKg)*100));
+  weightMeterEl.style.width=`${pct}%`;
+  renderCrateBuilder();
+}
+seasonFilters.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-season]");
+  if(!btn)return;
+  state.season=btn.dataset.season;
+  seasonFilters.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===btn));
+  renderProducts();
+});
+monthFilters.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-month]");
+  if(!btn)return;
+  const m=Number(btn.dataset.month);
+  state.month=state.month===m?null:m;
+  renderMonths();
+  renderProducts();
+});
+produceGrid.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-add]");
+  if(!btn)return;
+  const id=btn.dataset.add;
+  state.units[id]=(state.units[id]||0)+1;
+  crateStatusEl.textContent="";
+  updateSummary();
+});
+crateBuilder.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-step]");
+  if(!btn)return;
+  const id=btn.dataset.step;
+  const dir=Number(btn.dataset.dir);
+  state.units[id]=Math.max(0,(state.units[id]||0)+dir);
+  crateStatusEl.textContent="";
+  updateSummary();
+});
+document.getElementById("clearCrateBtn").addEventListener("click",()=>{
+  for(const k of Object.keys(state.units))state.units[k]=0;
+  crateStatusEl.textContent="Cassetta svuotata.";
+  updateSummary();
+});
+document.getElementById("confirmCrateBtn").addEventListener("click",()=>{
+  const hasItems=Object.values(state.units).some(v=>v>0);
+  crateStatusEl.textContent=hasItems
+    ?`Cassetta preparata (${totalWeightEl.textContent} · ${totalPriceEl.textContent}) per la raccolta settimanale.`
+    :"Aggiungi almeno un prodotto per comporre la cassetta.";
+});
+const themeToggle=document.getElementById("themeToggle");
+themeToggle.addEventListener("click",()=>{
+  const isDark=document.body.getAttribute("data-theme")==="dark";
+  document.body.setAttribute("data-theme",isDark?"light":"dark");
+});
+const io=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      io.unobserve(entry.target);
+    }
+  }
+},{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+renderMonths();
+renderProducts();
+updateSummary();
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

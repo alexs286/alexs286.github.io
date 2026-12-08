@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATELIER LUME — Studio Fotografico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0d;
+  --surface:#181614;
+  --surface-2:#221f1c;
+  --ink:#f3efe8;
+  --muted:#a69e92;
+  --accent:#d6a87c;
+  --accent-soft:rgba(214,168,124,.14);
+  --border:rgba(243,239,232,.12);
+  --radius:14px;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+@keyframes floatAmbient{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(18px,-22px,0) scale(1.06)}
+}
+@keyframes pulseSlow{
+  0%,100%{opacity:.45;transform:scale(1)}
+  50%{opacity:.85;transform:scale(1.12)}
+}
+@keyframes driftFilm{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal[data-delay="1"]{transition-delay:.1s}
+.reveal[data-delay="2"]{transition-delay:.2s}
+.reveal[data-delay="3"]{transition-delay:.3s}
+.ambient-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(90px);animation:floatAmbient 14s ease-in-out infinite}
+.ambient-orb.one{width:420px;height:420px;top:-110px;right:-90px;background:rgba(214,168,124,.11)}
+.ambient-orb.two{width:340px;height:340px;bottom:8%;left:-110px;background:rgba(166,158,146,.08);animation-duration:18s;animation-direction:reverse}
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(15,14,13,.78);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:pulseSlow 3.6s ease-in-out infinite}
+.brand-name{font-family:var(--font-display);font-size:24px;letter-spacing:.12em;font-weight:500}
+.nav-links{display:flex;gap:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nav-links a{transition:color .25s}
+.nav-links a:hover{color:var(--accent)}
+.btn-outline{padding:10px 20px;border:1px solid var(--border);border-radius:999px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;transition:.3s}
+.btn-outline:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.hero{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:86px 28px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.hero-title{font-family:var(--font-display);font-size:clamp(46px,7vw,92px);line-height:.98;font-weight:400;letter-spacing:-.01em;margin-bottom:24px}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-sub{max-width:540px;color:var(--muted);font-size:16px;font-weight:300;margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn-primary{padding:14px 28px;border-radius:999px;background:var(--accent);color:#141210;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:.3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(214,168,124,.24)}
+.hero-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:grid;gap:20px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.stat-num{font-family:var(--font-display);font-size:34px;color:var(--accent);line-height:1}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.strip-wrap{overflow:hidden;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);padding:10px 0}
+.strip-track{display:flex;width:max-content;gap:14px;animation:driftFilm 22s linear infinite}
+.strip-tag{padding:6px 14px;border-radius:999px;background:rgba(243,239,232,.05);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gallery-section{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:36px 28px 96px}
+.gallery-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:36px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.section-heading{font-family:var(--font-display);font-size:clamp(32px,4vw,48px);font-weight:400}
+.filter-group{display:flex;flex-wrap:wrap;gap:10px}
+.filter-btn{padding:10px 20px;border-radius:999px;border:1px solid var(--border);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:.28s}
+.filter-btn:hover{border-color:var(--accent);color:var(--ink)}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#141210;font-weight:600}
+.masonry-grid{column-count:3;column-gap:22px}
+.shot-card{break-inside:avoid;margin-bottom:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:opacity .35s ease,transform .35s ease,border-color .3s ease}
+.shot-card.is-hidden{display:none}
+.shot-card:hover{border-color:rgba(214,168,124,.45)}
+.shot-figure{position:relative;overflow:hidden;cursor:zoom-in}
+.shot-figure img{width:100%;object-fit:cover;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.shot-card:hover .shot-figure img{transform:scale(1.03)}
+.shot-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,14,13,.82) 0%,rgba(15,14,13,.15) 48%,transparent 100%);opacity:.75;transition:opacity .35s ease;pointer-events:none}
+.shot-card:hover .shot-overlay{opacity:.95}
+.shot-meta{padding:16px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.shot-cat{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.shot-title{font-family:var(--font-display);font-size:23px;font-weight:400;line-height:1.15}
+.shot-specs{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
+.info-section{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 28px 104px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:transform .35s ease,border-color .35s ease}
+.info-card:hover{transform:translateY(-4px);border-color:rgba(214,168,124,.35)}
+.info-num{font-family:var(--font-display);font-size:28px;color:var(--accent);margin-bottom:10px}
+.info-title{font-family:var(--font-display);font-size:26px;font-weight:400;margin-bottom:10px}
+.info-text{font-size:14px;color:var(--muted);font-weight:300}
+.footer{position:relative;z-index:1;border-top:1px solid var(--border);background:var(--surface)}
+.footer-inner{max-width:1320px;margin:0 auto;padding:34px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+dialog.lightbox{width:min(980px,94vw);max-width:none;margin:auto;padding:0;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 32px 90px rgba(0,0,0,.72)}
+dialog.lightbox::backdrop{background:rgba(9,8,8,.84);backdrop-filter:blur(8px)}
+.lb-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border)}
+.lb-counter{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lb-actions{display:flex;align-items:center;gap:8px}
+.lb-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:16px;transition:.25s}
+.lb-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.lb-body{padding:20px 22px 24px;display:grid;gap:16px}
+.lb-stage{display:flex;align-items:center;justify-content:center;background:#0b0a09;border-radius:12px;border:1px solid var(--border);max-height:66vh;overflow:hidden}
+.lb-stage img{max-height:66vh;width:auto;max-width:100%;object-fit:contain}
+.lb-caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.lb-title{font-family:var(--font-display);font-size:30px;font-weight:400}
+.lb-desc{font-size:13px;color:var(--muted)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(15,14,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(214,168,124,.26);box-shadow:0 30px 90px rgba(0,0,0,.65);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),rgba(214,168,124,.15))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:rgba(214,168,124,.14);color:var(--accent);font-size:22px;cursor:pointer;transition:.35s;font-family:var(--font-body)}
+.dv-popup-close:hover{background:var(--accent);color:#141210;transform:rotate(90deg)}
+.dv-popup-content{padding:56px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:rgba(214,168,124,.14);border:1px solid rgba(214,168,124,.28);color:var(--accent);font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-family:var(--font-body)}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(34px,5vw,48px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:18px}
+.dv-popup-text{font-size:16px;line-height:1.8;color:#dad3c8;font-weight:300;margin-bottom:22px;font-family:var(--font-body)}
+.dv-popup-note{font-size:13px;line-height:1.7;color:var(--muted);font-family:var(--font-body)}
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding-top:64px}
+  .masonry-grid{column-count:2}
+  .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .masonry-grid{column-count:1}
+  .dv-popup-content{padding:50px 24px 30px}
+  .dv-popup-title{font-size:34px}
+  .dv-popup-text{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="ambient-layer" aria-hidden="true">
+  <div class="ambient-orb one"></div>
+  <div class="ambient-orb two"></div>
+</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">ATELIER LUME</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#archivio">Archivio</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <a href="#contatti" class="btn-outline">Prenota Set</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="reveal">
+      <div class="eyebrow">Luce Naturale &amp; Medio Formato</div>
+      <h1 class="hero-title">Immagini che <em>restano</em> nel tempo.</h1>
+      <p class="hero-sub">Studio fotografico specializzato in ritratti d’autore, editoriale moda e still life materico. Sala posa luminosa, ottiche fisse e stampa fine art.</p>
+      <div class="hero-actions">
+        <a href="#archivio" class="btn-primary">Esplora il Portfolio</a>
+        <a href="#servizi" class="btn-outline">Scopri lo Studio</a>
+      </div>
+    </div>
+    <aside class="hero-panel reveal" data-delay="1">
+      <div class="stat-row">
+        <div>
+          <div class="stat-num">140 m²</div>
+          <div class="stat-label">Sala Posa</div>
+        </div>
+        <div>
+          <div class="stat-num">100 MP</div>
+          <div class="stat-label">Medio Formato</div>
+        </div>
+        <div>
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Luce &amp; Flash</div>
+        </div>
+      </div>
+      <div class="strip-wrap" aria-hidden="true">
+        <div class="strip-track">
+          <span class="strip-tag">Ritratti</span>
+          <span class="strip-tag">Moda</span>
+          <span class="strip-tag">Still Life</span>
+          <span class="strip-tag">Luce Diffusa</span>
+          <span class="strip-tag">Stampa Fine Art</span>
+          <span class="strip-tag">Ritratti</span>
+          <span class="strip-tag">Moda</span>
+          <span class="strip-tag">Still Life</span>
+          <span class="strip-tag">Luce Diffusa</span>
+          <span class="strip-tag">Stampa Fine Art</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <section id="archivio" class="gallery-section">
+    <div class="gallery-bar reveal">
+      <h2 class="section-heading">Selezione Lavori</h2>
+      <div class="filter-group" role="tablist" aria-label="Filtra per categoria">
+        <button class="filter-btn active" data-filter="all" type="button">Tutti</button>
+        <button class="filter-btn" data-filter="ritratti" type="button">Ritratti</button>
+        <button class="filter-btn" data-filter="moda" type="button">Moda</button>
+        <button class="filter-btn" data-filter="still-life" type="button">Still Life</button>
+      </div>
+    </div>
+    <div class="masonry-grid" id="masonryGrid">
+      <article class="shot-card reveal" data-category="ritratti" data-index="0">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=82" alt="Ritratto in penombra con luce laterale calda" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Ritratti</div>
+            <h3 class="shot-title">Soglia d’Ombra</h3>
+          </div>
+          <span class="shot-specs">85mm · f/2.0</span>
+        </div>
+      </article>
+      <article class="shot-card reveal" data-delay="1" data-category="moda" data-index="1">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=82" alt="Scatto editoriale moda su fondale neutro" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Moda</div>
+            <h3 class="shot-title">Abito in Seta Grezza</h3>
+          </div>
+          <span class="shot-specs">70mm · f/5.6</span>
+        </div>
+      </article>
+      <article class="shot-card reveal" data-delay="2" data-category="still-life" data-index="2">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=82" alt="Composizione still life con volumi e luce radente" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Still Life</div>
+            <h3 class="shot-title">Geometrie su Tavolo</h3>
+          </div>
+          <span class="shot-specs">90mm · f/8.0</span>
+        </div>
+      </article>
+      <article class="shot-card reveal" data-category="moda" data-index="3">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=82" alt="Lookbook moda con taglio di luce drammatico" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Moda</div>
+            <h3 class="shot-title">Siluette Autunnale</h3>
+          </div>
+          <span class="shot-specs">50mm · f/4.0</span>
+        </div>
+      </article>
+      <article class="shot-card reveal" data-delay="1" data-category="still-life" data-index="4">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=82" alt="Oggetti e texture in composizione minimalista" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Still Life</div>
+            <h3 class="shot-title">Materia &amp; Rilievo</h3>
+          </div>
+          <span class="shot-specs">120mm · f/11</span>
+        </div>
+      </article>
+      <article class="shot-card reveal" data-delay="2" data-category="ritratti" data-index="5">
+        <figure class="shot-figure">
+          <picture>
+            <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=82" alt="Ritratto frontale con luce morbida e tono caldo" loading="lazy">
+          </picture>
+          <div class="shot-overlay"></div>
+        </figure>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-cat">Ritratti</div>
+            <h3 class="shot-title">Sguardo Calmo</h3>
+          </div>
+          <span class="shot-specs">85mm · f/2.8</span>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="servizi" class="info-section">
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <div class="info-num">01</div>
+        <h3 class="info-title">Ritratti &amp; Editoriale</h3>
+        <p class="info-text">Sessioni su misura per artisti, creativi e riviste con direzione luce dedicata e selezione scatti in tempo reale.</p>
+      </div>
+      <div class="info-card reveal" data-delay="1">
+        <div class="info-num">02</div>
+        <h3 class="info-title">Campagne Moda</h3>
+        <p class="info-text">Produzioni visive per collezioni stagionali, lookbook e capsule con fondali su misura e set modulari.</p>
+      </div>
+      <div class="info-card reveal" data-delay="2">
+        <div class="info-num">03</div>
+        <h3 class="info-title">Still Life &amp; Oggetti</h3>
+        <p class="info-text">Valorizzazione di ceramiche, arredi, profumeria e oggetti d’uso con controllo millimetrico di ombre e riflessi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contatti" class="footer">
+  <div class="footer-inner">
+    <span>ATELIER LUME — Studio Fotografico</span>
+    <span>ciao@atelierlume.example · Lun–Sab 09:00–19:30</span>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightboxDialog" aria-label="Anteprima fotografia">
+  <div class="lb-head">
+    <span class="lb-counter" id="lbCounter">1 / 6</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbPrev" aria-label="Immagine precedente">&#8592;</button>
+      <button type="button" class="lb-btn" id="lbNext" aria-label="Immagine successiva">&#8594;</button>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Chiudi anteprima">&times;</button>
+    </div>
+  </div>
+  <div class="lb-body">
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-caption">
+      <h3 class="lb-title" id="lbTitle"></h3>
+      <span class="lb-desc" id="lbDesc"></span>
+    </div>
+  </div>
+</dialog>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const reveals=document.querySelectorAll(".reveal");
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  reveals.forEach(el=>io.observe(el));
+  const filterBtns=document.querySelectorAll(".filter-btn");
+  const cards=Array.from(document.querySelectorAll(".shot-card"));
+  const dialog=document.getElementById("lightboxDialog");
+  const lbImg=document.getElementById("lbImg");
+  const lbTitle=document.getElementById("lbTitle");
+  const lbDesc=document.getElementById("lbDesc");
+  const lbCounter=document.getElementById("lbCounter");
+  const lbPrev=document.getElementById("lbPrev");
+  const lbNext=document.getElementById("lbNext");
+  const lbClose=document.getElementById("lbClose");
+  let visibleCards=[...cards];
+  let currentIdx=0;
+  const getCardData=(card)=>{
+    const source=card.querySelector("source");
+    const img=card.querySelector("img");
+    const cat=card.querySelector(".shot-cat")?.textContent.trim()||"";
+    const title=card.querySelector(".shot-title")?.textContent.trim()||"";
+    const specs=card.querySelector(".shot-specs")?.textContent.trim()||"";
+    return{
+      src:source?source.getAttribute("srcset").split(" ")[0]:img.src,
+      alt:img.alt,
+      title,
+      desc:`${cat} · ${specs}`
+    };
+  };
+  const renderLightbox=(idx)=>{
+    if(!visibleCards.length)return;
+    currentIdx=(idx+visibleCards.length)%visibleCards.length;
+    const data=getCardData(visibleCards[currentIdx]);
+    lbImg.src=data.src;
+    lbImg.alt=data.alt;
+    lbTitle.textContent=data.title;
+    lbDesc.textContent=data.desc;
+    lbCounter.textContent=`${currentIdx+1} / ${visibleCards.length}`;
+  };
+  const openLightbox=(card)=>{
+    visibleCards=cards.filter(c=>!c.classList.contains("is-hidden"));
+    const idx=visibleCards.indexOf(card);
+    if(idx===-1)return;
+    renderLightbox(idx);
+    if(typeof dialog.showModal==="function"){
+      dialog.showModal();
+    }else{
+      dialog.setAttribute("open","");
+    }
+  };
+  const closeLightbox=()=>{
+    if(typeof dialog.close==="function"){
+      dialog.close();
+    }else{
+      dialog.removeAttribute("open");
+    }
+  };
+  filterBtns.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      filterBtns.forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter=btn.dataset.filter;
+      cards.forEach(card=>{
+        const match=filter==="all"||card.dataset.category===filter;
+        card.classList.toggle("is-hidden",!match);
+      });
+      visibleCards=cards.filter(c=>!c.classList.contains("is-hidden"));
+    });
+  });
+  cards.forEach(card=>{
+    const fig=card.querySelector(".shot-figure");
+    fig.addEventListener("click",()=>openLightbox(card));
+  });
+  lbPrev.addEventListener("click",()=>renderLightbox(currentIdx-1));
+  lbNext.addEventListener("click",()=>renderLightbox(currentIdx+1));
+  lbClose.addEventListener("click",closeLightbox);
+  dialog.addEventListener("click",(e)=>{
+    if(e.target===dialog)closeLightbox();
+  });
+  window.addEventListener("keydown",(e)=>{
+    if(!dialog.open)return;
+    if(e.key==="ArrowLeft"){e.preventDefault();renderLightbox(currentIdx-1)}
+    else if(e.key==="ArrowRight"){e.preventDefault();renderLightbox(currentIdx+1)}
+    else if(e.key==="Escape"){e.preventDefault();closeLightbox()}
+  });
+  const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+  setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+  b.onclick=c;
+  p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

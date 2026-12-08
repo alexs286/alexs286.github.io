@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light" data-activity="saggistica">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta &amp; Inchiostro — Libreria Indipendente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--surface-2:#ede8dc;--ink:#1b1a17;--muted:#5c584f;--accent:#8f3d2e;--accent-2:#2c5e4f;--border:rgba(27,26,23,.12);--shadow-cover:0 10px 22px -6px rgba(27,26,23,.22),0 2px 6px rgba(27,26,23,.08);--radius:14px;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrainsMono',monospace;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="dark"]{--bg:#141311;--surface:#1e1c19;--surface-2:#282521;--ink:#f0ece1;--muted:#a69f91;--accent:#d97757;--accent-2:#5fa892;--border:rgba(240,236,225,.14);--shadow-cover:0 12px 26px -6px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.4)}
+[data-activity="narrativa"]{--accent:#7a3e65;--accent-2:#3b5978;--bg:#f8f4f6;--surface:#fffcfd;--surface-2:#efe7ec}
+[data-theme="dark"][data-activity="narrativa"]{--bg:#161215;--surface:#211b20;--surface-2:#2c242b;--accent:#c97ba8;--accent-2:#6b93bd}
+[data-activity="fumetti"]{--accent:#c44526;--accent-2:#1e6b7b;--bg:#f7f5ee;--surface:#fffffb;--surface-2:#ebe6d5}
+[data-theme="dark"][data-activity="fumetti"]{--bg:#121517;--surface:#1b2024;--surface-2:#252c31;--accent:#eb6b4b;--accent-2:#4db6c9}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.6;transition:background .45s var(--ease),color .45s var(--ease);overflow-x:hidden}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseBar{0%,100%{opacity:.75}50%{opacity:1}}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:120;transition:width .12s linear}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-visible{opacity:1;transform:none}
+.topbar{position:sticky;top:0;z-index:90;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:var(--font-serif);font-size:1.75rem;font-weight:600;letter-spacing:-.01em}
+.brand-tag{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+.controls-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.activity-switch{display:inline-flex;background:var(--surface-2);padding:4px;border-radius:999px;border:1px solid var(--border);gap:2px}
+.act-btn{border:none;background:transparent;color:var(--muted);font-family:var(--font-sans);font-size:.78rem;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .25s var(--ease)}
+.act-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent)}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--ease),background .25s,border-color .25s}
+.theme-btn:hover{transform:rotate(18deg) scale(1.05);border-color:var(--accent)}
+.hero{max-width:1240px;margin:0 auto;padding:52px 24px 36px;display:grid;grid-template-columns:1.3fr .9fr;gap:32px;align-items:center}
+.hero-kicker{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hero-kicker::before{content:"";width:18px;height:2px;background:var(--accent-2)}
+.hero-title{font-family:var(--font-serif);font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.06;font-weight:400;margin-bottom:16px}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:1rem;max-width:56ch;margin-bottom:24px}
+.hero-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.04);animation:floatSlow 7s ease-in-out infinite}
+.hero-panel-label{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.hero-quote{font-family:var(--font-serif);font-size:1.35rem;font-style:italic;line-height:1.35;color:var(--ink);margin-bottom:10px}
+.hero-cite{font-size:.82rem;color:var(--accent);font-weight:500}
+.toolbar{max-width:1240px;margin:0 auto;padding:0 24px 28px;display:flex;flex-direction:column;gap:14px}
+.toolbar-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.search-wrap{position:relative;flex:1 1 280px;max-width:460px}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-input{width:100%;padding:11px 16px 11px 42px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:.9rem;outline:none;transition:border-color .25s,box-shadow .25s}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{padding:8px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .25s var(--ease)}
+.pill:hover{color:var(--ink);border-color:var(--ink)}
+.pill.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.librarian-pill.active{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.main-wrap{max-width:1240px;margin:0 auto;padding:8px 24px 64px;display:flex;flex-direction:column;gap:44px}
+.shelf-section{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);padding:24px 24px 28px;position:relative}
+.shelf-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.shelf-title{font-family:var(--font-serif);font-size:1.75rem;font-weight:600}
+.shelf-meta{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+.shelf-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,250px);gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.shelf-track.grid-mode{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));overflow-x:visible;scroll-snap-type:none}
+.book-card{scroll-snap-align:start;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s;cursor:pointer}
+.book-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 16px 30px rgba(0,0,0,.09)}
+.cover-box{aspect-ratio:3/4;border-radius:10px;overflow:hidden;position:relative;box-shadow:var(--shadow-cover);background:var(--surface-2)}
+.cover-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.book-card:hover .cover-box img{transform:scale(1.04)}
+.badge-lib{position:absolute;top:10px;left:10px;background:var(--accent-2);color:#fff;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.book-genre{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.book-title{font-family:var(--font-serif);font-size:1.25rem;line-height:1.2;font-weight:600}
+.book-author{font-size:.84rem;color:var(--muted)}
+.book-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.avail-tag{font-size:.75rem;font-weight:500}
+.avail-ok{color:var(--accent-2)}
+.avail-low{color:var(--accent)}
+.open-btn{border:none;background:var(--surface-2);color:var(--ink);font-size:.78rem;font-weight:500;padding:6px 11px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s}
+.open-btn:hover{background:var(--accent);color:#fff}
+.quotes-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.quote-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.quote-card blockquote{font-family:var(--font-serif);font-size:1.25rem;font-style:italic;line-height:1.4}
+.quote-card cite{font-style:normal;font-size:.82rem;color:var(--muted)}
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted)}
+dialog.book-dialog{margin:auto;max-width:680px;width:calc(100% - 32px);border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--ink);padding:0;box-shadow:0 32px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog.book-dialog::backdrop{background:rgba(15,14,12,.65);backdrop-filter:blur(6px)}
+.dialog-body{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px;position:relative}
+.dialog-cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:var(--shadow-cover)}
+.dialog-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+.dialog-close:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dialog-title{font-family:var(--font-serif);font-size:2rem;line-height:1.15;margin-bottom:6px}
+.dialog-meta{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.dialog-synopsis{font-size:.94rem;line-height:1.68;margin-bottom:18px}
+.dialog-quote{border-left:3px solid var(--accent-2);padding-left:12px;font-family:var(--font-serif);font-style:italic;font-size:1.1rem;color:var(--muted);margin-bottom:18px}
+.dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reserve-btn{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:500;cursor:pointer;transition:opacity .2s,transform .2s}
+.reserve-btn:hover{opacity:.92;transform:translateY(-1px)}
+.reserve-btn:disabled{background:var(--surface-2);color:var(--muted);cursor:default;transform:none}
+.dv-popup-overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 78%,rgba(10,10,9,.78));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.45);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:pulseBar 3s ease-in-out infinite}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s;font-family:var(--font-sans)}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:54px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(34px,5vw,46px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--muted);font-weight:400;margin-bottom:20px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--muted);opacity:.85}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.dialog-body{grid-template-columns:1fr}.dialog-cover{max-width:180px;margin:0 auto}}
+@media(max-width:600px){.dv-popup-content{padding:48px 22px 28px}.dv-popup-title{font-size:32px}.shelf-track{grid-auto-columns:minmax(190px,72vw)}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-name" id="brandName">Carta &amp; Inchiostro</span>
+      <span class="brand-tag" id="brandTag">Saggistica &amp; Memorie</span>
+    </a>
+    <div class="controls-group">
+      <div class="activity-switch" role="group" aria-label="Attività di lettura">
+        <button class="act-btn active" data-activity="saggistica" type="button">Saggistica</button>
+        <button class="act-btn" data-activity="narrativa" type="button">Narrativa</button>
+        <button class="act-btn" data-activity="fumetti" type="button">Graphic &amp; Arte</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="hero reveal">
+  <div>
+    <div class="hero-kicker" id="heroKicker">Sala Lettura &amp; Catalogo Indipendente</div>
+    <h1 class="hero-title" id="heroTitle">Pagine scelte a mano, <em>senza algoritmo</em>.</h1>
+    <p class="hero-desc" id="heroDesc">Esplora gli scaffali curati dai nostri librai, cerca per titolo, autore o genere e apri la scheda di ogni volume per leggere sinossi, estratti e disponibilità in tempo reale.</p>
+  </div>
+  <div class="hero-panel">
+    <div class="hero-panel-label" id="panelLabel">Nota del banco librai</div>
+    <p class="hero-quote" id="panelQuote">“Una libreria indipendente è il luogo in cui un libro che non cercavi trova la strada verso di te.”</p>
+    <cite class="hero-cite" id="panelCite">— Banco Centrale, Via delle Officine</cite>
+  </div>
+</section>
+<section class="toolbar reveal">
+  <div class="toolbar-row">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="searchInput" type="search" placeholder="Cerca per titolo, autore o genere..." autocomplete="off">
+    </div>
+    <div class="filter-pills" id="genrePills"></div>
+  </div>
+  <div class="toolbar-row">
+    <div class="filter-pills">
+      <button class="pill librarian-pill" id="librarianToggle" type="button">Consigli dei librai</button>
+      <button class="pill" id="layoutToggle" type="button">Vista: Scaffale scorrevole</button>
+    </div>
+    <span class="shelf-meta" id="resultCounter"></span>
+  </div>
+</section>
+<main class="main-wrap">
+  <section class="shelf-section reveal" id="shelfSection">
+    <div class="shelf-header">
+      <h2 class="shelf-title" id="shelfHeading">Scaffale in evidenza</h2>
+      <span class="shelf-meta" id="shelfHint">Scorri orizzontalmente o clicca su un volume</span>
+    </div>
+    <div class="shelf-track" id="shelfTrack"></div>
+    <div class="empty-state" id="emptyState" hidden>Nessun volume corrisponde ai filtri selezionati. Prova a reimpostare la ricerca.</div>
+  </section>
+  <section class="reveal">
+    <div class="shelf-header">
+      <h2 class="shelf-title">Citazioni dagli scaffali</h2>
+      <span class="shelf-meta">Frammenti annotati in bottega</span>
+    </div>
+    <div class="quotes-strip" id="quotesStrip"></div>
+  </section>
+</main>
+<dialog class="book-dialog" id="bookDialog">
+  <div class="dialog-body">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Chiudi scheda">&times;</button>
+    <img class="dialog-cover" id="dialogCover" src="" alt="">
+    <div>
+      <div class="book-genre" id="dialogGenre"></div>
+      <h3 class="dialog-title" id="dialogTitle"></h3>
+      <p class="dialog-meta" id="dialogMeta"></p>
+      <p class="dialog-synopsis" id="dialogSynopsis"></p>
+      <blockquote class="dialog-quote" id="dialogQuote"></blockquote>
+      <div class="dialog-actions">
+        <span class="avail-tag" id="dialogAvail"></span>
+        <button class="reserve-btn" id="reserveBtn" type="button">Metti in hold al banco</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const BOOKS=[
+  {id:1,activity:"saggistica",title:"Geografie del Silenzio",author:"Martina Bellini",year:2025,genre:"Saggistica",librarianPick:true,copies:4,cover:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80",synopsis:"Un’indagine sul paesaggio acustico delle valli alpine e delle isole minori, tra antropologia, ecologia e memoria orale.",quote:"Ascoltare un luogo significa riconoscere il tempo che non corre.",cite:"Geografie del Silenzio, cap. II"},
+  {id:2,activity:"saggistica",title:"Architettura dei Ponti Minori",author:"Lorenzo Ferri",year:2024,genre:"Architettura",librarianPick:true,copies:2,cover:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80",synopsis:"Dalle passerelle in pietra a secco alle campate in acciaio fluviale: come piccole opere ingegneristiche cuciono le comunità.",quote:"Ogni campata è una promessa tesa sopra l’imprevisto.",cite:"Architettura dei Ponti Minori, p. 84"},
+  {id:3,activity:"saggistica",title:"Il Tempo degli Orti Urbani",author:"Chiara Valenti",year:2026,genre:"Ecologia",librarianPick:false,copies:5,cover:"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=600&q=80",synopsis:"Cronache e pratiche di coltivazione condivisa nei quartieri densi, con note su suolo, acqua piovana e stagionalità.",quote:"La terra restituisce sempre con la pazienza del seme.",cite:"Il Tempo degli Orti Urbani, p. 119"},
+  {id:4,activity:"saggistica",title:"Tipografia &amp; Piombo Mobile",author:"Davide Conti",year:2023,genre:"Storia del Libro",librarianPick:true,copies:1,cover:"https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&w=600&q=80",synopsis:"Storia delle piccole stamperie indipendenti e della cura tattile della pagina stampata nell’era degli schermi.",quote:"La spaziatura tra due lettere decide il respiro di un’intera frase.",cite:"Tipografia & Piombo Mobile, p. 47"},
+  {id:5,activity:"narrativa",title:"La Stazione delle Nebbie",author:"Elena Rinaldi",year:2025,genre:"Narrativa",librarianPick:true,copies:3,cover:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=80",synopsis:"In un borgo ferroviario ai piedi del colle, un capostazione raccoglie lettere mai ritirate che intrecciano vite lontane.",quote:"I treni passano anche quando nessuno ha un biglietto in tasca.",cite:"La Stazione delle Nebbie, p. 63"},
+  {id:6,activity:"narrativa",title:"L’Ultimo Faro di Sale",author:"Matteo Solari",year:2024,genre:"Racconti",librarianPick:false,copies:4,cover:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=600&q=80",synopsis:"Dodici racconti brevi legati dal vento di maestrale, dalla memoria del mare e da incontri inattesi all’alba.",quote:"Il mare non cancella i nomi: li rende più leggeri.",cite:"L’Ultimo Faro di Sale, p. 152"},
+  {id:7,activity:"narrativa",title:"Lettere da un Inverno Breve",author:"Sofia Marchetti",year:2026,genre:"Narrativa",librarianPick:true,copies:2,cover:"https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80",synopsis:"Due musicisti si scambiano appunti e spartiti incompleti durante un inverno insolitamente mite tra Milano e Trieste.",quote:"Ciò che non diciamo a voce trova rifugio in una battuta.",cite:"Lettere da un Inverno Breve, p. 98"},
+  {id:8,activity:"narrativa",title:"La Casa sul Cortile di Ghiaia",author:"Giulio Ferretti",year:2023,genre:"Romanzo",librarianPick:false,copies:0,cover:"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80",synopsis:"Ritratto corale di tre generazioni attorno a una vecchia tipografia trasformata in atelier e casa di ringhiera.",quote:"Le mura conservano l’eco delle risate più ostinate.",cite:"La Casa sul Cortile di Ghiaia, p. 201"},
+  {id:9,activity:"fumetti",title:"Cronache di Carta China",author:"Nadia Lombardi",year:2025,genre:"Graphic Novel",librarianPick:true,copies:3,cover:"https://images.unsplash.com/photo-1618365908648-e71bd5716cba?auto=format&fit=crop&w=600&q=80",synopsis:"Un viaggio illustrato a inchiostro nero e acquerello seppia attraverso mercati notturni, taccuini e stazioni d’arte.",quote:"Ogni vignetta è una finestra aperta su un secondo possibile.",cite:"Cronache di Carta China, tav. 34"},
+  {id:10,activity:"fumetti",title:"Botanica Illustrata del Sogno",author:"Tommaso Pellegrini",year:2024,genre:"Arte &amp; Illustrazione",librarianPick:true,copies:5,cover:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80",synopsis:"Erbario fantastico disegnato a mano libera con schede naturalistiche immaginarie e tavole a colori.",quote:"Disegnare una foglia significa contarne le vene una per una.",cite:"Botanica Illustrata del Sogno, p. 29"},
+  {id:11,activity:"fumetti",title:"Notturno a Quattro Colori",author:"Federica Neri",year:2026,genre:"Fumetto",librarianPick:false,copies:2,cover:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",synopsis:"Un mistero urbano raccontato con tavole serigrafiche essenziali e dialoghi asciutti tra le luci della notte.",quote:"Nel buio fitto anche una sola lampada fa storia.",cite:"Notturno a Quattro Colori, tav. 88"}
+];
+const ACTIVITY_META={
+  saggistica:{tag:"Saggistica &amp; Memorie",kicker:"Sala Saggi &amp; Ricerca",title:"Pagine scelte a mano, <em>senza algoritmo</em>.",desc:"Saggi, architettura, ecologia e storia del libro selezionati dal nostro banco. Filtra per genere o consiglio dei librai e apri la scheda per verificare la disponibilità.",label:"Appunto di saggistica",quote:"“Una libreria indipendente è il luogo in cui un libro che non cercavi trova la strada verso di te.”",cite:"— Banco Centrale, Scaffale Saggi"},
+  narrativa:{tag:"Narrativa &amp; Racconti",kicker:"Angolo Romanzi &amp; Poesia",title:"Storie che restano <em>oltre l’ultima riga</em>.",desc:"Romanzi brevi, raccolte di racconti e voci contemporanee curate per chi ama il ritmo lento della lettura.",label:"Nota di narrativa",quote:"“Leggere un romanzo significa abitare per qualche giorno un’altra geografia dell’animo.”",cite:"— Salottino Narrativa, Piano Terra"},
+  fumetti:{tag:"Graphic Novel &amp; Illustrazione",kicker:"Tavole, Inchiostri &amp; Visioni",title:"Immagini che narrano <em>a ritmo di tavola</em>.",desc:"Graphic novel d’autore, erbario illustrato e volumi grafici a tiratura curata con schede e disponibilità.",label:"Nota d’atelier grafico",quote:"“Tra una vignetta e l’altra succede tutto ciò che il lettore immagina.”",cite:"— Tavolo Illustrazione &amp; Fumetto"}
+};
+let state={activity:"saggistica",genre:"Tutti",librarianOnly:false,query:"",gridMode:false,reservedIds:new Set(),selectedId:null};
+const $=id=>document.getElementById(id);
+const shelfTrack=$("shelfTrack"),genrePills=$("genrePills"),emptyState=$("emptyState"),resultCounter=$("resultCounter"),bookDialog=$("bookDialog");
+function updateActivityUI(){
+  const m=ACTIVITY_META[state.activity];
+  document.documentElement.setAttribute("data-activity",state.activity);
+  $("brandTag").innerHTML=m.tag;
+  $("heroKicker").innerHTML=m.kicker;
+  $("heroTitle").innerHTML=m.title;
+  $("heroDesc").textContent=m.desc;
+  $("panelLabel").textContent=m.label;
+  $("panelQuote").textContent=m.quote;
+  $("panelCite").textContent=m.cite;
+  document.querySelectorAll(".act-btn").forEach(b=>b.classList.toggle("active",b.dataset.activity===state.activity));
+  state.genre="Tutti";
+  renderGenrePills();
+  renderBooks();
+  renderQuotes();
+}
+function getActivityBooks(){return BOOKS.filter(b=>b.activity===state.activity)}
+function renderGenrePills(){
+  const genres=["Tutti",...new Set(getActivityBooks().map(b=>b.genre))];
+  genrePills.innerHTML="";
+  genres.forEach(g=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="pill"+(state.genre===g?" active":"");
+    btn.innerHTML=g;
+    btn.onclick=()=>{state.genre=g;renderGenrePills();renderBooks()};
+    genrePills.appendChild(btn);
+  });
+}
+function getFilteredBooks(){
+  const q=state.query.trim().toLowerCase();
+  return getActivityBooks().filter(b=>{
+    if(state.genre!=="Tutti"&&b.genre!==state.genre)return false;
+    if(state.librarianOnly&&!b.librarianPick)return false;
+    if(!q)return true;
+    return b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)||b.genre.toLowerCase().includes(q);
+  });
+}
+function availabilityInfo(b){
+  const rem=Math.max(0,b.copies-(state.reservedIds.has(b.id)?1:0));
+  if(rem===0)return{text:"Esaurito al banco",cls:"avail-low",canReserve:false};
+  if(rem===1)return{text:"Ultima copia (1)",cls:"avail-low",canReserve:true};
+  return{text:`Disponibile (${rem} copie)`,cls:"avail-ok",canReserve:true};
+}
+function renderBooks(){
+  const list=getFilteredBooks();
+  shelfTrack.classList.toggle("grid-mode",state.gridMode);
+  $("shelfHint").textContent=state.gridMode?"Griglia completa a scaffale":"Scorri orizzontalmente (scroll-snap) o clicca su un volume";
+  resultCounter.textContent=`${list.length} ${list.length===1?"volume trovato":"volumi trovati"}`;
+  if(!list.length){shelfTrack.innerHTML="";emptyState.hidden=false;return}
+  emptyState.hidden=true;
+  shelfTrack.innerHTML=list.map(b=>{
+    const av=availabilityInfo(b);
+    const resTag=state.reservedIds.has(b.id)?" · In hold":"";
+    return `<article class="book-card" data-id="${b.id}" tabindex="0" role="button" aria-label="Apri scheda di ${b.title}">
+      <div class="cover-box">
+        <img src="${b.cover}" alt="Copertina di ${b.title}" loading="lazy">
+        ${b.librarianPick?'<span class="badge-lib">Consiglio libraio</span>':""}
+      </div>
+      <div class="book-genre">${b.genre}</div>
+      <h3 class="book-title">${b.title}</h3>
+      <p class="book-author">${b.author} · ${b.year}</p>
+      <div class="book-footer">
+        <span class="avail-tag ${av.cls}">${av.text}${resTag}</span>
+        <button class="open-btn" type="button">Scheda</button>
+      </div>
+    </article>`;
+  }).join("");
+  shelfTrack.querySelectorAll(".book-card").forEach(card=>{
+    const open=()=>openDialog(Number(card.dataset.id));
+    card.onclick=open;
+    card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+  });
+}
+function renderQuotes(){
+  const items=getActivityBooks().slice(0,3);
+  $("quotesStrip").innerHTML=items.map(b=>`<article class="quote-card reveal is-visible">
+    <blockquote>“${b.quote}”</blockquote>
+    <cite><cite>${b.cite}</cite> — ${b.author}</cite>
+  </article>`).join("");
+}
+function openDialog(id){
+  const b=BOOKS.find(x=>x.id===id);
+  if(!b)return;
+  state.selectedId=id;
+  $("dialogCover").src=b.cover;
+  $("dialogCover").alt="Copertina di "+b.title;
+  $("dialogGenre").innerHTML=b.genre+(b.librarianPick?" · Consiglio dei librai":"");
+  $("dialogTitle").textContent=b.title;
+  $("dialogMeta").textContent=`${b.author} (${b.year})`;
+  $("dialogSynopsis").textContent=b.synopsis;
+  $("dialogQuote").innerHTML=`“${b.quote}” <cite>— ${b.cite}</cite>`;
+  syncDialogAvailability(b);
+  bookDialog.showModal();
+}
+function syncDialogAvailability(b){
+  const av=availabilityInfo(b);
+  const isHeld=state.reservedIds.has(b.id);
+  $("dialogAvail").className="avail-tag "+av.cls;
+  $("dialogAvail").textContent=av.text+(isHeld?" (prenotata per te)":"");
+  $("reserveBtn").disabled=isHeld||!av.canReserve;
+  $("reserveBtn").textContent=isHeld?"Prenotata al banco":(av.canReserve?"Metti in hold al banco":"Non disponibile");
+}
+$("reserveBtn").onclick=()=>{
+  if(!state.selectedId)return;
+  const b=BOOKS.find(x=>x.id===state.selectedId);
+  if(b&&availabilityInfo(b).canReserve){
+    state.reservedIds.add(b.id);
+    syncDialogAvailability(b);
+    renderBooks();
+  }
+};
+$("dialogClose").onclick=()=>bookDialog.close();
+bookDialog.onclick=e=>{if(e.target===bookDialog)bookDialog.close()};
+document.querySelectorAll(".act-btn").forEach(btn=>{
+  btn.onclick=()=>{state.activity=btn.dataset.activity;updateActivityUI()};
+});
+$("searchInput").oninput=e=>{state.query=e.target.value;renderBooks()};
+$("librarianToggle").onclick=e=>{
+  state.librarianOnly=!state.librarianOnly;
+  e.currentTarget.classList.toggle("active",state.librarianOnly);
+  renderBooks();
+};
+$("layoutToggle").onclick=e=>{
+  state.gridMode=!state.gridMode;
+  e.currentTarget.textContent=state.gridMode?"Vista: Griglia":"Vista: Scaffale scorrevole";
+  renderBooks();
+};
+const themeBtn=$("themeToggle");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("iconSun").style.display=t==="dark"?"block":"none";
+  $("iconMoon").style.display=t==="dark"?"none":"block";
+}
+themeBtn.onclick=()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  applyTheme(cur==="dark"?"light":"dark");
+};
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("is-visible");io.unobserve(en.target)}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  $("scrollProgress").style.width=(h>0?(window.scrollY/h)*100:0)+"%";
+},{passive:true});
+const p=$("dvPopup"),b=$("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;p.onclick=e=>{if(e.target===p)c()};
+updateActivityUI();
+})();
+</script>
+</body>
+</html>

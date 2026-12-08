@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manto &amp; Schiuma — Toelettatura Artigianale per Animali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f0;--surface:#ffffff;--surface-alt:#f2ece2;--ink:#1d2421;--ink-soft:#56625c;--accent:#2b6cb0;--accent-2:#d97742;--accent-soft:rgba(43,108,176,.1);--border:rgba(29,36,33,.12);--shadow:0 16px 40px rgba(29,36,33,.07);--radius:22px;--radius-sm:14px;--pop-bg:#ffffff;--pop-ink:#1d2421;--pop-soft:#56625c;--pop-border:rgba(29,36,33,.14);--pop-overlay:rgba(20,27,24,.62)}
+[data-theme="dark"]{--bg:#121715;--surface:#19211e;--surface-alt:#212b27;--ink:#f1f5f2;--ink-soft:#a5b3ac;--accent:#5fa3e8;--accent-2:#eb8c54;--accent-soft:rgba(95,163,232,.14);--border:rgba(241,245,242,.12);--shadow:0 18px 46px rgba(0,0,0,.42);--pop-bg:#19211e;--pop-ink:#f1f5f2;--pop-soft:#b0beb7;--pop-border:rgba(95,163,232,.25);--pop-overlay:rgba(8,11,10,.78)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background-color .4s ease,color .4s ease}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em}
+button,input,select,textarea{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.scroll-rail{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:120;animation:railGrow linear both;animation-timeline:scroll(root)}
+@keyframes railGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes driftWave{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes revealUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@supports (animation-timeline:view()){
+  .reveal{opacity:1;transform:none;animation:revealUp .7s cubic-bezier(.22,1,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 28%}
+}
+.orb-stage{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26;transition:background .4s ease}
+.orb-1{width:380px;height:380px;top:-90px;right:-70px;background:var(--accent-2);animation:floatSlow 11s ease-in-out infinite}
+.orb-2{width:420px;height:420px;bottom:-120px;left:-110px;background:var(--accent);animation:driftWave 14s ease-in-out infinite}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 24px}
+.dock-wrap{position:sticky;top:16px;z-index:90;display:flex;justify-content:center;padding:0 16px;margin-top:16px}
+.dock{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 18px;border-radius:999px;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow);max-width:100%}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.96rem;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;flex-shrink:0}
+.nav-pills{display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--surface-alt)}
+.nav-pills a{padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:background .25s,color .25s}
+.nav-pills a:hover{background:var(--surface);color:var(--ink)}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:transform .3s,border-color .25s,background .25s}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.05);border-color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}
+.burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);place-items:center;cursor:pointer}
+.burger svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(15,20,18,.5);backdrop-filter:blur(6px);z-index:105;opacity:0;visibility:hidden;transition:.3s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(340px,88vw);background:var(--surface);border-left:1px solid var(--border);z-index:110;padding:28px 24px;display:flex;flex-direction:column;gap:22px;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow)}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between}
+.drawer-links{display:flex;flex-direction:column;gap:8px}
+.drawer-links a{padding:12px 16px;border-radius:var(--radius-sm);background:var(--surface-alt);font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch;padding:34px 0 24px}
+.hero-main{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:26px;position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;inset:auto -60px -60px auto;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--accent-soft),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;width:fit-content}
+.hero h1{font-size:clamp(2.1rem,4vw,3.35rem);line-height:1.08}
+.hero h1 em{font-style:italic;color:var(--accent-2)}
+.hero p{color:var(--ink-soft);font-size:1.02rem;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 32%,transparent)}
+.btn-secondary{background:var(--surface-alt);color:var(--ink);border-color:var(--border)}
+.hero-side{display:flex;flex-direction:column;gap:20px}
+.hero-photo{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);min-height:290px;flex:1}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.hero-photo:hover img{transform:scale(1.04)}
+.hero-badge-card{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-badge-card strong{font-size:.9rem;display:block}
+.hero-badge-card span{font-size:.8rem;color:var(--ink-soft)}
+.metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.metric-box strong{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--accent);display:block}
+.metric-box span{font-size:.76rem;color:var(--ink-soft);font-weight:600}
+.section-block{padding:44px 0}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.section-head h2{font-size:clamp(1.65rem,2.8vw,2.35rem)}
+.section-head p{color:var(--ink-soft);max-width:48ch;font-size:.95rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.service-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.service-card.is-recommended{border-color:var(--accent-2);box-shadow:0 18px 42px color-mix(in srgb,var(--accent-2) 22%,transparent)}
+.card-media{position:relative;height:192px;overflow:hidden;background:var(--surface-alt)}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s ease}
+.service-card:hover .card-media img{transform:scale(1.05)}
+.card-tag{position:absolute;top:12px;left:12px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);font-size:.75rem;font-weight:700;border:1px solid var(--border)}
+.rec-pill{position:absolute;top:12px;right:12px;padding:5px 11px;border-radius:999px;background:var(--accent-2);color:#fff;font-size:.72rem;font-weight:700;opacity:0;transform:translateY(-4px);transition:.25s}
+.service-card.is-recommended .rec-pill{opacity:1;transform:translateY(0)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body h3{font-size:1.25rem}
+.card-body p{color:var(--ink-soft);font-size:.9rem}
+.card-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);margin-top:auto;font-size:.85rem}
+.price-tag{font-weight:700;font-size:1.05rem;color:var(--accent)}
+.card-action{padding:9px 16px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);font-weight:700;font-size:.82rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.card-action:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.config-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.35rem;margin-bottom:6px}
+.panel-sub{color:var(--ink-soft);font-size:.9rem;margin-bottom:20px}
+.control-group{margin-bottom:20px}
+.control-label{display:block;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:10px}
+.chip-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip-btn{padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;display:flex;flex-direction:column;gap:2px}
+.chip-btn strong{font-size:.9rem}
+.chip-btn span{font-size:.76rem;color:var(--ink-soft)}
+.chip-btn.active{border-color:var(--accent);background:var(--accent-soft)}
+.chip-btn.active strong{color:var(--accent)}
+.estimate-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:18px;padding:20px;display:grid;gap:14px}
+.estimate-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.estimate-range{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:600;color:var(--accent)}
+.estimate-time{padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.82rem;font-weight:700}
+.rec-list{list-style:none;display:grid;gap:8px}
+.rec-list li{font-size:.88rem;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec-list li span{color:var(--ink-soft);font-size:.8rem}
+.booking-form{display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.84rem;font-weight:700}
+.field input,.field select,.field textarea{padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-alt);font-size:.92rem;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.field textarea{min-height:84px;resize:vertical}
+.form-feedback{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:.88rem;display:none}
+.form-feedback.show{display:block}
+.footer{margin-top:36px;padding:28px 0 44px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:var(--ink-soft);font-size:.86rem}
+.dv-popup-overlay{position:fixed;inset:0;background:var(--pop-overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--pop-bg);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--pop-border);box-shadow:0 30px 90px rgba(0,0,0,.45);transform:translateY(36px) scale(.94);transition:transform .45s cubic-bezier(.16,1,.3,1),background .4s ease,border-color .4s ease}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--pop-ink);font-size:21px;line-height:1;cursor:pointer;transition:transform .3s ease,background .25s ease,color .25s ease;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--pop-border);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,2.85rem);font-weight:600;line-height:1.12;color:var(--pop-ink);margin-bottom:14px}
+.dv-popup-text{font-size:1rem;line-height:1.75;color:var(--pop-soft);margin-bottom:18px}
+.dv-popup-note{font-size:.82rem;line-height:1.65;color:var(--pop-soft);opacity:.85;padding-top:14px;border-top:1px solid var(--border)}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .config-layout{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .nav-pills{display:none}
+  .burger{display:grid}
+  .services-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-main{padding:26px}
+  .panel{padding:20px}
+  .dv-popup-content{padding:46px 22px 28px}
+}
+</style>
+</head>
+<body>
+<div class="scroll-rail"></div>
+<div class="orb-stage">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="dock-wrap">
+  <header class="dock">
+    <a href="#" class="brand">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M5 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M10 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M14 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M19 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+      </span>
+      <span>Manto &amp; Schiuma</span>
+    </a>
+    <nav class="nav-pills">
+      <a href="#servizi">Servizi</a>
+      <a href="#taglie-peli">Taglie &amp; Peli</a>
+      <a href="#prenota">Prenota</a>
+    </nav>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Cambia tema chiaro o scuro">
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Apri menu laterale">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </header>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-head">
+    <strong class="serif" style="font-size:1.2rem">Percorso Rapido</strong>
+    <button class="theme-toggle" id="drawerClose" type="button" aria-label="Chiudi menu">&times;</button>
+  </div>
+  <div class="drawer-links">
+    <a href="#servizi" class="drawer-link"><span>Schede Servizio</span><span>01</span></a>
+    <a href="#taglie-peli" class="drawer-link"><span>Taglie, Peli &amp; Stime</span><span>02</span></a>
+    <a href="#prenota" class="drawer-link"><span>Prenotazione Animale</span><span>03</span></a>
+  </div>
+  <div class="estimate-box">
+    <strong style="font-size:.88rem">Orari Studio</strong>
+    <span style="font-size:.84rem;color:var(--ink-soft)">Mar–Sab · 08:30–19:00<br>Sessioni 1-a-1 senza gabbie d’attesa.</span>
+  </div>
+</aside>
+<main class="wrap">
+  <section class="hero reveal">
+    <div class="hero-main">
+      <div>
+        <span class="eyebrow">Toelettatura calma &amp; sartoriale</span>
+        <h1 style="margin-top:16px">Cura del manto su misura, <em>senza fretta</em> né gabbie.</h1>
+        <p style="margin-top:16px">Bagni botanici a pH fisiologico, asciugatura silenziosa a bassa temperatura e tagli studiati sulla struttura del pelo per cani e gatti di ogni taglia.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="#prenota" class="btn btn-primary">Prenota seduta</a>
+        <a href="#taglie-peli" class="btn btn-secondary">Calcola stima taglia &amp; pelo</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1000&q=80" alt="Cane curato dopo la toelettatura con manto soffice">
+        <div class="hero-badge-card">
+          <div>
+            <strong>Ambiente a basso rumore</strong>
+            <span>Un solo toelettatore dedicato per appuntamento</span>
+          </div>
+          <span style="font-weight:700;color:var(--accent)">4.9 ★</span>
+        </div>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <strong>100%</strong>
+          <span>Cosmesi naturale</span>
+        </div>
+        <div class="metric-box">
+          <strong>45–135m</strong>
+          <span>Durata mirata</span>
+        </div>
+        <div class="metric-box">
+          <strong>Zero</strong>
+          <span>Box d’attesa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="servizi" class="section-block">
+    <div class="section-head reveal">
+      <div>
+        <h2>Schede Servizio</h2>
+        <p>Ogni trattamento viene calibrato sul mantello e aggiornato in tempo reale in base alle tue scelte.</p>
+      </div>
+      <span style="font-size:.85rem;color:var(--ink-soft)">Le schede evidenziate sono consigliate per il profilo selezionato</span>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal" data-service-id="bagno-botanico">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Cane rilassato dopo bagno delicato e idratazione">
+          <span class="card-tag">Cura &amp; Cute</span>
+          <span class="rec-pill">Consigliato</span>
+        </div>
+        <div class="card-body">
+          <h3>Bagno Botanico &amp; Maschera</h3>
+          <p>Detersione delicata con avena, camomilla e olio di jojoba, massaggio rilassante, pulizia orecchie e phon silenzioso.</p>
+          <div class="card-meta">
+            <span class="price-tag" data-price-key="bagno">da 32 €</span>
+            <button type="button" class="card-action select-service-btn" data-service-name="Bagno Botanico &amp; Maschera">Seleziona</button>
+          </div>
+        </div>
+      </article>
+      <article class="service-card reveal" data-service-id="taglio-sartoriale">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Due cani con taglio ordinato e manto curato all'aperto">
+          <span class="card-tag">Forbici &amp; Linea</span>
+          <span class="rec-pill">Consigliato</span>
+        </div>
+        <div class="card-body">
+          <h3>Taglio a Forbice &amp; Rifinitura</h3>
+          <p>Modellatura anatomica del mantello, igiene zone sensibili, taglio unghie e rifinitura zampe nel rispetto della crescita naturale.</p>
+          <div class="card-meta">
+            <span class="price-tag" data-price-key="taglio">da 48 €</span>
+            <button type="button" class="card-action select-service-btn" data-service-name="Taglio a Forbice &amp; Rifinitura">Seleziona</button>
+          </div>
+        </div>
+      </article>
+      <article class="service-card reveal" data-service-id="trattamento-sottopelo">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" alt="Gatto a pelo corto con mantello lucido e pulito">
+          <span class="card-tag">Deshedding &amp; Felini</span>
+          <span class="rec-pill">Consigliato</span>
+        </div>
+        <div class="card-body">
+          <h3>Spazzolatura Profonda &amp; Sottopelo</h3>
+          <p>Rimozione delicata del sottopelo morto, scioglimento nodi senza trazione e protocollo dedicato a gatti e manti doppi.</p>
+          <div class="card-meta">
+            <span class="price-tag" data-price-key="sottopelo">da 38 €</span>
+            <button type="button" class="card-action select-service-btn" data-service-name="Spazzolatura Profonda &amp; Sottopelo">Seleziona</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="taglie-peli" class="section-block">
+    <div class="section-head reveal">
+      <div>
+        <h2>Taglie, Peli &amp; Prenotazione</h2>
+        <p>Seleziona taglia e tipo di mantello per vedere servizi consigliati, fascia di prezzo e durata stimata.</p>
+      </div>
+    </div>
+    <div class="config-layout">
+      <section class="panel reveal" aria-label="Selettore taglie e peli">
+        <h3>Selettore Taglia &amp; Mantello</h3>
+        <p class="panel-sub">Aggiorna automaticamente servizi consigliati, prezzo indicativo e tempo in studio.</p>
+        <div class="control-group">
+          <span class="control-label">Taglia dell’animale</span>
+          <div class="chip-row" id="sizeChips">
+            <button type="button" class="chip-btn active" data-size="toy">
+              <strong>Toy / Gatto</strong>
+              <span>Fino a 6 kg</span>
+            </button>
+            <button type="button" class="chip-btn" data-size="piccola">
+              <strong>Taglia Piccola</strong>
+              <span>6 – 12 kg</span>
+            </button>
+            <button type="button" class="chip-btn" data-size="media">
+              <strong>Taglia Media</strong>
+              <span>12 – 25 kg</span>
+            </button>
+            <button type="button" class="chip-btn" data-size="grande">
+              <strong>Taglia Grande</strong>
+              <span>Oltre 25 kg</span>
+            </button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Tipo di mantello</span>
+          <div class="chip-row" id="coatChips">
+            <button type="button" class="chip-btn active" data-coat="corto">
+              <strong>Pelo Corto</strong>
+              <span>Liscio o rasato</span>
+            </button>
+            <button type="button" class="chip-btn" data-coat="riccio">
+              <strong>Riccio / Lanoso</strong>
+              <span>Barboncino, lagotto</span>
+            </button>
+            <button type="button" class="chip-btn" data-coat="doppio">
+              <strong>Doppio Sottopelo</strong>
+              <span>Golden, husky, gatti</span>
+            </button>
+            <button type="button" class="chip-btn" data-coat="lungo">
+              <strong>Pelo Lungo / Setoso</strong>
+              <span>Soggetti a nodi</span>
+            </button>
+          </div>
+        </div>
+        <div class="estimate-box">
+          <div class="estimate-top">
+            <div>
+              <span class="control-label" style="margin-bottom:4px">Fascia prezzo stimata</span>
+              <div class="estimate-range" id="estPrice">32 € – 44 €</div>
+            </div>
+            <div class="estimate-time" id="estTime">Durata: ~50 min</div>
+          </div>
+          <div>
+            <span class="control-label" style="margin-bottom:8px">Servizi consigliati</span>
+            <ul class="rec-list" id="recList"></ul>
+          </div>
+        </div>
+      </section>
+      <section id="prenota" class="panel reveal" aria-label="Modulo prenotazione">
+        <h3>Prenota la Seduta</h3>
+        <p class="panel-sub">Compila i dati dell’animale per bloccare una fascia oraria dedicata.</p>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="petName">Nome animale</label>
+              <input id="petName" name="petName" type="text" placeholder="Es. Milo" required>
+            </div>
+            <div class="field">
+              <label for="petSpecies">Specie e razza</label>
+              <input id="petSpecies" name="petSpecies" type="text" placeholder="Es. Lagotto / Europeo" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="petSize">Taglia</label>
+              <select id="petSize" name="petSize">
+                <option value="toy" selected>Toy / Gatto (fino a 6 kg)</option>
+                <option value="piccola">Taglia Piccola (6 – 12 kg)</option>
+                <option value="media">Taglia Media (12 – 25 kg)</option>
+                <option value="grande">Taglia Grande (oltre 25 kg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="petCoat">Tipo di pelo</label>
+              <select id="petCoat" name="petCoat">
+                <option value="corto" selected>Pelo Corto</option>
+                <option value="riccio">Riccio / Lanoso</option>
+                <option value="doppio">Doppio Sottopelo</option>
+                <option value="lungo">Pelo Lungo / Setoso</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="serviceChoice">Servizio principale</label>
+              <select id="serviceChoice" name="serviceChoice">
+                <option value="Bagno Botanico &amp; Maschera">Bagno Botanico &amp; Maschera</option>
+                <option value="Taglio a Forbice &amp; Rifinitura">Taglio a Forbice &amp; Rifinitura</option>
+                <option value="Spazzolatura Profonda &amp; Sottopelo">Spazzolatura Profonda &amp; Sottopelo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="preferredDate">Giorno preferito</label>
+              <input id="preferredDate" name="preferredDate" type="date" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ownerContact">Nome proprietario e telefono / email</label>
+            <input id="ownerContact" name="ownerContact" type="text" placeholder="Es. Giulia Conti — 340 000 0000" required>
+          </div>
+          <div class="field">
+            <label for="petNotes">Sensibilità, nodi o note caratteriali</label>
+            <textarea id="petNotes" name="petNotes" placeholder="Es. Teme il phon forte, nodi dietro le orecchie..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Invia richiesta prenotazione</button>
+          <div class="form-feedback" id="bookingFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <div><strong class="serif">Manto &amp; Schiuma</strong> · Studio di toelettatura animale</div>
+  <div>Via delle Betulle 18 · Martedì–Sabato 08:30–19:00</div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button" aria-label="Chiudi avviso">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const htmlEl=document.documentElement;
+  const themeBtn=document.getElementById("themeBtn");
+  const savedTheme=localStorage.getItem("ms_theme");
+  const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const setTheme=mode=>{
+    htmlEl.setAttribute("data-theme",mode);
+    localStorage.setItem("ms_theme",mode);
+  };
+  setTheme(savedTheme||(prefersDark?"dark":"light"));
+  themeBtn.addEventListener("click",()=>{
+    setTheme(htmlEl.getAttribute("data-theme")==="dark"?"light":"dark");
+  });
+  const burgerBtn=document.getElementById("burgerBtn");
+  const sideDrawer=document.getElementById("sideDrawer");
+  const drawerBackdrop=document.getElementById("drawerBackdrop");
+  const drawerClose=document.getElementById("drawerClose");
+  const toggleDrawer=open=>{
+    sideDrawer.classList.toggle("open",open);
+    drawerBackdrop.classList.toggle("open",open);
+    document.body.style.overflow=open?"hidden":"";
+  };
+  burgerBtn.addEventListener("click",()=>toggleDrawer(true));
+  drawerClose.addEventListener("click",()=>toggleDrawer(false));
+  drawerBackdrop.addEventListener("click",()=>toggleDrawer(false));
+  document.querySelectorAll(".drawer-link").forEach(a=>a.addEventListener("click",()=>toggleDrawer(false)));
+  const revealEls=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+  }else{
+    revealEls.forEach(el=>el.classList.add("is-visible"));
+  }
+  const sizeData={
+    toy:{label:"Toy / Gatto",addPrice:0,addMin:0},
+    piccola:{label:"Taglia Piccola",addPrice:8,addMin:15},
+    media:{label:"Taglia Media",addPrice:18,addMin:30},
+    grande:{label:"Taglia Grande",addPrice:30,addMin:45}
+  };
+  const coatData={
+    corto:{
+      label:"Pelo Corto",
+      baseMinPrice:32,baseMaxPrice:44,baseMinutes:50,
+      recommended:["bagno-botanico","trattamento-sottopelo"],
+      tips:["Bagno Botanico & Maschera","Spazzolatura Profonda & Sottopelo"]
+    },
+    riccio:{
+      label:"Riccio / Lanoso",
+      baseMinPrice:46,baseMaxPrice:62,baseMinutes:80,
+      recommended:["taglio-sartoriale","bagno-botanico"],
+      tips:["Taglio a Forbice & Rifinitura","Bagno Botanico & Maschera"]
+    },
+    doppio:{
+      label:"Doppio Sottopelo",
+      baseMinPrice:42,baseMaxPrice:58,baseMinutes:75,
+      recommended:["trattamento-sottopelo","bagno-botanico"],
+      tips:["Spazzolatura Profonda & Sottopelo","Bagno Botanico & Maschera"]
+    },
+    lungo:{
+      label:"Pelo Lungo / Setoso",
+      baseMinPrice:48,baseMaxPrice:68,baseMinutes:85,
+      recommended:["taglio-sartoriale","trattamento-sottopelo"],
+      tips:["Taglio a Forbice & Rifinitura","Spazzolatura Profonda & Sottopelo"]
+    }
+  };
+  let currentSize="toy";
+  let currentCoat="corto";
+  const sizeChips=document.querySelectorAll("#sizeChips .chip-btn");
+  const coatChips=document.querySelectorAll("#coatChips .chip-btn");
+  const petSizeSelect=document.getElementById("petSize");
+  const petCoatSelect=document.getElementById("petCoat");
+  const estPriceEl=document.getElementById("estPrice");
+  const estTimeEl=document.getElementById("estTime");
+  const recListEl=document.getElementById("recList");
+  const serviceCards=document.querySelectorAll(".service-card");
+  const syncEstimator=()=>{
+    const s=sizeData[currentSize];
+    const c=coatData[currentCoat];
+    const minP=c.baseMinPrice+s.addPrice;
+    const maxP=c.baseMaxPrice+s.addPrice;
+    const mins=c.baseMinutes+s.addMin;
+    estPriceEl.textContent=`${minP} € – ${maxP} €`;
+    estTimeEl.textContent=`Durata: ~${mins} min`;
+    document.querySelector('[data-price-key="bagno"]').textContent=`da ${32+s.addPrice} €`;
+    document.querySelector('[data-price-key="taglio"]').textContent=`da ${46+s.addPrice} €`;
+    document.querySelector('[data-price-key="sottopelo"]').textContent=`da ${38+s.addPrice} €`;
+    serviceCards.forEach(card=>{
+      card.classList.toggle("is-recommended",c.recommended.includes(card.dataset.serviceId));
+    });
+    recListEl.innerHTML=c.tips.map((title,idx)=>`<li><strong>${title}</strong><span>${idx===0?"Priorità 1 · "+s.label:"Complementare · "+c.label}</span></li>`).join("");
+    sizeChips.forEach(btn=>btn.classList.toggle("active",btn.dataset.size===currentSize));
+    coatChips.forEach(btn=>btn.classList.toggle("active",btn.dataset.coat===currentCoat));
+    petSizeSelect.value=currentSize;
+    petCoatSelect.value=currentCoat;
+  };
+  sizeChips.forEach(btn=>btn.addEventListener("click",()=>{currentSize=btn.dataset.size;syncEstimator();}));
+  coatChips.forEach(btn=>btn.addEventListener("click",()=>{currentCoat=btn.dataset.coat;syncEstimator();}));
+  petSizeSelect.addEventListener("change",e=>{currentSize=e.target.value;syncEstimator();});
+  petCoatSelect.addEventListener("change",e=>{currentCoat=e.target.value;syncEstimator();});
+  const serviceChoiceSelect=document.getElementById("serviceChoice");
+  document.querySelectorAll(".select-service-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      serviceChoiceSelect.value=btn.dataset.serviceName;
+      document.getElementById("prenota").scrollIntoView({behavior:"smooth"});
+      document.getElementById("petName").focus({preventScroll:true});
+    });
+  });
+  const form=document.getElementById("bookingForm");
+  const feedback=document.getElementById("bookingFeedback");
+  const dateInput=document.getElementById("preferredDate");
+  if(dateInput){
+    const today=new Date().toISOString().split("T")[0];
+    dateInput.min=today;
+    dateInput.value=today;
+  }
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=document.getElementById("petName").value.trim();
+    const srv=serviceChoiceSelect.value;
+    const day=dateInput.value;
+    feedback.innerHTML=`<strong>Richiesta registrata per ${name || "il tuo animale"}</strong> — Servizio: <em>${srv}</em> · Data indicativa: <strong>${day || "da confermare"}</strong> (${estPriceEl.textContent}, ${estTimeEl.textContent.toLowerCase()}).`;
+    feedback.classList.add("show");
+  });
+  syncEstimator();
+  const p=document.getElementById("dvPopup");
+  const b=document.getElementById("dvPopupClose");
+  const closePopup=()=>{
+    p.classList.remove("active");
+    document.body.style.overflow="";
+  };
+  setTimeout(()=>{
+    p.classList.add("active");
+    document.body.style.overflow="hidden";
+  },1800);
+  b.addEventListener("click",closePopup);
+  p.addEventListener("click",e=>{if(e.target===p)closePopup();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&p.classList.contains("active"))closePopup();});
+})();
+</script>
+</body>
+</html>

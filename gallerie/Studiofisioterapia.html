@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kinesis Clinica — Studio di Fisioterapia e Riabilitazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f7;--surface:#ffffff;--surface-alt:#e9f1ef;--ink:#132a28;--muted:#4d6865;--accent:#0f766e;--accent-soft:rgba(15,118,110,.1);--accent-ink:#ffffff;--warm:#b45309;--warm-soft:rgba(180,83,9,.1);--border:rgba(19,42,40,.11);--shadow:0 12px 32px rgba(19,42,40,.06);--radius:18px;--overlay:rgba(19,42,40,.58);--popup-bg:#ffffff;--popup-border:rgba(19,42,40,.14);--font-sans:'Plus Jakarta Sans',sans-serif;--font-serif:'Newsreader',serif}
+[data-theme="dark"]{--bg:#0d1716;--surface:#142221;--surface-alt:#1b2d2b;--ink:#e7f1ef;--muted:#9ab2ae;--accent:#2dd4bf;--accent-soft:rgba(45,212,191,.13);--accent-ink:#07201d;--warm:#fbbf24;--warm-soft:rgba(251,191,36,.12);--border:rgba(231,241,239,.12);--shadow:0 16px 40px rgba(0,0,0,.38);--overlay:rgba(5,10,10,.76);--popup-bg:#142221;--popup-border:rgba(45,212,191,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.6;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+.scroll-rail{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:1200}
+.dock-nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px 10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);z-index:900}
+.dock-nav a{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;color:var(--muted);transition:.25s;white-space:nowrap}
+.dock-nav a:hover,.dock-nav a.active{background:var(--accent);color:var(--accent-ink)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);cursor:pointer;transition:.25s}
+.theme-btn:hover{border-color:var(--accent);transform:scale(1.05)}
+.theme-btn svg,.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[data-theme="light"] .ico-moon,[data-theme="dark"] .ico-sun{display:none}
+.topbar{max-width:1160px;margin:0 auto;padding:24px 28px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+.brand-name{font-family:var(--font-serif);font-size:23px;font-weight:500;letter-spacing:-.01em}
+.brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.top-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.pill-live{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulseDot 2.4s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.3)}}
+.hero{max-width:1160px;margin:14px auto 56px;padding:0 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;margin-bottom:18px}
+.hero h1{font-family:var(--font-serif);font-size:clamp(36px,4.8vw,56px);line-height:1.12;font-weight:400;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--muted);font-size:16px;max-width:56ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;border:none;cursor:pointer;transition:.25s}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:14px;cursor:pointer;transition:.25s}
+.btn-ghost:hover{border-color:var(--accent)}
+.hero-visual{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface)}
+.hero-visual img{width:100%;height:420px;object-fit:cover;transition:transform .7s ease}
+.hero-visual:hover img{transform:scale(1.03)}
+.hero-float{position:absolute;left:18px;right:18px;bottom:18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero-float strong{display:block;font-size:14px}
+.hero-float span{font-size:12px;color:var(--muted)}
+section.block{max-width:1160px;margin:0 auto 76px;padding:0 28px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.sec-head h2{font-family:var(--font-serif);font-size:clamp(28px,3.4vw,40px);font-weight:400;line-height:1.18}
+.sec-head p{color:var(--muted);max-width:46ch;font-size:14px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filter-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.22s}
+.filter-btn:hover{border-color:var(--accent);color:var(--ink)}
+.filter-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pathway-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow);margin-bottom:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.pathway-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--warm-soft);color:var(--warm);font-size:12px;font-weight:700;margin-bottom:10px}
+.pathway-card h3{font-family:var(--font-serif);font-size:28px;font-weight:400;margin-bottom:10px}
+.pathway-card>div:first-child>p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.pathway-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric-box{padding:12px 14px;border-radius:14px;background:var(--surface-alt);border:1px solid var(--border)}
+.metric-box span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.metric-box strong{font-size:15px;color:var(--ink)}
+.pathway-aside{background:var(--surface-alt);border:1px solid var(--border);border-radius:18px;padding:20px}
+.pathway-aside h4{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin-bottom:12px}
+.pathway-aside ul{list-style:none;display:grid;gap:9px;font-size:14px}
+.pathway-aside li{display:flex;align-items:flex-start;gap:9px;color:var(--ink)}
+.pathway-aside li svg{color:var(--accent);margin-top:3px}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+article.area-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .28s,border-color .28s,opacity .3s;display:flex;flex-direction:column}
+article.area-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+article.area-card.is-dimmed{opacity:.42;transform:none}
+article.area-card.is-focus{border-color:var(--accent);box-shadow:0 16px 36px var(--accent-soft)}
+.area-thumb{height:152px;overflow:hidden;position:relative}
+.area-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+article.area-card:hover .area-thumb img{transform:scale(1.05)}
+.area-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.area-tag{align-self:flex-start;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.area-body h3{font-size:17px;font-weight:700}
+.area-body p{font-size:13.5px;color:var(--muted);flex:1}
+.area-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;padding-top:6px;text-align:left}
+.steps-wrap{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+ol.rehab-steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+ol.rehab-steps li{counter-increment:step;position:relative;padding:20px;border-radius:16px;background:var(--surface-alt);border:1px solid var(--border)}
+ol.rehab-steps li::before{content:"0" counter(step);font-family:var(--font-serif);font-size:28px;color:var(--accent);display:block;line-height:1;margin-bottom:10px}
+ol.rehab-steps li h3{font-size:16px;font-weight:700;margin-bottom:7px}
+ol.rehab-steps li p{font-size:13.5px;color:var(--muted)}
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.info-panel h3{font-family:var(--font-serif);font-size:26px;font-weight:400;margin-bottom:10px}
+.info-panel>p{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.info-list{display:grid;gap:14px;font-size:14px}
+.info-item{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:var(--surface-alt)}
+.info-item svg{color:var(--accent);margin-top:2px}
+form.visit-form{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);font-size:14px;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.form-status{font-size:13.5px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:600;display:none}
+.form-status.show{display:block}
+footer.site-footer{max-width:1160px;margin:0 auto;padding:28px 28px 92px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
+.dv-popup-overlay{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--popup-bg);color:var(--ink);border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--popup-border);box-shadow:0 28px 80px rgba(0,0,0,.35);transform:translateY(32px) scale(.95);transition:.4s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--warm))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:21px;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:48px 36px 34px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(30px,4.5vw,42px);font-weight:400;line-height:1.15;margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.65;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:12.5px;line-height:1.6;color:var(--muted);padding-top:14px;border-top:1px solid var(--border)}
+@media(max-width:960px){.hero,.pathway-card,.booking-grid{grid-template-columns:1fr}.areas-grid,ol.rehab-steps{grid-template-columns:repeat(2,1fr)}.hero-visual img{height:320px}}
+@media(max-width:600px){.areas-grid,ol.rehab-steps,.form-row,.pathway-metrics{grid-template-columns:1fr}.topbar{padding:18px 18px 8px}.top-meta span.city-txt{display:none}section.block,.hero{padding:0 18px}.dock-nav a{padding:6px 9px;font-size:11px}.dv-popup-content{padding:44px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="scroll-rail" id="scrollRail"></div>
+<header class="topbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7 4 7-4M6 17h12"/></svg>
+    </span>
+    <span>
+      <span class="brand-name">Kinesis</span>
+      <span class="brand-sub">Studio Fisioterapia</span>
+    </span>
+  </a>
+  <div class="top-meta">
+    <span class="city-txt">Lun–Sab · 08:00–20:00</span>
+    <span class="pill-live"><span class="dot"></span>Agenda aperta</span>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">
+      <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="dock-nav" aria-label="Navigazione rapida">
+  <a href="#percorsi" class="active">Distretti</a>
+  <a href="#fasi">Fasi</a>
+  <a href="#prenota">Visita</a>
+</nav>
+<main id="top">
+  <section class="hero reveal">
+    <div>
+      <div class="eyebrow">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Valutazione funzionale e terapia manuale
+      </div>
+      <h1>Ritrova il movimento <em>senza dolore</em>, passo dopo passo.</h1>
+      <p>Ogni percorso riabilitativo nasce da un ascolto attento, test di mobilità mirati e progressioni graduali. Nessuna fretta: costruiamo stabilità reale nella vita quotidiana e nello sport.</p>
+      <div class="hero-actions">
+        <a href="#prenota" class="btn-primary">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Richiedi prima visita
+        </a>
+        <a href="#percorsi" class="btn-ghost">Esplora i distretti</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80" alt="Fisioterapista che accompagna un paziente durante un esercizio riabilitativo">
+      <div class="hero-float">
+        <div>
+          <strong>Sedute 1-to-1 da 50 minuti</strong>
+          <span>Piano adattato a dolore, carico e obiettivi</span>
+        </div>
+        <svg class="ico" viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+    </div>
+  </section>
+  <section id="percorsi" class="block reveal">
+    <div class="sec-head">
+      <div>
+        <h2>Aree trattate e scheda del percorso</h2>
+        <p>Seleziona un distretto o una condizione per visualizzare durata tipica, frequenza e tappe chiave del recupero.</p>
+      </div>
+    </div>
+    <div class="filter-bar" role="tablist" aria-label="Filtra per distretto o problema">
+      <button type="button" class="filter-btn active" data-filter="schiena">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 4v16M8 8h8M9 13h6M8 18h8"/></svg>
+        Schiena
+      </button>
+      <button type="button" class="filter-btn" data-filter="spalla">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+        Spalla
+      </button>
+      <button type="button" class="filter-btn" data-filter="ginocchio">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M8 4v6l4 4-3 6M16 4v6l-4 4 3 6"/></svg>
+        Ginocchio
+      </button>
+      <button type="button" class="filter-btn" data-filter="post-intervento">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Post-intervento
+      </button>
+    </div>
+    <div class="pathway-card" id="pathwayCard" aria-live="polite">
+      <div>
+        <span class="pathway-badge" id="pwBadge">Distretto · Schiena</span>
+        <h3 id="pwTitle">Lombalgia e rigidità del rachide</h3>
+        <p id="pwDesc">Lavoriamo sulla riduzione del sintomo acuto, sul controllo motorio del tronco e sul recupero della tolleranza ai carichi quotidiani come seduta prolungata, sollevamento e cammino.</p>
+        <div class="pathway-metrics">
+          <div class="metric-box">
+            <span>Durata tipica</span>
+            <strong id="pwDuration">4 – 6 settimane</strong>
+          </div>
+          <div class="metric-box">
+            <span>Frequenza</span>
+            <strong id="pwFreq">2 sedute / sett.</strong>
+          </div>
+          <div class="metric-box">
+            <span>Focus principale</span>
+            <strong id="pwFocus">Mobilità e controllo</strong>
+          </div>
+        </div>
+      </div>
+      <div class="pathway-aside">
+        <h4>Cosa include il percorso tipico</h4>
+        <ul id="pwBullets">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Valutazione della mobilità lombare, dell'anca e dei trigger del dolore.</span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Terapia manuale mirata e decompressione dei segmenti rigidi.</span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Esercizi domiciliari brevi (10–12 min) per consolidare i progressi.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="areas-grid" id="areasGrid">
+      <article class="area-card is-focus" data-area="schiena">
+        <div class="area-thumb">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80" alt="Esercizio di estensione e mobilità della schiena">
+        </div>
+        <div class="area-body">
+          <span class="area-tag">Schiena</span>
+          <h3>Rachide cervicale e lombare</h3>
+          <p>Trattamento di lombalgie, cervicalgie, tensioni posturali e rigidità da lavoro sedentario.</p>
+          <button type="button" class="area-link" data-select="schiena">Mostra scheda percorso →</button>
+        </div>
+      </article>
+      <article class="area-card is-dimmed" data-area="spalla">
+        <div class="area-thumb">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="Lavoro di mobilità e rinforzo della spalla">
+        </div>
+        <div class="area-body">
+          <span class="area-tag">Spalla</span>
+          <h3>Cuffia dei rotatori e scapola</h3>
+          <p>Recupero dell'arco di movimento, riduzione del dolore notturno e rinforzo scapolare progressivo.</p>
+          <button type="button" class="area-link" data-select="spalla">Mostra scheda percorso →</button>
+        </div>
+      </article>
+      <article class="area-card is-dimmed" data-area="ginocchio">
+        <div class="area-thumb">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80" alt="Esercizio controllato per la stabilità del ginocchio">
+        </div>
+        <div class="area-body">
+          <span class="area-tag">Ginocchio</span>
+          <h3>Tendini, menischi e stabilità</h3>
+          <p>Rieducazione al carico su scale, corsa e cambi di direzione con controllo neuromuscolare.</p>
+          <button type="button" class="area-link" data-select="ginocchio">Mostra scheda percorso →</button>
+        </div>
+      </article>
+      <article class="area-card is-dimmed" data-area="post-intervento">
+        <div class="area-thumb">
+          <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80" alt="Riabilitazione motoria graduale dopo intervento">
+        </div>
+        <div class="area-body">
+          <span class="area-tag">Post-intervento</span>
+          <h3>Rieducazione post-operatoria</h3>
+          <p>Protocolli graduali dopo artroscopie, protesi o ricostruzioni legamentose in sinergia con l'ortopedico.</p>
+          <button type="button" class="area-link" data-select="post-intervento">Mostra scheda percorso →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="fasi" class="block reveal">
+    <div class="sec-head">
+      <div>
+        <h2>Le 4 fasi del percorso riabilitativo</h2>
+        <p>Un avanzamento ordinato che rispetta i tempi biologici dei tessuti e la tua sicurezza.</p>
+      </div>
+    </div>
+    <div class="steps-wrap">
+      <ol class="rehab-steps">
+        <li>
+          <h3>Ascolto e test</h3>
+          <p>Analizziamo storia clinica, sintomi e gesti che creano fastidio per definire obiettivi chiari e misurabili.</p>
+        </li>
+        <li>
+          <h3>Sollievo e mobilità</h3>
+          <p>Riduciamo dolore e rigidità con terapia manuale, mobilizzazioni dolci e primi esercizi a basso impatto.</p>
+        </li>
+        <li>
+          <h3>Forza e controllo</h3>
+          <p>Introduciamo resistenze mirate e coordinazione articolare per rendere l'area stabile e resistente.</p>
+        </li>
+        <li>
+          <h3>Ritorno all'autonomia</h3>
+          <p>Simuliamo attività quotidiane o sportive e strutturiamo una routine di mantenimento per prevenire ricadute.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section id="prenota" class="block reveal">
+    <div class="sec-head">
+      <div>
+        <h2>Richiesta prima visita</h2>
+        <p>Lascia i tuoi riferimenti e il motivo del consulto: ti ricontattiamo entro 24 ore lavorative per fissare l'orario.</p>
+      </div>
+    </div>
+    <div class="booking-grid">
+      <div class="info-panel">
+        <h3>Come si svolge il primo incontro</h3>
+        <p>Dura circa 50 minuti in ambiente riservato. Ti consigliamo di portare eventuali referti recenti e abbigliamento comodo.</p>
+        <div class="info-list">
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong>Via dei Tigli 18, piano terra</strong><br>
+              <span style="color:var(--muted)">Accesso privo di barriere architettoniche</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <div>
+              <strong>Orari studio</strong><br>
+              <span style="color:var(--muted)">Lunedì–Venerdì 08:00–20:00 · Sabato 08:30–13:30</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <strong>Segreteria clinica</strong><br>
+              <span style="color:var(--muted)">+39 02 0000 0198 · segreteria@kinesis-esempio.it</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="visit-form" id="visitForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="nome">Nome e cognome</label>
+            <input type="text" id="nome" name="nome" required placeholder="Es. Marta Conti">
+          </div>
+          <div class="field">
+            <label for="telefono">Telefono o e-mail</label>
+            <input type="text" id="telefono" name="telefono" required placeholder="Es. 333 000 0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="distretto">Distretto o condizione principale</label>
+            <select id="distretto" name="distretto">
+              <option value="schiena">Schiena (lombare / cervicale)</option>
+              <option value="spalla">Spalla</option>
+              <option value="ginocchio">Ginocchio</option>
+              <option value="post-intervento">Post-intervento</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="preferenza">Fascia oraria preferita</label>
+            <select id="preferenza" name="preferenza">
+              <option value="mattina">Mattina (08:00 – 12:30)</option>
+              <option value="pomeriggio">Pomeriggio (13:30 – 17:00)</option>
+              <option value="sera">Tardo pomeriggio (17:00 – 20:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Descrivi brevemente il disturbo o l'intervento</label>
+          <textarea id="note" name="note" rows="3" placeholder="Da quanto tempo è presente il sintomo, quali movimenti lo accentuano o data dell'intervento..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Invia richiesta di visita
+        </button>
+        <div class="form-status" id="formStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <span>Kinesis Studio di Fisioterapia · Percorsi riabilitativi personalizzati</span>
+  <span>Informativa sanitaria · Accesso su appuntamento</span>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("kinesis_theme");
+if(savedTheme==="dark"||savedTheme==="light")root.setAttribute("data-theme",savedTheme);
+themeBtn.addEventListener("click",()=>{
+  const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  root.setAttribute("data-theme",next);
+  localStorage.setItem("kinesis_theme",next);
+});
+const rail=document.getElementById("scrollRail");
+const navLinks=document.querySelectorAll(".dock-nav a");
+const sections=document.querySelectorAll("main section[id]");
+const updateScroll=()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0;
+  rail.style.width=pct+"%";
+  let currentId="percorsi";
+  sections.forEach(sec=>{
+    if(window.scrollY>=sec.offsetTop-220)currentId=sec.id;
+  });
+  navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+currentId));
+};
+window.addEventListener("scroll",updateScroll,{passive:true});
+updateScroll();
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const pathways={
+  schiena:{
+    badge:"Distretto · Schiena",
+    title:"Lombalgia e rigidità del rachide",
+    desc:"Lavoriamo sulla riduzione del sintomo acuto, sul controllo motorio del tronco e sul recupero della tolleranza ai carichi quotidiani come seduta prolungata, sollevamento e cammino.",
+    duration:"4 – 6 settimane",
+    freq:"2 sedute / sett.",
+    focus:"Mobilità e controllo",
+    bullets:[
+      "Valutazione della mobilità lombare, dell'anca e dei trigger del dolore.",
+      "Terapia manuale mirata e decompressione dei segmenti rigidi.",
+      "Esercizi domiciliari brevi (10–12 min) per consolidare i progressi."
+    ]
+  },
+  spalla:{
+    badge:"Distretto · Spalla",
+    title:"Cuffia dei rotatori e discinesia scapolare",
+    desc:"Recuperiamo l'elevazione senza conflitto o dolore, riequilibrando la dinamica tra scapola, omero e torace per tornare a sollevare pesi, guidare o praticare sport in sicurezza.",
+    duration:"5 – 8 settimane",
+    freq:"2 sedute / sett.",
+    focus:"Stabilità e arco libero",
+    bullets:[
+      "Analisi del ritmo scapolo-omerale e della forza isometrica/eccentrica.",
+      "Trattamento dei tessuti molli e mobilizzazione articolare graduale.",
+      "Progressione del carico su angoli funzionali e gesti lavorativi o sportivi."
+    ]
+  },
+  ginocchio:{
+    badge:"Distretto · Ginocchio",
+    title:"Dolore femoro-rotuleo, tendini e stabilità",
+    desc:"Guidiamo il ginocchio a sopportare in modo uniforme flessione, discesa delle scale, corsa e appoggi monopodalici, correggendo eventuali sovraccarichi provenienti da anca o caviglia.",
+    duration:"4 – 7 settimane",
+    freq:"2 sedute / sett.",
+    focus:"Carico e controllo",
+    bullets:[
+      "Valutazione della forza di quadricipite, glutei e dorsiflessione di caviglia.",
+      "Dosaggio progressivo dello stimolo tendineo o articolare senza picchi irritativi.",
+      "Lavoro propriocettivo su superfici stabili e instabili."
+    ]
+  },
+  "post-intervento":{
+    badge:"Percorso · Post-intervento",
+    title:"Rieducazione motoria post-operatoria",
+    desc:"Accompagniamo il recupero dopo chirurgia ortopedica rispettando le indicazioni chirurgiche: prima protezione e articolarità, poi forza, simmetria del passo e ritorno alle attività.",
+    duration:"8 – 16 settimane",
+    freq:"2 – 3 sedute / sett.",
+    focus:"Recupero graduale",
+    bullets:[
+      "Controllo di gonfiore, escursione articolare (ROM) e rieducazione al passo.",
+      "Rinforzo progressivo con monitoraggio della simmetria tra i due lati.",
+      "Test funzionali conclusivi per il rientro in autonomia o attività motoria."
+    ]
+  }
+};
+const filterBtns=document.querySelectorAll(".filter-btn");
+const areaCards=document.querySelectorAll("article.area-card");
+const pwBadge=document.getElementById("pwBadge");
+const pwTitle=document.getElementById("pwTitle");
+const pwDesc=document.getElementById("pwDesc");
+const pwDuration=document.getElementById("pwDuration");
+const pwFreq=document.getElementById("pwFreq");
+const pwFocus=document.getElementById("pwFocus");
+const pwBullets=document.getElementById("pwBullets");
+const distrettoSelect=document.getElementById("distretto");
+const checkSvg='<svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+const setArea=key=>{
+  const data=pathways[key]||pathways.schiena;
+  pwBadge.textContent=data.badge;
+  pwTitle.textContent=data.title;
+  pwDesc.textContent=data.desc;
+  pwDuration.textContent=data.duration;
+  pwFreq.textContent=data.freq;
+  pwFocus.textContent=data.focus;
+  pwBullets.innerHTML=data.bullets.map(txt=>`<li>${checkSvg}<span>${txt}</span></li>`).join("");
+  filterBtns.forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===key));
+  areaCards.forEach(card=>{
+    const match=card.dataset.area===key;
+    card.classList.toggle("is-focus",match);
+    card.classList.toggle("is-dimmed",!match);
+  });
+  if(distrettoSelect)distrettoSelect.value=key;
+};
+filterBtns.forEach(btn=>btn.addEventListener("click",()=>setArea(btn.dataset.filter)));
+document.querySelectorAll(".area-link").forEach(link=>{
+  link.addEventListener("click",()=>{
+    setArea(link.dataset.select);
+    document.getElementById("pathwayCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+});
+const form=document.getElementById("visitForm");
+const statusBox=document.getElementById("formStatus");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome=document.getElementById("nome").value.trim();
+  const distrettoTxt=distrettoSelect.options[distrettoSelect.selectedIndex].text;
+  statusBox.textContent=`Richiesta registrata per ${nome} (${distrettoTxt}). La segreteria ti contatterà per confermare la disponibilità.`;
+  statusBox.classList.add("show");
+  form.reset();
+  setArea("schiena");
+});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

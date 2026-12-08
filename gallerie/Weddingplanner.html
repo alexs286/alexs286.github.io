@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Sposa &amp; Eventi — Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--surface:#ffffff;--surface-alt:#f3ede3;--ink:#2b2623;--muted:#6e645c;--accent:#b48a6a;--accent-deep:#8e674b;--accent-soft:rgba(180,138,106,.14);--border:rgba(43,38,35,.12);--radius:22px;--radius-sm:14px;--shadow:0 18px 45px rgba(43,38,35,.06);--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',system-ui,sans-serif;--drift-y:0px}
+[data-theme="botanical"]{--bg:#f4f7f4;--surface:#ffffff;--surface-alt:#e8efe8;--ink:#1f2b22;--muted:#526356;--accent:#5f7d64;--accent-deep:#435d48;--accent-soft:rgba(95,125,100,.14);--border:rgba(31,43,34,.12)}
+[data-theme="velvet"]{--bg:#f8f4f6;--surface:#ffffff;--surface-alt:#efe7eb;--ink:#2c1f26;--muted:#6b5460;--accent:#9e5b73;--accent-deep:#7a4156;--accent-soft:rgba(158,91,115,.14);--border:rgba(44,31,38,.12)}
+[data-theme="coastal"]{--bg:#f3f6f8;--surface:#ffffff;--surface-alt:#e5edf2;--ink:#1c2933;--muted:#4e6373;--accent:#5c859e;--accent-deep:#3e637a;--accent-soft:rgba(92,133,158,.14);--border:rgba(28,41,51,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.75;transition:background .55s ease,color .45s ease;overflow-x:hidden}
+.container{max-width:72ch;margin:0 auto;padding:0 24px}
+header{padding:76px 0 56px;text-align:center;position:relative}
+.eyebrow{display:inline-block;font-size:12px;font-weight:500;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:7px 16px;border-radius:999px;margin-bottom:22px;animation:floatSlow 7s ease-in-out infinite}
+h1{font-family:var(--font-serif);font-size:clamp(42px,7vw,64px);font-weight:400;line-height:1.06;letter-spacing:-.01em;margin-bottom:20px;color:var(--ink)}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lead{max-width:54ch;margin:0 auto 36px;color:var(--muted);font-size:17px;font-weight:300}
+.hero-visual{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface-alt);aspect-ratio:16/9}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(var(--drift-y)) scale(1.06);transition:transform .25s ease-out,opacity .4s ease}
+.hero-badge{position:absolute;bottom:16px;left:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border)}
+section{padding:52px 0}
+.section-head{margin-bottom:28px}
+.section-kicker{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:8px}
+h2{font-family:var(--font-serif);font-size:clamp(30px,4.5vw,42px);font-weight:400;line-height:1.15;color:var(--ink)}
+.config-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+fieldset{border:none;margin-bottom:28px}
+fieldset:last-of-type{margin-bottom:0}
+legend{font-family:var(--font-serif);font-size:24px;color:var(--ink);margin-bottom:14px;width:100%;border-bottom:1px solid var(--border);padding-bottom:8px}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.option-btn{appearance:none;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--font-sans);transition:all .28s ease;display:flex;flex-direction:column;gap:4px}
+.option-btn strong{font-size:14px;font-weight:600}
+.option-btn span{font-size:12px;color:var(--muted)}
+.option-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.option-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 24px var(--accent-soft)}
+.option-btn.active span{color:rgba(255,255,255,.88)}
+.range-wrap{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px}
+.range-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.guest-readout{font-family:var(--font-serif);font-size:28px;font-weight:600;color:var(--accent-deep)}
+input[type="range"]{width:100%;accent-color:var(--accent-deep);cursor:pointer;height:6px}
+.live-panel{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.palette-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}
+.swatch{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--surface-alt)}
+.swatch-color{height:58px;transition:background .45s ease}
+.swatch-meta{padding:10px;font-size:11px;line-height:1.4}
+.swatch-meta strong{display:block;font-size:12px;color:var(--ink)}
+.swatch-meta span{color:var(--muted)}
+.metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.metric-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px}
+.metric-box small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:6px}
+.metric-box strong{font-family:var(--font-serif);font-size:24px;font-weight:600;color:var(--accent-deep)}
+.narrative-chapter{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:24px;box-shadow:var(--shadow)}
+.narrative-chapter p{color:var(--muted);margin-top:12px}
+.timeline-list{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:20px}
+.timeline-step{counter-increment:step;position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px 26px 76px;box-shadow:var(--shadow);opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.timeline-step.is-visible{opacity:1;transform:translateY(0)}
+.timeline-step::before{content:counter(step,decimal-leading-zero);position:absolute;left:22px;top:24px;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--font-serif);font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+.step-title{font-family:var(--font-serif);font-size:25px;font-weight:500;color:var(--ink)}
+.step-tag{font-size:12px;font-weight:500;color:var(--accent-deep);background:var(--accent-soft);padding:4px 12px;border-radius:999px}
+.step-desc{color:var(--muted);font-size:15px}
+.cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-primary{appearance:none;background:var(--accent-deep);color:#fff;border:none;border-radius:999px;padding:13px 24px;font-family:var(--font-sans);font-size:14px;font-weight:500;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.btn-primary:hover{transform:translateY(-2px);background:var(--accent)}
+.btn-ghost{appearance:none;background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:13px 22px;font-family:var(--font-sans);font-size:14px;font-weight:500;cursor:pointer;transition:border-color .25s ease,background .25s ease}
+.btn-ghost:hover{border-color:var(--accent);background:var(--surface-alt)}
+footer{padding:48px 0 80px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:44px}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:640px){.palette-row,.metrics-strip{grid-template-columns:1fr 1fr}.metrics-strip .metric-box:last-child{grid-column:1/-1}.timeline-step{padding:22px 20px 22px 22px}.timeline-step::before{position:static;margin-bottom:12px}}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(26,26,25,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.35);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-deep))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:22px;cursor:pointer;transition:.35s;font-family:var(--font-sans)}
+.dv-popup-close:hover{background:var(--accent-deep);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent-deep);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:var(--font-sans)}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(34px,5vw,46px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:16px;line-height:1.8;color:var(--muted);font-weight:400;margin-bottom:20px;font-family:var(--font-sans)}
+.dv-popup-note{font-size:13px;line-height:1.7;color:var(--muted);opacity:.85;font-family:var(--font-sans)}
+@media(max-width:600px){.dv-popup-content{padding:46px 22px 28px}.dv-popup-title{font-size:32px}.dv-popup-text{font-size:15px}}
+</style>
+</head>
+<body data-theme="botanical">
+<header>
+  <div class="container">
+    <span class="eyebrow" id="heroEyebrow">Regia sartoriale &bull; Matrimoni su misura</span>
+    <h1 id="heroTitle">Un giorno pensato come un <em>racconto</em> senza fretta</h1>
+    <p class="lead" id="heroLead">Costruisci l’atmosfera, la stagione e il ritmo della tua cerimonia: colori, tempistiche e fasi si adattano all’istante all’identità del vostro evento.</p>
+    <div class="hero-visual">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="Allestimento floreale e tavoli per matrimonio">
+      <div class="hero-badge" id="heroBadge">Stile Botanico &bull; Luce naturale e verdi vivi</div>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="configuratore">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Configuratore dinamico</span>
+        <h2>Imposta stile, stagione e invitati</h2>
+      </div>
+      <form class="config-card" id="weddingForm" onsubmit="return false;">
+        <fieldset>
+          <legend>1. anima estetica del matrimonio</legend>
+          <div class="option-grid" id="styleGroup">
+            <button type="button" class="option-btn active" data-style="botanical">
+              <strong>Botanico &amp; Serra</strong>
+              <span>Eucalipto, lino grezzo e vetro</span>
+            </button>
+            <button type="button" class="option-btn" data-style="velvet">
+              <strong>Romantico &amp; Sera</strong>
+              <span>Rosa antica, velluto e candele</span>
+            </button>
+            <button type="button" class="option-btn" data-style="coastal">
+              <strong>Costiero &amp; Brezza</strong>
+              <span>Luce marina, ceramica e ulivo</span>
+            </button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. stagione dell’evento</legend>
+          <div class="option-grid" id="seasonGroup">
+            <button type="button" class="option-btn active" data-season="spring">
+              <strong>Primavera</strong>
+              <span>Fioriture fresche e clima mite</span>
+            </button>
+            <button type="button" class="option-btn" data-season="summer">
+              <strong>Estate</strong>
+              <span>Tramonti lunghi e cena all’aperto</span>
+            </button>
+            <button type="button" class="option-btn" data-season="autumn">
+              <strong>Autunno</strong>
+              <span>Tonalità calde e vendemmia</span>
+            </button>
+            <button type="button" class="option-btn" data-season="winter">
+              <strong>Inverno</strong>
+              <span>Atmosfera raccolta e luci calde</span>
+            </button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. numero stimato di invitati</legend>
+          <div class="range-wrap">
+            <div class="range-top">
+              <label for="guestRange">Partecipanti attesi</label>
+              <span class="guest-readout" id="guestCount">90 ospiti</span>
+            </div>
+            <input type="range" id="guestRange" min="25" max="240" step="5" value="90">
+          </div>
+        </fieldset>
+        <div class="cta-row">
+          <button type="button" class="btn-primary" id="scrollTimelineBtn">Esplora la timeline</button>
+          <button type="button" class="btn-ghost" id="reopenNoticeBtn">Rivedi nota illustrativa</button>
+        </div>
+      </form>
+      <div class="live-panel" id="livePanel">
+        <span class="section-kicker">Direzione creativa in tempo reale</span>
+        <h3 id="conceptTitle" style="font-family:var(--font-serif);font-size:30px;font-weight:400;margin-top:4px;">Serra Botanica di Primavera</h3>
+        <p id="conceptDesc" style="color:var(--muted);margin-top:8px;font-size:15px;">Equilibrio tra essenze verdi, luce morbida e un ritmo conviviale pensato per 90 persone.</p>
+        <div class="palette-row" id="paletteRow"></div>
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <small>Ciclo di preparazione</small>
+            <strong id="prepEstimate">9–11 mesi</strong>
+          </div>
+          <div class="metric-box">
+            <small>Formato logistico</small>
+            <strong id="formatEstimate">Tavoli imperiali</strong>
+          </div>
+          <div class="metric-box">
+            <small>Finestra ricevimento</small>
+            <strong id="windowEstimate">17:30 – 00:30</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="narrative-chapter">
+        <span class="section-kicker">Narrazione del percorso</span>
+        <h2>Dalla prima intuizione all’ultimo brindisi</h2>
+        <p id="narrativeCopy">Ogni matrimonio segue una trama naturale: prima si definisce il luogo e la luce che vi rappresenta, poi si armonizzano i tempi degli ospiti, i sapori di stagione e i dettagli floreali senza appesantire la giornata.</p>
+      </div>
+    </div>
+  </section>
+  <section id="timelineSection">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Timeline dell’evento</span>
+        <h2>Le tappe chiave della regia</h2>
+      </div>
+      <ol class="timeline-list" id="timelineList"></ol>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <p id="footerNote">Atelier Sposa &amp; Eventi &bull; Configurazione dinamica per matrimoni personalizzati</p>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const state={style:"botanical",season:"spring",guests:90};
+const themes={
+  botanical:{
+    label:"Botanico & Serra",
+    badge:"Stile Botanico • Luce naturale e verdi vivi",
+    img:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
+    alt:"Allestimento floreale botanico con luce naturale",
+    palette:[
+      {name:"Salvia Chiara",hex:"#89a38d",role:"Tovagliato e nastri"},
+      {name:"Bosco Antico",hex:"#5f7d64",role:"Foliage e grafica"},
+      {name:"Panna Lino",hex:"#f4f7f4",role:"Sfondo e menu"},
+      {name:"Corteccia",hex:"#2b2623",role:"Calligrafia e sedute"}
+    ],
+    narrative:"L’estetica botanica privilegia spazi aperti o verande luminose, rami di stagione, ceramiche artigianali e un’accoglienza ariosa che accompagna gli ospiti senza rigidità."
+  },
+  velvet:{
+    label:"Romantico & Sera",
+    badge:"Stile Romantico • Candele, velluti e toni caldi",
+    img:"https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80",
+    alt:"Tavola elegante per matrimonio serale con luci calde",
+    palette:[
+      {name:"Rosa Polvere",hex:"#c98ca3",role:"Fiori e dettagli"},
+      {name:"Prugna Sera",hex:"#9e5b73",role:"Accent e velluti"},
+      {name:"Avorio Caldo",hex:"#f8f4f6",role:"Carte e porcellane"},
+      {name:"Notte Intima",hex:"#2c1f26",role:"Testi e candelabri"}
+    ],
+    narrative:"La direzione romantica esalta i contrasti morbidi, la luce soffusa delle candele e una mise en place avvolgente che acquista profondità al calare della sera."
+  },
+  coastal:{
+    label:"Costiero & Brezza",
+    badge:"Stile Costiero • Orizzonti chiari e materiali naturali",
+    img:"https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=80",
+    alt:"Cerimonia luminosa all’aperto in stile costiero",
+    palette:[
+      {name:"Onda Calma",hex:"#8cb0c4",role:"Dettagli tessili"},
+      {name:"Ardesia Mare",hex:"#5c859e",role:"Accenti e segnaposto"},
+      {name:"Sabbia Chiara",hex:"#f3f6f8",role:"Superfici luminose"},
+      {name:"Scogliera",hex:"#1c2933",role:"Tipografia e arredi"}
+    ],
+    narrative:"L’impronta costiera punta su brezze leggere, trasparenze, palette minerali e un flusso rilassato tra aperitivo panoramico, cena e musica."
+  }
+};
+const seasons={
+  spring:{name:"Primavera",monthsOffset:0,window:"16:30 – 23:30",tip:"Fiori spontanei, pioggia leggera da prevedere con piano B coperto e luce pomeridiana dorata."},
+  summer:{name:"Estate",monthsOffset:1,window:"18:00 – 01:30",tip:"Zone d’ombra curate, idratazione all’arrivo, apertura serale post-caldo e cena sotto le stelle."},
+  autumn:{name:"Autunno",monthsOffset:0,window:"15:30 – 23:00",tip:"Tramonto anticipato, calici di stagione, tonalità ambrate e passaggio fluido verso l’interno."},
+  winter:{name:"Inverno",monthsOffset:2,window:"15:00 – 22:30",tip:"Location riscaldata con fascino, luci calde, bevande avvolgenti e tempi compatti con il buio presto."}
+};
+const getLogistics=g=>{
+  if(g<=50)return{format:"Tavolo unico conviviale",prepBase:6,pacing:"Ritmo intimo e conversazione continua"};
+  if(g<=120)return{format:"Tavoli imperiali e isole",prepBase:9,pacing:"Flusso equilibrato tra cerimonia e festa"};
+  return{format:"Sala ampia + lounge multi-area",prepBase:12,pacing:"Regia scandita con transfer coordinati"};
+};
+const buildTimeline=(t,s,g,log)=>{
+  const months=Math.max(5,log.prepBase+s.monthsOffset);
+  return[
+    {time:`-${months} mesi`,tag:"Visione & Location",title:"Definizione del luogo e del moodboard",desc:`Scelta della cornice in linea con ${t.label.toLowerCase()} e capienza per ${g} invitati. ${s.tip}`},
+    {time:`-${Math.max(3,Math.round(months*.65))} mesi`,tag:"Fornitori chiave",title:"Blocco regia gastronomica, foto e floral design",desc:`Conferma menu di ${s.name.toLowerCase()}, prove floreali coerenti con la palette e definizione del ${log.format.toLowerCase()}.`},
+    {time:"-6 settimane",tag:"Dettagli & Ospiti",title:"Mappa tavoli, intolleranze e scaletta oraria",desc:`Raccolta conferme definitive per ${g} presenze, allineamento tempi e predisposizione della finestra ${s.window}.`},
+    {time:"Giorno dell’evento",tag:"Direzione in loco",title:"Coordinamento dalla preparazione al brindisi finale",desc:`Supervisione allestimenti, accoglienza ospiti e gestione del ritmo (${log.pacing.toLowerCase()}) senza imprevisti visibili.`}
+  ];
+};
+const heroImg=document.getElementById("heroImg");
+const heroBadge=document.getElementById("heroBadge");
+const conceptTitle=document.getElementById("conceptTitle");
+const conceptDesc=document.getElementById("conceptDesc");
+const paletteRow=document.getElementById("paletteRow");
+const prepEstimate=document.getElementById("prepEstimate");
+const formatEstimate=document.getElementById("formatEstimate");
+const windowEstimate=document.getElementById("windowEstimate");
+const narrativeCopy=document.getElementById("narrativeCopy");
+const timelineList=document.getElementById("timelineList");
+const guestCount=document.getElementById("guestCount");
+const guestRange=document.getElementById("guestRange");
+let observer;
+const observeSteps=()=>{
+  if(observer)observer.disconnect();
+  const els=timelineList.querySelectorAll(".timeline-step");
+  observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.14,rootMargin:"0px 0px -30px 0px"});
+  els.forEach((el,idx)=>{
+    el.style.transitionDelay=`${Math.min(idx*70,210)}ms`;
+    observer.observe(el);
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight*.92)el.classList.add("is-visible");
+  });
+};
+const render=()=>{
+  const t=themes[state.style];
+  const s=seasons[state.season];
+  const log=getLogistics(state.guests);
+  const totalMonths=Math.max(5,log.prepBase+s.monthsOffset);
+  document.body.setAttribute("data-theme",state.style);
+  guestCount.textContent=`${state.guests} ospiti`;
+  heroBadge.textContent=t.badge;
+  if(heroImg.getAttribute("src")!==t.img){
+    heroImg.style.opacity=".35";
+    heroImg.src=t.img;
+    heroImg.alt=t.alt;
+    heroImg.onload=()=>{heroImg.style.opacity="1"};
+  }
+  conceptTitle.textContent=`${t.label} — ${s.name}`;
+  conceptDesc.textContent=`${log.pacing} per ${state.guests} ospiti, con palette calibrata su ${t.label.toLowerCase()} e tempistiche pensate per la ${s.name.toLowerCase()}.`;
+  narrativeCopy.textContent=t.narrative;
+  paletteRow.innerHTML=t.palette.map(c=>`
+    <div class="swatch">
+      <div class="swatch-color" style="background:${c.hex}"></div>
+      <div class="swatch-meta"><strong>${c.name}</strong><span>${c.hex} &bull; ${c.role}</span></div>
+    </div>
+  `).join("");
+  prepEstimate.textContent=`${totalMonths}–${totalMonths+2} mesi`;
+  formatEstimate.textContent=log.format;
+  windowEstimate.textContent=s.window;
+  const steps=buildTimeline(t,s,state.guests,log);
+  timelineList.innerHTML=steps.map(st=>`
+    <li class="timeline-step">
+      <div class="step-meta">
+        <h3 class="step-title">${st.title}</h3>
+        <span class="step-tag">${st.time} &bull; ${st.tag}</span>
+      </div>
+      <p class="step-desc">${st.desc}</p>
+    </li>
+  `).join("");
+  observeSteps();
+};
+document.querySelectorAll("#styleGroup .option-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#styleGroup .option-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.style=btn.dataset.style;
+    render();
+  });
+});
+document.querySelectorAll("#seasonGroup .option-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#seasonGroup .option-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.season=btn.dataset.season;
+    render();
+  });
+});
+guestRange.addEventListener("input",e=>{
+  state.guests=Number(e.target.value);
+  render();
+});
+document.getElementById("scrollTimelineBtn").addEventListener("click",()=>{
+  document.getElementById("timelineSection").scrollIntoView({behavior:"smooth"});
+});
+window.addEventListener("scroll",()=>{
+  const y=window.scrollY;
+  const drift=Math.max(-18,Math.min(18,(y-120)*0.04));
+  document.documentElement.style.setProperty("--drift-y",`${drift}px`);
+},{passive:true});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),reopen=document.getElementById("reopenNoticeBtn");
+const openP=()=>{p.classList.add("active");document.body.style.overflow="hidden"};
+const closeP=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(openP,1800);
+b.onclick=closeP;
+p.onclick=e=>{if(e.target===p)closeP()};
+reopen.onclick=openP;
+render();
+})();
+</script>
+</body>
+</html>

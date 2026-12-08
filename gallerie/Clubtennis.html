@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Circolo Tennis Monte Verde — Campi, Corsi e Prenotazioni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ec;--surface:#ffffff;--surface-2:#eae6dc;--ink:#131a16;--muted:#525e57;--line:rgba(19,26,22,.13);--clay:#c85a32;--clay-soft:rgba(200,90,50,.14);--turf:#1e7a52;--turf-soft:rgba(30,122,82,.14);--indoor:#2554c7;--indoor-soft:rgba(37,84,199,.14);--accent:#1e7a52;--accent-ink:#ffffff;--shadow:0 16px 40px rgba(19,26,22,.08);--radius:16px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="dark"]{--bg:#0e1310;--surface:#161e19;--surface-2:#1f2a23;--ink:#eef3ef;--muted:#9aa89f;--line:rgba(238,243,239,.14);--clay:#e06d43;--clay-soft:rgba(224,109,67,.18);--turf:#2ea872;--turf-soft:rgba(46,168,114,.18);--indoor:#4d7cf0;--indoor-soft:rgba(77,124,240,.18);--accent:#2ea872;--accent-ink:#09110d;--shadow:0 20px 48px rgba(0,0,0,.42)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;transition:background-color .35s var(--ease),color .35s var(--ease)}
+h1,h2,h3,.display{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase;line-height:1.02}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+@keyframes driftSlow{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(14px,-12px,0) rotate(2deg)}}
+@keyframes pulseBall{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.04)}}
+@keyframes sweepLine{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal[data-delay="1"]{transition-delay:.08s}
+.reveal[data-delay="2"]{transition-delay:.16s}
+.reveal[data-delay="3"]{transition-delay:.24s}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:200;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 32%,transparent)}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:-2px}
+.nav-cluster{display:flex;align-items:center;gap:10px}
+.rail-trigger{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;transition:transform .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+.rail-trigger:hover{transform:translateY(-1px);border-color:var(--accent)}
+.rail-dots{display:grid;grid-template-columns:repeat(2,5px);gap:3px}
+.rail-dots span{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.theme-btn{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--ease),border-color .3s var(--ease),background-color .3s var(--ease)}
+.theme-btn:hover{transform:rotate(18deg) scale(1.04);border-color:var(--accent)}
+.theme-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}
+.unusual-drawer{position:fixed;top:84px;right:24px;width:min(360px,calc(100vw - 48px));background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);z-index:300;opacity:0;visibility:hidden;transform:translateY(-12px) scale(.97);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
+.unusual-drawer.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.drawer-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.skew-nav{display:flex;flex-direction:column;gap:8px}
+.skew-link{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);font-weight:600;font-size:14px;transform:skewX(-7deg);transition:transform .25s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
+.skew-link span,.skew-link em{transform:skewX(7deg);font-style:normal}
+.skew-link em{font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--muted)}
+.skew-link:hover{transform:skewX(-7deg) translateX(6px);background:var(--accent);color:var(--accent-ink)}
+.skew-link:hover em{color:var(--accent-ink)}
+.drawer-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.pill-chip{font-size:11px;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.hero{padding:44px 0 36px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--turf-soft);color:var(--turf);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.hero-kicker i{width:8px;height:8px;border-radius:50%;background:var(--turf);animation:pulseBall 2.2s infinite ease-in-out}
+.hero h1{font-size:clamp(50px,7vw,92px);font-weight:700;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero-lead{margin-top:16px;font-size:16px;color:var(--muted);max-width:56ch}
+.hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 34%,transparent)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14px;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.btn-ghost:hover{border-color:var(--clay);transform:translateY(-2px)}
+.court-stage{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.court-stage::after{content:"";position:absolute;top:0;left:0;width:45%;height:2px;background:linear-gradient(90deg,transparent,var(--clay),transparent);animation:sweepLine 5s infinite linear}
+.court-svg-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);animation:driftSlow 9s ease-in-out infinite}
+.court-svg-wrap svg{display:block;width:100%;height:auto}
+.stage-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.meta-box{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.meta-box small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meta-box strong{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700}
+.surface-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 12px}
+.surf-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.surf-card:hover{transform:translateY(-3px)}
+.surf-swatch{width:14px;height:46px;border-radius:999px;flex-shrink:0}
+.surf-card[data-s="terra"] .surf-swatch{background:var(--clay)}
+.surf-card[data-s="sintetico"] .surf-swatch{background:var(--turf)}
+.surf-card[data-s="indoor"] .surf-swatch{background:var(--indoor)}
+.surf-card h3{font-size:23px;font-weight:700}
+.surf-card p{font-size:13px;color:var(--muted);margin-top:4px}
+.surf-tag{margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.surf-card[data-s="terra"] .surf-tag{background:var(--clay-soft);color:var(--clay)}
+.surf-card[data-s="sintetico"] .surf-tag{background:var(--turf-soft);color:var(--turf)}
+.surf-card[data-s="indoor"] .surf-tag{background:var(--indoor-soft);color:var(--indoor)}
+.sec{padding:44px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(34px,4.5vw,52px);font-weight:700}
+.sec-head p{color:var(--muted);max-width:48ch;font-size:14px}
+.booking-shell{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.field-label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.surface-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.surf-tab{padding:14px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);text-align:left;transition:all .22s var(--ease)}
+.surf-tab strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:21px;text-transform:uppercase}
+.surf-tab span{font-size:12px;color:var(--muted)}
+.surf-tab.active[data-surf="terra"]{border-color:var(--clay);background:var(--clay-soft)}
+.surf-tab.active[data-surf="sintetico"]{border-color:var(--turf);background:var(--turf-soft)}
+.surf-tab.active[data-surf="indoor"]{border-color:var(--indoor);background:var(--indoor-soft)}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-bottom:20px}
+.slot-btn{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:left;transition:all .2s var(--ease)}
+.slot-btn .t{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;display:block}
+.slot-btn .st{font-size:11px;font-weight:600;display:block;margin-top:2px}
+.slot-btn.avail .st{color:var(--turf)}
+.slot-btn.low .st{color:var(--clay)}
+.slot-btn.full{opacity:.48;cursor:not-allowed}
+.slot-btn.full .st{color:var(--muted)}
+.slot-btn.selected{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.slot-btn.selected .st{color:inherit;opacity:.85}
+.extra-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.opt-box input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
+.opt-box select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.summary-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);position:sticky;top:92px}
+.court-matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.court-tile{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.court-tile .c-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.dot-ind{width:9px;height:9px;border-radius:50%}
+.dot-terra{background:var(--clay)}
+.dot-sintetico{background:var(--turf)}
+.dot-indoor{background:var(--indoor)}
+.court-tile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.quote-box{margin-top:16px;padding:18px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.quote-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.quote-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px dashed var(--line)}
+.quote-total span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.quote-total strong{font-family:'Barlow Condensed',sans-serif;font-size:38px;color:var(--clay)}
+.booking-msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--turf-soft);color:var(--turf);font-size:13px;font-weight:600;display:none}
+.booking-msg.show{display:block}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dl-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.dl-card h3{font-size:26px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}
+dl.club-dl{display:grid;gap:12px}
+dl.club-dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+dl.club-dl div:last-child{border-bottom:0;padding-bottom:0}
+dl.club-dl dt{font-size:13px;font-weight:600;color:var(--ink)}
+dl.club-dl dd{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;color:var(--clay);text-align:right;white-space:nowrap}
+dl.club-dl dd small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:500;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.form-field input,.form-field select,.form-field textarea{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.form-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px}
+.form-feedback{padding:14px 16px;border-radius:14px;background:var(--turf-soft);color:var(--turf);font-size:14px;font-weight:600;display:none;grid-column:1/-1}
+.form-feedback.show{display:block}
+.footer{border-top:1px solid var(--line);padding:28px 0 42px;margin-top:24px;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.dv-popup-overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 68%,rgba(10,15,12,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .42s var(--ease),visibility .42s var(--ease);padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 32px 80px rgba(0,0,0,.38);transform:translateY(36px) scale(.94);transition:transform .45s var(--ease)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--clay),var(--turf),var(--indoor))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.dv-popup-close:hover{background:var(--clay);color:#ffffff;transform:rotate(90deg)}
+.dv-popup-content{padding:48px 36px 34px;text-align:center}
+.dv-popup-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--clay-soft);border:1px solid color-mix(in srgb,var(--clay) 35%,transparent);color:var(--clay);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,5vw,48px);font-weight:700;text-transform:uppercase;line-height:1.02;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:12px;line-height:1.65;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:960px){.hero-grid,.booking-shell,.info-grid{grid-template-columns:1fr}.summary-card{position:static}.surface-strip{grid-template-columns:1fr}}
+@media(max-width:640px){.surface-tabs,.extra-row,.form-grid,.court-matrix{grid-template-columns:1fr}.dv-popup-content{padding:42px 22px 28px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M5.5 6.5c3.5 3.5 3.5 7.5 0 11"/>
+          <path d="M18.5 6.5c-3.5 3.5-3.5 7.5 0 11"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">Monte Verde Tennis</span>
+        <span class="brand-sub">Club Sportivo dal 1984</span>
+      </div>
+    </a>
+    <div class="nav-cluster">
+      <button class="rail-trigger" id="menuToggle" type="button" aria-expanded="false" aria-controls="unusualDrawer">
+        <span class="rail-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Pista Rapida</span>
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="unusual-drawer" id="unusualDrawer" aria-label="Menu rapido inclinazioni">
+  <div class="drawer-head">
+    <span class="drawer-tag">Sezioni del Circolo</span>
+    <button id="closeDrawer" type="button" aria-label="Chiudi menu">&times;</button>
+  </div>
+  <nav class="skew-nav">
+    <a class="skew-link" href="#campi-prenotazione"><span>Campi e Prenotazione</span><em>01</em></a>
+    <a class="skew-link" href="#quote-corsi-tornei"><span>Quote, Corsi e Tornei</span><em>02</em></a>
+    <a class="skew-link" href="#richiesta-campo-tessera"><span>Richiesta Campo o Tessera</span><em>03</em></a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="pill-chip">6 Campi Attivi</span>
+    <span class="pill-chip">Maestri FITP</span>
+    <span class="pill-chip">07:00 – 22:30</span>
+  </div>
+</aside>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal visible">
+        <div class="hero-kicker"><i></i>Stagione Invernale &amp; Campi Risaldati</div>
+        <h1>Gioco autentico su <em>terra, sintetico e indoor</em></h1>
+        <p class="hero-lead">Otto campi curati ogni mattina, illuminazione LED anti-abbagliamento, scuola tennis per adulti e ragazzi e tornei sociali ogni mese ai piedi delle colline di Monte Verde.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#campi-prenotazione">Calcola e Prenota Ora</a>
+          <a class="btn-ghost" href="#richiesta-campo-tessera">Richiedi Tessera Socio</a>
+        </div>
+      </div>
+      <div class="court-stage reveal visible" data-delay="1">
+        <div class="court-svg-wrap">
+          <svg viewBox="0 0 560 310" role="img" aria-label="Schema grafico di un campo da tennis con linee di fondo, corridoi e rete">
+            <rect width="560" height="310" fill="#1e7a52"/>
+            <rect x="28" y="24" width="504" height="262" fill="#c85a32" rx="4"/>
+            <rect x="64" y="42" width="432" height="226" fill="none" stroke="#f7f5ef" stroke-width="3.5"/>
+            <line x1="64" y1="68" x2="496" y2="68" stroke="#f7f5ef" stroke-width="3"/>
+            <line x1="64" y1="242" x2="496" y2="242" stroke="#f7f5ef" stroke-width="3"/>
+            <line x1="158" y1="68" x2="158" y2="242" stroke="#f7f5ef" stroke-width="3"/>
+            <line x1="402" y1="68" x2="402" y2="242" stroke="#f7f5ef" stroke-width="3"/>
+            <line x1="158" y1="155" x2="402" y2="155" stroke="#f7f5ef" stroke-width="3"/>
+            <line x1="280" y1="20" x2="280" y2="290" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 4"/>
+            <circle cx="280" cy="20" r="5" fill="#131a16"/>
+            <circle cx="280" cy="290" r="5" fill="#131a16"/>
+            <circle cx="352" cy="118" r="9" fill="#d9f99d" stroke="#4d7c0f" stroke-width="2"/>
+            <path d="M346 113c3 4 3 8 0 12" fill="none" stroke="#4d7c0f" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="stage-meta">
+          <div class="meta-box"><small>Superfici</small><strong>3 Tipologie</strong></div>
+          <div class="meta-box"><small>Fascia Serale</small><strong>Fino 22:30</strong></div>
+          <div class="meta-box"><small>Segreteria</small><strong>Aperta 7/7</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap surface-strip">
+      <article class="surf-card reveal" data-s="terra">
+        <div class="surf-swatch"></div>
+        <div>
+          <h3>Terra Battuta</h3>
+          <p>Rimbalzo regolare e scivolata controllata, bagnatura e rullatura quotidiana.</p>
+        </div>
+        <span class="surf-tag">Campi 1–3</span>
+      </article>
+      <article class="surf-card reveal" data-s="sintetico" data-delay="1">
+        <div class="surf-swatch"></div>
+        <div>
+          <h3>Sintetico</h3>
+          <p>Manto verde sabbiato ad assorbimento d'urto, asciugatura rapida dopo la pioggia.</p>
+        </div>
+        <span class="surf-tag">Campi 4–5</span>
+      </article>
+      <article class="surf-card reveal" data-s="indoor" data-delay="2">
+        <div class="surf-swatch"></div>
+        <div>
+          <h3>Indoor</h3>
+          <p>Struttura tensostatica riscaldata a 17°C con luce uniforme senza riverbero.</p>
+        </div>
+        <span class="surf-tag">Campi 6–7</span>
+      </article>
+    </div>
+  </section>
+  <section class="sec" id="campi-prenotazione">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2>Campi e Prenotazione</h2>
+          <p>Seleziona la superficie, scegli la fascia oraria e verifica disponibilità indicativa e quota stimata per 60 minuti.</p>
+        </div>
+      </div>
+      <div class="booking-shell">
+        <div class="panel reveal">
+          <span class="field-label">1. Superficie del Campo</span>
+          <div class="surface-tabs" id="surfaceTabs" role="tablist">
+            <button class="surf-tab active" type="button" data-surf="terra" role="tab" aria-selected="true">
+              <strong>Terra Battuta</strong>
+              <span>Rimbalzo classico &bull; €18/h</span>
+            </button>
+            <button class="surf-tab" type="button" data-surf="sintetico" role="tab" aria-selected="false">
+              <strong>Sintetico</strong>
+              <span>Ritmo rapido &bull; €20/h</span>
+            </button>
+            <button class="surf-tab" type="button" data-surf="indoor" role="tab" aria-selected="false">
+              <strong>Indoor</strong>
+              <span>Climatizzato &bull; €26/h</span>
+            </button>
+          </div>
+          <span class="field-label">2. Fascia Oraria Giornaliera</span>
+          <div class="slot-grid" id="slotGrid"></div>
+          <span class="field-label">3. Opzioni di Gioco</span>
+          <div class="extra-row">
+            <label class="opt-box">
+              <span>Illuminazione serale (+€4)</span>
+              <input type="checkbox" id="optLights">
+            </label>
+            <label class="opt-box">
+              <span>Tariffa</span>
+              <select id="optMember">
+                <option value="socio">Socio (-20%)</option>
+                <option value="ospite">Ospite Standard</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <aside class="summary-card reveal" data-delay="1">
+          <span class="field-label">Stato Campi per Superficie</span>
+          <div class="court-matrix" id="courtMatrix"></div>
+          <div class="quote-box">
+            <div class="quote-line"><span>Campo selezionato</span><strong id="qCourt">Campo 1 — Terra Battuta</strong></div>
+            <div class="quote-line"><span>Fascia oraria</span><strong id="qSlot">09:00 – 10:00</strong></div>
+            <div class="quote-line"><span>Disponibilità indicativa</span><strong id="qAvail">2 campi liberi</strong></div>
+            <div class="quote-total">
+              <span>Quota Stimata</span>
+              <strong id="qPrice">€14</strong>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" id="confirmSlotBtn" type="button">Blocca Quota Indicativa</button>
+          </div>
+          <div class="booking-msg" id="bookingMsg"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="quote-corsi-tornei">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2>Quote, Corsi e Tornei</h2>
+          <p>Listino trasparente per tesseramenti annuali, programmi didattici e calendario competizioni del circolo.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="dl-card reveal">
+          <h3>Quote Associative</h3>
+          <dl class="club-dl">
+            <div><dt>Socio Senior Annuale</dt><dd>€680<small>Accesso campi ridotto</small></dd></div>
+            <div><dt>Socio Under 18 / Studente</dt><dd>€340<small>Include corsi base</small></dd></div>
+            <div><dt>Tessera Coppia / Famiglia</dt><dd>€1.120<small>2 adulti + figli</small></dd></div>
+            <div><dt>Carnet 10 Ingressi Ospite</dt><dd>€165<small>Valido 12 mesi</small></dd></div>
+          </dl>
+        </article>
+        <article class="dl-card reveal" data-delay="1">
+          <h3>Corsi e Scuola Tennis</h3>
+          <dl class="club-dl">
+            <div><dt>Mini Tennis (5–8 anni)</dt><dd>€95 / mese<small>2 lezioni a settimana</small></dd></div>
+            <div><dt>Perfezionamento Juniores</dt><dd>€125 / mese<small>Preparazione atletica</small></dd></div>
+            <div><dt>Collettivo Adulti</dt><dd>€110 / mese<small>Livelli principiante-intermedio</small></dd></div>
+            <div><dt>Lezione Privata (60 min)</dt><dd>€48<small>Maestro federale</small></dd></div>
+          </dl>
+        </article>
+        <article class="dl-card reveal" data-delay="2">
+          <h3>Tornei in Programma</h3>
+          <dl class="club-dl">
+            <div><dt>Open d'Inverno Singolare</dt><dd>18–26 Gen<small>Tabellone maschile e femminile</small></dd></div>
+            <div><dt>Doppio Misto Monte Verde</dt><dd>14–15 Feb<small>Formula tie-break lungo</small></dd></div>
+            <div><dt>Coppa Circoli Provinciali</dt><dd>08 Mar<small>Squadre over 35</small></dd></div>
+            <div><dt>Torneo Sociale di Primavera</dt><dd>04–19 Apr<small>Aperte iscrizioni soci</small></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="richiesta-campo-tessera">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2>Richiesta Campo o Tessera</h2>
+          <p>Invia una richiesta diretta alla segreteria per prenotazioni gruppi, prove gratuite o iscrizione associativa.</p>
+        </div>
+      </div>
+      <form class="panel form-grid reveal" id="clubForm">
+        <div class="form-field">
+          <label for="reqType">Tipo di Richiesta</label>
+          <select id="reqType" name="reqType" required>
+            <option value="Prenotazione Campo">Prenotazione Campo / Sfida</option>
+            <option value="Tessera Socio Annuale">Richiesta Tessera Socio</option>
+            <option value="Corso / Prova Gratuita">Inserimento Corso o Prova</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reqSurface">Superficie Preferita</label>
+          <select id="reqSurface" name="reqSurface">
+            <option value="Terra Battuta">Terra Battuta</option>
+            <option value="Sintetico">Sintetico</option>
+            <option value="Indoor">Indoor</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reqName">Nome e Cognome</label>
+          <input id="reqName" name="reqName" type="text" placeholder="Es. Lorenzo Ferretti" required>
+        </div>
+        <div class="form-field">
+          <label for="reqContact">Email o Telefono</label>
+          <input id="reqContact" name="reqContact" type="text" placeholder="lorenzo.ferretti@esempio.it" required>
+        </div>
+        <div class="form-field">
+          <label for="reqDay">Giorno Preferito</label>
+          <input id="reqDay" name="reqDay" type="date" value="2026-12-12">
+        </div>
+        <div class="form-field">
+          <label for="reqLevel">Livello di Gioco</label>
+          <select id="reqLevel" name="reqLevel">
+            <option value="Principiante">Principiante</option>
+            <option value="Intermedio">Intermedio</option>
+            <option value="Agonista / Classificato">Agonista / Classificato</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="reqNotes">Note aggiuntive (orario, compagno di gioco, taglia o corso)</label>
+          <textarea id="reqNotes" name="reqNotes" rows="3" placeholder="Indica preferenze orarie o esigenze particolari..."></textarea>
+        </div>
+        <div class="form-actions">
+          <span class="pill-chip">Risposta segreteria entro 24 ore</span>
+          <button class="btn-primary" type="submit">Invia Richiesta al Circolo</button>
+        </div>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>Circolo Tennis Monte Verde &bull; Via dei Pini 42, Monte Verde</span>
+    <span>Segreteria: segreteria@monteverdetennis.it &bull; +39 055 019 4480</span>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("mv_theme");
+if(savedTheme==="dark"||savedTheme==="light")root.setAttribute("data-theme",savedTheme);
+themeBtn.addEventListener("click",()=>{
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+root.setAttribute("data-theme",next);
+localStorage.setItem("mv_theme",next);
+});
+const drawer=document.getElementById("unusualDrawer");
+const menuToggle=document.getElementById("menuToggle");
+const closeDrawer=document.getElementById("closeDrawer");
+const setDrawer=open=>{
+drawer.classList.toggle("open",open);
+menuToggle.setAttribute("aria-expanded",String(open));
+};
+menuToggle.addEventListener("click",e=>{e.stopPropagation();setDrawer(!drawer.classList.contains("open"))});
+closeDrawer.addEventListener("click",()=>setDrawer(false));
+document.addEventListener("click",e=>{if(!drawer.contains(e.target)&&e.target!==menuToggle)setDrawer(false)});
+drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const surfaceData={
+terra:{name:"Terra Battuta",base:18,courts:[
+{id:"Campo 1",label:"Centrale Terra",status:"Libero",note:"Asciutto • 09:00"},
+{id:"Campo 2",label:"Terra Battuta",status:"1 posto",note:"Libero da 10:00"},
+{id:"Campo 3",label:"Terra Battuta",status:"Libero",note:"Manutenzione 13:00"}
+]},
+sintetico:{name:"Sintetico",base:20,courts:[
+{id:"Campo 4",label:"Play-It Verde",status:"Libero",note:"Grip medio-rapido"},
+{id:"Campo 5",label:"Play-It Verde",status:"1 posto",note:"Lezione 18:00"}
+]},
+indoor:{name:"Indoor",base:26,courts:[
+{id:"Campo 6",label:"Tensostruttura A",status:"Libero",note:"17°C • LED 750 lux"},
+{id:"Campo 7",label:"Tensostruttura B",status:"Libero",note:"17°C • LED 750 lux"}
+]}
+};
+const slots=[
+{time:"08:00 – 09:00",state:"avail",label:"Libero",free:2,evening:false},
+{time:"09:00 – 10:00",state:"avail",label:"Libero",free:2,evening:false},
+{time:"11:00 – 12:00",state:"low",label:"Ultimo",free:1,evening:false},
+{time:"14:00 – 15:00",state:"avail",label:"Libero",free:2,evening:false},
+{time:"16:00 – 17:00",state:"full",label:"Completo",free:0,evening:false},
+{time:"18:00 – 19:00",state:"low",label:"Ultimo",free:1,evening:true},
+{time:"19:30 – 20:30",state:"avail",label:"Libero",free:2,evening:true},
+{time:"21:00 – 22:00",state:"avail",label:"Libero",free:2,evening:true}
+];
+let activeSurf="terra";
+let activeSlotIndex=1;
+const tabs=document.querySelectorAll(".surf-tab");
+const slotGrid=document.getElementById("slotGrid");
+const courtMatrix=document.getElementById("courtMatrix");
+const optLights=document.getElementById("optLights");
+const optMember=document.getElementById("optMember");
+const qCourt=document.getElementById("qCourt");
+const qSlot=document.getElementById("qSlot");
+const qAvail=document.getElementById("qAvail");
+const qPrice=document.getElementById("qPrice");
+const bookingMsg=document.getElementById("bookingMsg");
+const confirmSlotBtn=document.getElementById("confirmSlotBtn");
+const renderCourts=()=>{
+const info=surfaceData[activeSurf];
+courtMatrix.innerHTML=info.courts.map(c=>`
+<div class="court-tile">
+<div class="c-top"><span>${c.id}</span><span class="dot-ind dot-${activeSurf}"></span></div>
+<small>${c.label} &bull; ${c.status}</small>
+<small>${c.note}</small>
+</div>
+`).join("");
+};
+const updateQuote=()=>{
+const info=surfaceData[activeSurf];
+const slot=slots[activeSlotIndex];
+let total=info.base;
+if(optLights.checked)total+=4;
+if(optMember.value==="socio")total=Math.round(total*0.8);
+qCourt.textContent=`${info.courts[0].id} — ${info.name}`;
+qSlot.textContent=slot.time;
+qAvail.textContent=slot.free===0?"Nessun campo libero":slot.free===1?"1 campo libero":"2 campi liberi";
+qPrice.textContent=`€${total}`;
+bookingMsg.classList.remove("show");
+};
+const renderSlots=()=>{
+slotGrid.innerHTML="";
+slots.forEach((s,idx)=>{
+const btn=document.createElement("button");
+btn.type="button";
+btn.className=`slot-btn ${s.state}${idx===activeSlotIndex?" selected":""}`;
+btn.disabled=s.state==="full";
+btn.innerHTML=`<span class="t">${s.time.split(" – ")[0]}</span><span class="st">${s.label}</span>`;
+btn.addEventListener("click",()=>{
+if(s.state==="full")return;
+activeSlotIndex=idx;
+if(s.evening)optLights.checked=true;
+renderSlots();
+updateQuote();
+});
+slotGrid.appendChild(btn);
+});
+};
+tabs.forEach(tab=>{
+tab.addEventListener("click",()=>{
+tabs.forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false")});
+tab.classList.add("active");
+tab.setAttribute("aria-selected","true");
+activeSurf=tab.dataset.surf;
+renderCourts();
+updateQuote();
+});
+});
+optLights.addEventListener("change",updateQuote);
+optMember.addEventListener("change",updateQuote);
+confirmSlotBtn.addEventListener("click",()=>{
+const slot=slots[activeSlotIndex];
+if(slot.state==="full")return;
+bookingMsg.textContent=`Quota indicativa calcolata (${qPrice.textContent}) per ${surfaceData[activeSurf].name} nella fascia ${slot.time}. Completa il modulo in basso per inviare la richiesta.`;
+bookingMsg.classList.add("show");
+});
+renderCourts();
+renderSlots();
+updateQuote();
+const clubForm=document.getElementById("clubForm");
+const formFeedback=document.getElementById("formFeedback");
+clubForm.addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("reqName").value.trim();
+const type=document.getElementById("reqType").value;
+const surf=document.getElementById("reqSurface").value;
+const day=document.getElementById("reqDay").value;
+formFeedback.textContent=`Richiesta registrata per ${name}: "${type}" su ${surf} in data ${day}. La segreteria del Circolo Tennis Monte Verde ti contatterà a breve.`;
+formFeedback.classList.add("show");
+clubForm.reset();
+document.getElementById("reqDay").value="2026-12-12";
+});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

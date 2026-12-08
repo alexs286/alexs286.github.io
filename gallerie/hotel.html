@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palazzo Brera — Hotel Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f1ea;
+--bg-alt:#ebe6dc;
+--surface:#faf8f4;
+--ink:#1e1d1b;
+--ink-soft:#5c5850;
+--accent:#7a6349;
+--accent-soft:rgba(122,99,73,.14);
+--border:rgba(30,29,27,.14);
+--serif:'Cormorant Garamond',Georgia,serif;
+--sans:'Inter',-apple-system,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7}
+body{overflow-x:hidden;background:var(--bg)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;color:inherit}
+
+@keyframes slowDrift{
+0%{transform:scale(1.04) translateY(0)}
+50%{transform:scale(1.09) translateY(-1.5%)}
+100%{transform:scale(1.04) translateY(0)}
+}
+@keyframes pulseDot{
+0%,100%{opacity:.45;transform:scale(1)}
+50%{opacity:1;transform:scale(1.25)}
+}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+.site-header{
+position:fixed;top:0;left:0;right:0;z-index:50;
+display:flex;align-items:center;justify-content:space-between;
+padding:26px clamp(24px,5vw,64px);
+color:#fff;
+background:transparent;
+border-bottom:1px solid transparent;
+transition:background .45s var(--ease),color .45s var(--ease),padding .45s var(--ease),border-color .45s var(--ease);
+}
+.site-header.scrolled{
+background:rgba(244,241,234,.92);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+color:var(--ink);
+padding:18px clamp(24px,5vw,64px);
+border-bottom-color:var(--border);
+}
+.brand{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;gap:36px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.nav-links a{position:relative;padding-bottom:4px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .35s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px;border:1px solid currentColor;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease)}
+.nav-cta:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.hero{
+position:relative;min-height:100vh;width:100%;
+display:flex;flex-direction:column;justify-content:flex-end;
+padding:clamp(110px,14vh,160px) clamp(24px,5vw,64px) clamp(48px,7vh,88px);
+color:#fff;overflow:hidden;
+}
+.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-media img{animation:slowDrift 22s ease-in-out infinite}
+.hero::after{
+content:"";position:absolute;inset:0;z-index:1;
+background:linear-gradient(180deg,rgba(20,18,15,.36) 0%,rgba(20,18,15,.22) 45%,rgba(20,18,15,.72) 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:end}
+.hero-eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:20px;color:rgba(255,255,255,.82)}
+.hero-title{font-family:var(--serif);font-size:clamp(46px,7.2vw,104px);line-height:.98;font-weight:400;letter-spacing:-.01em}
+.hero-title em{font-style:italic}
+.hero-sub{max-width:440px;font-size:15px;line-height:1.75;color:rgba(255,255,255,.86);justify-self:end}
+.hero-scroll{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:#e6dccb;animation:pulseDot 2.6s ease-in-out infinite}
+
+.section-wrap{max-width:1320px;margin:0 auto;padding:clamp(96px,12vw,150px) clamp(24px,5vw,64px)}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(56px,7vw,92px);padding-bottom:28px;border-bottom:1px solid var(--border)}
+.section-tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--serif);font-size:clamp(36px,5vw,64px);line-height:1.05;font-weight:400}
+.section-lead{max-width:420px;font-size:14px;color:var(--ink-soft)}
+
+.booking-panel{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+padding:clamp(28px,4vw,48px);
+box-shadow:0 24px 60px rgba(30,29,27,.05);
+}
+.booking-grid{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:24px;align-items:end}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.field input{
+width:100%;padding:14px 16px;
+background:var(--bg);border:1px solid var(--border);border-radius:10px;
+font-size:14px;color:var(--ink);
+transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.field input:focus{outline:none;border-color:var(--accent);background:#fff}
+.btn-primary{
+padding:15px 30px;border:none;border-radius:999px;
+background:var(--ink);color:#fff;
+font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
+transition:background .35s var(--ease),transform .35s var(--ease);
+white-space:nowrap;
+}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px)}
+.availability-bar{
+margin-top:28px;padding-top:24px;border-top:1px solid var(--border);
+display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+}
+.availability-status{display:flex;align-items:center;gap:12px;font-size:14px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#3f6b4a;flex-shrink:0}
+.status-dot.limited{background:#9e6b2b}
+.room-counters{display:flex;flex-wrap:wrap;gap:14px}
+.room-pill{
+padding:8px 16px;border-radius:999px;
+background:var(--bg);border:1px solid var(--border);
+font-size:12px;color:var(--ink-soft);
+}
+.room-pill strong{color:var(--ink);font-weight:500}
+
+.editorial-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:clamp(40px,6vw,96px);align-items:start}
+.suites-stack{display:flex;flex-direction:column;gap:clamp(68px,9vw,120px)}
+.suite-card{border-bottom:1px solid var(--border);padding-bottom:clamp(44px,6vw,72px)}
+.suite-card:last-child{border-bottom:none;padding-bottom:0}
+.suite-media{aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:var(--bg-alt);margin-bottom:24px}
+.suite-media img{transition:transform 1.1s var(--ease)}
+.suite-card:hover .suite-media img{transform:scale(1.04)}
+.suite-caption{display:flex;flex-direction:column;gap:12px}
+.suite-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.suite-title{font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-weight:400}
+.suite-desc{font-size:15px;color:var(--ink-soft);max-width:620px}
+.suite-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.suite-price{font-family:var(--serif);font-size:24px;color:var(--ink)}
+.suite-avail{font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+.services-aside{
+position:sticky;top:110px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+padding:clamp(28px,3.2vw,40px);
+}
+.aside-tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.aside-title{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:400;margin-bottom:24px}
+.service-list{list-style:none;display:flex;flex-direction:column;gap:20px}
+.service-item{padding-bottom:18px;border-bottom:1px solid var(--border)}
+.service-item:last-child{border-bottom:none;padding-bottom:0}
+.service-name{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:4px}
+.service-copy{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+.aside-note{margin-top:26px;padding:18px;border-radius:12px;background:var(--bg);font-size:12.5px;color:var(--ink-soft)}
+
+.site-footer{
+background:var(--bg-alt);border-top:1px solid var(--border);
+padding:64px clamp(24px,5vw,64px);
+}
+.footer-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;font-size:13px;color:var(--ink-soft)}
+
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(30,29,27,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(30,29,27,.35);transform:translateY(36px) scale(.94);transition:transform .45s var(--ease)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),#c8b79f)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:var(--accent-soft);border:1px solid rgba(122,99,73,.28);color:var(--accent);font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.dv-popup-title{font-family:var(--serif);font-size:clamp(34px,5vw,48px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--ink-soft);margin-bottom:20px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:#7a756c}
+
+@media(max-width:960px){
+.hero-inner{grid-template-columns:1fr}
+.hero-sub{justify-self:start}
+.booking-grid{grid-template-columns:1fr 1fr}
+.booking-grid .btn-primary{grid-column:1 / -1;justify-self:start}
+.editorial-layout{grid-template-columns:1fr}
+.services-aside{position:static}
+}
+@media(max-width:680px){
+.nav-links{display:none}
+.booking-grid{grid-template-columns:1fr}
+.dv-popup-content{padding:48px 24px 30px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a href="#" class="brand">Palazzo Brera</a>
+  <nav class="nav-links">
+    <a href="#prenota">Disponibilità</a>
+    <a href="#suite">Suite</a>
+    <a href="#servizi">Servizi</a>
+  </nav>
+  <a href="#prenota" class="nav-cta">Prenota</a>
+</header>
+
+<section class="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85" alt="Cortile interno e architettura luminosa di Palazzo Brera">
+  </div>
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Dimora Storica · Milano</p>
+      <h1 class="hero-title">Silenzio, luce<br>e <em>pietra antica</em></h1>
+      <a href="#suite" class="hero-scroll">
+        <span class="hero-dot"></span>
+        <span>Esplora le suite</span>
+      </a>
+    </div>
+    <p class="hero-sub">Quattordici suite ricavate in un palazzo settecentesco con chiostro d'inverno, tessuti in lino grezzo e ritmo lento lontano dal rumore urbano.</p>
+  </div>
+</section>
+
+<main>
+  <section class="section-wrap" id="prenota">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-tag">Calendario Soggiorni</p>
+        <h2 class="section-title">Verifica disponibilità</h2>
+      </div>
+      <p class="section-lead">Seleziona le date di arrivo e partenza per aggiornare in tempo reale il numero di camere libere per ciascuna categoria.</p>
+    </div>
+
+    <div class="booking-panel reveal">
+      <form class="booking-grid" id="bookingForm">
+        <div class="field">
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="field">
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout" required>
+        </div>
+        <div class="field">
+          <label for="guests">Ospiti</label>
+          <input type="number" id="guests" min="1" max="4" value="2" required>
+        </div>
+        <button type="submit" class="btn-primary">Aggiorna</button>
+      </form>
+
+      <div class="availability-bar">
+        <div class="availability-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="availabilitySummary">Seleziona un intervallo di date per consultare la disponibilità.</span>
+        </div>
+        <div class="room-counters" id="roomCounters"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap" id="suite">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-tag">Collezione Privata</p>
+        <h2 class="section-title">Le Suite</h2>
+      </div>
+      <p class="section-lead">Ogni ambiente conserva soffitti a cassettoni o affreschi restaurati, affiancati a comfort essenziali e arredi su misura.</p>
+    </div>
+
+    <div class="editorial-layout">
+      <div class="suites-stack">
+        <figure class="suite-card reveal" data-suite-id="chiostro">
+          <div class="suite-media">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85" alt="Suite del Chiostro con letto in lino naturale e ampie finestre">
+          </div>
+          <figcaption class="suite-caption">
+            <div class="suite-meta">
+              <span>01 · Piano Terra</span>
+              <span>48 mq · Vista Chiostro</span>
+            </div>
+            <h3 class="suite-title">Suite del Chiostro</h3>
+            <p class="suite-desc">Affacciata sul giardino d'inverno con porte-finestre ad arco, vasca monolitica in travertino e biancheria in lino lavato a mano.</p>
+            <div class="suite-foot">
+              <span class="suite-price">€ 390 / notte</span>
+              <span class="suite-avail" data-avail-label="chiostro">3 camere libere</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="suite-card reveal" data-suite-id="affresco">
+          <div class="suite-media">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85" alt="Suite degli Affreschi con alti soffitti decorati e zona lettura">
+          </div>
+          <figcaption class="suite-caption">
+            <div class="suite-meta">
+              <span>02 · Piano Nobile</span>
+              <span>64 mq · Soffitti 4,2 m</span>
+            </div>
+            <h3 class="suite-title">Suite degli Affreschi</h3>
+            <p class="suite-desc">Decorazioni settecentesche recuperate a calce, salotto con poltrone in bouclé color sabbia e luce pomeridiana filtrata dalle persiane in legno.</p>
+            <div class="suite-foot">
+              <span class="suite-price">€ 540 / notte</span>
+              <span class="suite-avail" data-avail-label="affresco">2 camere libere</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="suite-card reveal" data-suite-id="altana">
+          <div class="suite-media">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=85" alt="Attico dell'Altana luminoso con travi a vista e terrazza privata">
+          </div>
+          <figcaption class="suite-caption">
+            <div class="suite-meta">
+              <span>03 · Ultimo Piano</span>
+              <span>82 mq · Terrazza Privata</span>
+            </div>
+            <h3 class="suite-title">Attico dell'Altana</h3>
+            <p class="suite-desc">Travi in larice, loggia panoramica sui tetti storici e studio privato con selezione di volumi d'architettura e design italiano.</p>
+            <div class="suite-foot">
+              <span class="suite-price">€ 760 / notte</span>
+              <span class="suite-avail" data-avail-label="altana">1 camera libera</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="services-aside reveal" id="servizi">
+        <p class="aside-tag">Ospitalità Riservata</p>
+        <h2 class="aside-title">Servizi dedicati</h2>
+        <ul class="service-list">
+          <li class="service-item">
+            <div class="service-name">Colazione nel Chiostro</div>
+            <p class="service-copy">Servita fino alle 11:30 con lievitati artigianali, frutta di stagione e infusi botanici.</p>
+          </li>
+          <li class="service-item">
+            <div class="service-name">Hammam &amp; Tepidarium</div>
+            <p class="service-copy">Accesso su prenotazione privata con vapore alle essenze alpine e tisana rilassante.</p>
+          </li>
+          <li class="service-item">
+            <div class="service-name">Concierge Culturale</div>
+            <p class="service-copy">Ingressi riservati a fondazioni d'arte, gallerie private e itinerari a piedi su misura.</p>
+          </li>
+          <li class="service-item">
+            <div class="service-name">Transfer &amp; Garage</div>
+            <p class="service-copy">Auto privata su richiesta e custodia vetture con ricarica elettrica nel cortile interno.</p>
+          </li>
+        </ul>
+        <div class="aside-note">
+          Check-in dalle ore 15:00 · Check-out entro le ore 12:00. Servizio in suite attivo 24 ore su 24.
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Palazzo Brera · Via Solferino 18, Milano</span>
+    <span>© 2026 Palazzo Brera Boutique Hotel</span>
+  </div>
+</footer>
+
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const header=document.getElementById("siteHeader");
+const onScroll=()=>{
+  if(window.scrollY>60)header.classList.add("scrolled");
+  else header.classList.remove("scrolled");
+};
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.14,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const checkinInput=document.getElementById("checkin");
+const checkoutInput=document.getElementById("checkout");
+const guestsInput=document.getElementById("guests");
+const bookingForm=document.getElementById("bookingForm");
+const summaryEl=document.getElementById("availabilitySummary");
+const countersEl=document.getElementById("roomCounters");
+const statusDot=document.getElementById("statusDot");
+
+const suitesData=[
+  {id:"chiostro",name:"Chiostro",maxRooms:5,minGuests:1},
+  {id:"affresco",name:"Affreschi",maxRooms:5,minGuests:1},
+  {id:"altana",name:"Altana",maxRooms:4,minGuests:2}
+];
+
+const toISO=(d)=>{
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+};
+
+const today=new Date();
+const tomorrow=new Date(today);
+tomorrow.setDate(today.getDate()+1);
+const twoDaysLater=new Date(today);
+twoDaysLater.setDate(today.getDate()+3);
+
+checkinInput.min=toISO(today);
+checkoutInput.min=toISO(tomorrow);
+checkinInput.value=toISO(tomorrow);
+checkoutInput.value=toISO(twoDaysLater);
+
+checkinInput.addEventListener("change",()=>{
+  if(!checkinInput.value)return;
+  const start=new Date(checkinInput.value+"T00:00:00");
+  const nextDay=new Date(start);
+  nextDay.setDate(start.getDate()+1);
+  checkoutInput.min=toISO(nextDay);
+  if(!checkoutInput.value || new Date(checkoutInput.value+"T00:00:00")<=start){
+    checkoutInput.value=toISO(nextDay);
+  }
+  updateAvailability();
+});
+
+checkoutInput.addEventListener("change",updateAvailability);
+guestsInput.addEventListener("change",updateAvailability);
+bookingForm.addEventListener("submit",(e)=>{e.preventDefault();updateAvailability()});
+
+function computeRooms(ciStr,coStr,guests,suite){
+  if(guests<suite.minGuests)return 0;
+  const d1=new Date(ciStr+"T00:00:00");
+  const d2=new Date(coStr+"T00:00:00");
+  const nights=Math.max(1,Math.round((d2-d1)/86400000));
+  const seed=d1.getDate()*7 + d1.getMonth()*13 + nights*5 + guests*3 + suite.name.length;
+  const raw=(seed % (suite.maxRooms+1));
+  return Math.min(suite.maxRooms,Math.max(0,raw));
+}
+
+function updateAvailability(){
+  const ci=checkinInput.value;
+  const co=checkoutInput.value;
+  const guests=Math.max(1,parseInt(guestsInput.value,10)||1);
+  if(!ci||!co){return}
+  const d1=new Date(ci+"T00:00:00");
+  const d2=new Date(co+"T00:00:00");
+  if(d2<=d1){
+    const fix=new Date(d1);
+    fix.setDate(d1.getDate()+1);
+    checkoutInput.value=toISO(fix);
+    return updateAvailability();
+  }
+  const nights=Math.round((d2-d1)/86400000);
+  let totalAvailable=0;
+  countersEl.innerHTML="";
+
+  suitesData.forEach(s=>{
+    const count=computeRooms(ci,co,guests,s);
+    totalAvailable+=count;
+
+    const badge=document.querySelector(`[data-avail-label="${s.id}"]`);
+    if(badge){
+      if(count===0){
+        badge.textContent=guests<s.minGuests ? `Min. ${s.minGuests} ospiti` : "Esaurita per le date";
+      }else{
+        badge.textContent=count===1 ? "1 camera libera" : `${count} camere libere`;
+      }
+    }
+
+    const pill=document.createElement("span");
+    pill.className="room-pill";
+    pill.innerHTML=`<strong>${s.name}:</strong> ${count} libere`;
+    countersEl.appendChild(pill);
+  });
+
+  if(totalAvailable<=2){
+    statusDot.classList.add("limited");
+    summaryEl.textContent=`Poche camere disponibili per ${nights} ${nights===1?"notte":"notti"} (${guests} ${guests===1?"ospite":"ospiti"}).`;
+  }else{
+    statusDot.classList.remove("limited");
+    summaryEl.textContent=`Disponibilità confermata per ${nights} ${nights===1?"notte":"notti"} (${guests} ${guests===1?"ospite":"ospiti"}).`;
+  }
+}
+
+updateAvailability();
+
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

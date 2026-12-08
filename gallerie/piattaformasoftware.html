@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetix Cloud — Piattaforma Software & API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d16;--bg-elev:#0f172a;--bg-card:#131c31;--surface:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;--border:rgba(148,163,184,.16);--accent:#38bdf8;--accent-2:#818cf8;--accent-glow:rgba(56,189,248,.22);--success:#10b981;--warn:#f59e0b;--shadow:0 20px 50px rgba(0,0,0,.45);--radius:14px;--font-sans:'Inter',system-ui,sans-serif;--font-display:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace}
+[data-theme="light"]{--bg:#f8fafc;--bg-elev:#ffffff;--bg-card:#ffffff;--surface:#f1f5f9;--text:#0f172a;--text-muted:#475569;--border:rgba(15,23,42,.12);--accent:#0284c7;--accent-2:#4f46e5;--accent-glow:rgba(2,132,199,.14);--success:#059669;--warn:#d97706;--shadow:0 16px 40px rgba(15,23,42,.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-family:var(--font-sans)}
+body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .35s ease,color .35s ease}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+code,pre{font-family:var(--font-mono)}
+@keyframes floatSlow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.03)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
+@keyframes shimmerBar{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.page-grid{display:grid;grid-template-columns:1fr;grid-template-areas:"nav" "hero" "metrics" "features" "pricing" "footer"}
+.nav-wrap{grid-area:nav;position:sticky;top:0;z-index:200;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;box-shadow:0 6px 20px var(--accent-glow)}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:.92rem;color:var(--text-muted);font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);display:grid;place-items:center;color:var(--text);transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+[data-theme="light"] .icon-sun{display:none}[data-theme="light"] .icon-moon{display:block}
+.btn-primary{padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:600;font-size:.9rem;box-shadow:0 8px 24px var(--accent-glow);transition:transform .2s ease,filter .2s ease}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ghost{padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);font-weight:500;font-size:.9rem;transition:border-color .2s ease,background .2s ease}
+.btn-ghost:hover{border-color:var(--accent)}
+.hero-wrap{grid-area:hero;position:relative;padding:64px 24px 56px;max-width:1200px;width:100%;margin:0 auto}
+.ambient-orb{position:absolute;top:-60px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);pointer-events:none;animation:floatSlow 8s ease-in-out infinite;z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.status-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--success) 14%,transparent);border:1px solid color-mix(in srgb,var(--success) 35%,transparent);color:var(--success);font-size:.78rem;font-weight:600;letter-spacing:.02em;margin-bottom:20px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulseDot 2s infinite}
+.status-badge--warn{background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn)}
+.status-badge--warn .status-dot{background:var(--warn)}
+.status-badge--info{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+.status-badge--info .status-dot{background:var(--accent)}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.2rem,4.2vw,3.45rem);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin-bottom:18px}
+.hero-title span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--text-muted);font-size:1.05rem;max-width:540px;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;font-size:.84rem;color:var(--text-muted)}
+.hero-meta strong{color:var(--text);font-weight:600}
+.code-panel{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.code-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tab-list{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{padding:6px 12px;border-radius:8px;font-size:.8rem;font-family:var(--font-mono);color:var(--text-muted);transition:all .2s ease}
+.tab-btn:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:500}
+.copy-btn{padding:6px 11px;border-radius:8px;font-size:.76rem;font-family:var(--font-mono);color:var(--text-muted);border:1px solid var(--border);background:var(--bg-card);transition:all .2s ease}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}
+.code-pre{padding:18px 20px;font-size:.82rem;line-height:1.65;overflow-x:auto;color:var(--text);min-height:245px}
+.code-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--border);background:color-mix(in srgb,var(--surface) 60%,transparent);font-size:.76rem;color:var(--text-muted);font-family:var(--font-mono)}
+.metrics-wrap{grid-area:metrics;max-width:1200px;width:100%;margin:0 auto;padding:0 24px 56px}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.metric-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .25s ease,border-color .25s ease}
+.metric-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--text-muted)}
+.metric-val{font-family:var(--font-display);font-size:1.75rem;font-weight:700;letter-spacing:-.02em}
+.section-wrap{max-width:1200px;width:100%;margin:0 auto;padding:64px 24px}
+.features-wrap{grid-area:features}
+.pricing-wrap{grid-area:pricing}
+.section-head{text-align:center;max-width:620px;margin:0 auto 44px}
+.section-kicker{font-family:var(--font-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:10px;display:block}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.4rem);font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
+.section-desc{color:var(--text-muted);font-size:.98rem}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.feature-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:var(--shadow)}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.feature-icon{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:grid;place-items:center;font-family:var(--font-mono);font-weight:600;font-size:.9rem}
+.feature-card h3{font-family:var(--font-display);font-size:1.12rem;font-weight:600}
+.feature-card p{color:var(--text-muted);font-size:.9rem}
+.feature-img{width:100%;height:132px;border-radius:10px;object-fit:cover;border:1px solid var(--border);margin-top:auto}
+.billing-toggle-box{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:36px;flex-wrap:wrap}
+.billing-switch{position:relative;width:54px;height:28px;border-radius:999px;background:var(--surface);border:1px solid var(--border);transition:background .25s ease}
+.billing-switch[aria-checked="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.billing-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.16,1,.3,1);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.billing-switch[aria-checked="true"] .billing-knob{transform:translateX(26px)}
+.save-pill{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success);font-size:.76rem;font-weight:600}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:18px;position:relative;transition:transform .28s ease,border-color .28s ease}
+.plan-card.featured{border-color:var(--accent);box-shadow:0 20px 50px var(--accent-glow);transform:translateY(-4px)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan-name{font-family:var(--font-display);font-size:1.25rem;font-weight:700}
+.plan-price-row{display:flex;align-items:baseline;gap:6px}
+.plan-amount{font-family:var(--font-display);font-size:2.4rem;font-weight:700;letter-spacing:-.03em}
+.plan-period{color:var(--text-muted);font-size:.88rem}
+.plan-desc{color:var(--text-muted);font-size:.88rem}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.88rem;margin-bottom:auto}
+.plan-list li{display:flex;align-items:center;gap:8px}
+.plan-list li::before{content:"✓";color:var(--success);font-weight:700}
+.plan-cta{width:100%;padding:12px 16px;border-radius:10px;font-weight:600;font-size:.92rem;text-align:center;transition:all .2s ease}
+.plan-cta--solid{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.plan-cta--outline{border:1px solid var(--border);background:var(--surface)}
+.plan-cta--outline:hover{border-color:var(--accent)}
+.footer-wrap{grid-area:footer;border-top:1px solid var(--border);background:var(--bg-elev);padding:36px 24px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:.86rem;color:var(--text-muted)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(9,13,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--bg-card);border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:var(--shadow);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% 100%;animation:shimmerBar 4s linear infinite}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);font-size:20px;cursor:pointer;transition:.3s;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px;font-family:var(--font-mono)}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.12;color:var(--text);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:20px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--text-muted);opacity:.8}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .features-grid,.pricing-grid{grid-template-columns:1fr}
+  .plan-card.featured{transform:none}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .metrics-grid{grid-template-columns:1fr}
+  .dv-popup-content{padding:48px 22px 28px}
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+  <header class="nav-wrap">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span>Kinetix Cloud</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#funzionalita">Funzionalità</a>
+        <a href="#integrazione">SDK & API</a>
+        <a href="#piani">Piani</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Cambia tema">
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#piani" class="btn-primary">Inizia ora</a>
+      </div>
+    </div>
+  </header>
+  <section class="hero-wrap" id="integrazione">
+    <div class="ambient-orb" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Tutti i cluster operativi · 99.998% SLA</span>
+        </div>
+        <h1 class="hero-title">Infrastruttura software <span>istantanea</span> per team veloci.</h1>
+        <p class="hero-sub">Esegui code, sincronizza stati distribuiti e monitora webhook in tempo reale con una singola API edge progettata per latenze sub-15ms.</p>
+        <div class="hero-cta">
+          <a href="#piani" class="btn-primary">Confronta i piani</a>
+          <a href="#funzionalita" class="btn-ghost">Esplora i moduli</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>14 ms</strong> latenza p95</div>
+          <div><strong>38</strong> regioni edge attive</div>
+          <div><strong>SOC2 Type II</strong> certificato</div>
+        </div>
+      </div>
+      <div class="code-panel reveal">
+        <div class="code-topbar">
+          <div class="tab-list" role="tablist" aria-label="Esempi di integrazione">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="js">Node / TS</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="py">Python</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="curl">cURL</button>
+          </div>
+          <button type="button" class="copy-btn" id="copyCodeBtn">Copia</button>
+        </div>
+        <pre class="code-pre"><code id="codeBlock"></code></pre>
+        <div class="code-footer">
+          <span id="codeEndpoint">POST https://api.kinetix.dev/v2/events</span>
+          <span id="codeLatency">201 Created · 11ms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="metrics-wrap" aria-label="Telemetria di piattaforma">
+    <div class="metrics-grid">
+      <div class="metric-card reveal">
+        <div class="metric-top">
+          <span>Eventi / minuto</span>
+          <span class="status-badge" style="margin:0;padding:3px 9px;font-size:.7rem"><span class="status-dot"></span>Live</span>
+        </div>
+        <div class="metric-val" data-target="482900">0</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-top">
+          <span>Throughput edge</span>
+          <span class="status-badge status-badge--info" style="margin:0;padding:3px 9px;font-size:.7rem"><span class="status-dot"></span>Ottimale</span>
+        </div>
+        <div class="metric-val" data-suffix=" GB/s" data-target="94">0</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-top">
+          <span>Code in esecuzione</span>
+          <span class="status-badge" style="margin:0;padding:3px 9px;font-size:.7rem"><span class="status-dot"></span>Stabile</span>
+        </div>
+        <div class="metric-val" data-target="12840">0</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-top">
+          <span>Error rate 24h</span>
+          <span class="status-badge status-badge--warn" style="margin:0;padding:3px 9px;font-size:.7rem"><span class="status-dot"></span>0.01%</span>
+        </div>
+        <div class="metric-val" data-decimals="2" data-suffix="%" data-target="0.01">0</div>
+      </div>
+    </div>
+  </section>
+  <section class="section-wrap features-wrap" id="funzionalita">
+    <div class="section-head reveal">
+      <span class="section-kicker">Architettura modulare</span>
+      <h2 class="section-title">Tutto ciò che serve per scalare senza attriti</h2>
+      <p class="section-desc">Componenti disaccoppiati ma integrati nativamente per calcolo serverless, code persistenti e osservabilità continua.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card reveal">
+        <div class="feature-head">
+          <span class="feature-icon">01</span>
+          <span class="status-badge" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>Attivo</span>
+        </div>
+        <h3>Edge Queue & Retry</h3>
+        <p>Accodamento distribuito con backoff esponenziale, deduplicazione idempotente e dead-letter inspection immediata.</p>
+        <img class="feature-img" alt="Visualizzazione nodi di rete e flussi dati" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140'><rect width='400' height='140' fill='%230f172a'/><circle cx='85' cy='70' r='22' fill='%2338bdf8' fill-opacity='0.22' stroke='%2338bdf8' stroke-width='2'/><circle cx='200' cy='42' r='18' fill='%23818cf8' fill-opacity='0.25' stroke='%23818cf8' stroke-width='2'/><circle cx='200' cy='98' r='18' fill='%2310b981' fill-opacity='0.25' stroke='%2310b981' stroke-width='2'/><circle cx='315' cy='70' r='22' fill='%2338bdf8' fill-opacity='0.22' stroke='%2338bdf8' stroke-width='2'/><path d='M107 64 L182 46 M107 76 L182 94 M218 46 L293 64 M218 94 L293 76' stroke='%2394a3b8' stroke-width='1.8' stroke-dasharray='4 4'/></svg>">
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-head">
+          <span class="feature-icon">02</span>
+          <span class="status-badge status-badge--info" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>v2.4</span>
+        </div>
+        <h3>State Sync & Snapshots</h3>
+        <p>Replica automatica degli stati applicativi tra regioni con snapshot istantanei e rollback in meno di un secondo.</p>
+        <img class="feature-img" alt="Grafico a onde di sincronizzazione stati" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140'><rect width='400' height='140' fill='%230f172a'/><path d='M20 105 Q95 25 165 78 T310 52 T380 84' fill='none' stroke='%2338bdf8' stroke-width='3'/><path d='M20 112 Q105 55 180 92 T325 68 T380 96' fill='none' stroke='%23818cf8' stroke-width='2' stroke-dasharray='5 4'/><line x1='20' y1='120' x2='380' y2='120' stroke='%23334155' stroke-width='1'/></svg>">
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-head">
+          <span class="feature-icon">03</span>
+          <span class="status-badge" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>Zero-Trust</span>
+        </div>
+        <h3>Chiavi Effimere & Audit</h3>
+        <p>Token a scadenza breve, rotazione automatica dei segreti e log immutabili esportabili verso il tuo SIEM.</p>
+        <img class="feature-img" alt="Schema a blocchi di sicurezza e verifica" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140'><rect width='400' height='140' fill='%230f172a'/><rect x='45' y='34' width='90' height='72' rx='8' fill='%231e293b' stroke='%2338bdf8' stroke-width='1.5'/><rect x='155' y='34' width='90' height='72' rx='8' fill='%231e293b' stroke='%23818cf8' stroke-width='1.5'/><rect x='265' y='34' width='90' height='72' rx='8' fill='%231e293b' stroke='%2310b981' stroke-width='1.5'/><path d='M135 70 H155 M245 70 H265' stroke='%2394a3b8' stroke-width='2'/></svg>">
+      </article>
+    </div>
+  </section>
+  <section class="section-wrap pricing-wrap" id="piani">
+    <div class="section-head reveal">
+      <span class="section-kicker">Fatturazione trasparente</span>
+      <h2 class="section-title">Piani pensati per crescere con il tuo traffico</h2>
+      <p class="section-desc">Passa tra fatturazione mensile e annuale per vedere il risparmio reale su ogni livello.</p>
+    </div>
+    <div class="billing-toggle-box reveal">
+      <span id="labelMonthly" style="font-weight:600">Mensile</span>
+      <button type="button" class="billing-switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Fatturazione annuale">
+        <span class="billing-knob"></span>
+      </button>
+      <span id="labelAnnual" style="color:var(--text-muted)">Annuale</span>
+      <span class="save-pill">Risparmia fino al 20%</span>
+    </div>
+    <div class="pricing-grid">
+      <article class="plan-card reveal">
+        <div class="plan-top">
+          <h3 class="plan-name">Starter</h3>
+          <span class="status-badge status-badge--info" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>Sandbox</span>
+        </div>
+        <div class="plan-price-row">
+          <span class="plan-amount" data-monthly="29" data-annual="24">€29</span>
+          <span class="plan-period">/ mese</span>
+        </div>
+        <p class="plan-desc">Ideale per prototipi, microservizi e ambienti di staging con metriche in tempo reale.</p>
+        <ul class="plan-list">
+          <li>2M eventi / mese inclusi</li>
+          <li>5 regioni edge attive</li>
+          <li>Retention log 7 giorni</li>
+          <li>Supporto via ticket standard</li>
+        </ul>
+        <button type="button" class="plan-cta plan-cta--outline" data-plan="Starter">Seleziona Starter</button>
+      </article>
+      <article class="plan-card featured reveal">
+        <div class="plan-top">
+          <h3 class="plan-name">Pro Scale</h3>
+          <span class="status-badge" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>Più scelto</span>
+        </div>
+        <div class="plan-price-row">
+          <span class="plan-amount" data-monthly="99" data-annual="79">€99</span>
+          <span class="plan-period">/ mese</span>
+        </div>
+        <p class="plan-desc">Per applicazioni in produzione ad alta concorrenza con failover multi-regione e webhook garantiti.</p>
+        <ul class="plan-list">
+          <li>25M eventi / mese inclusi</li>
+          <li>Tutte le 38 regioni edge</li>
+          <li>Retention log 30 giorni + replay</li>
+          <li>SLA 99.99% e supporto 24/7</li>
+        </ul>
+        <button type="button" class="plan-cta plan-cta--solid" data-plan="Pro Scale">Attiva Pro Scale</button>
+      </article>
+      <article class="plan-card reveal">
+        <div class="plan-top">
+          <h3 class="plan-name">Enterprise</h3>
+          <span class="status-badge status-badge--warn" style="margin:0;padding:3px 10px;font-size:.72rem"><span class="status-dot"></span>Dedicato</span>
+        </div>
+        <div class="plan-price-row">
+          <span class="plan-amount" data-monthly="289" data-annual="229">€289</span>
+          <span class="plan-period">/ mese</span>
+        </div>
+        <p class="plan-desc">Cluster isolati, BYOK encryption, conformità avanzata e ingegnere dedicato per l'architettura.</p>
+        <ul class="plan-list">
+          <li>Eventi illimitati a tariffa a scaglioni</li>
+          <li>Nodi dedicati e VPC peering</li>
+          <li>Retention log fino a 365 giorni</li>
+          <li>SLA 99.998% e audit trimestrali</li>
+        </ul>
+        <button type="button" class="plan-cta plan-cta--outline" data-plan="Enterprise">Richiedi Enterprise</button>
+      </article>
+    </div>
+  </section>
+  <footer class="footer-wrap">
+    <div class="footer-inner">
+      <div><strong>Kinetix Cloud</strong> · Piattaforma Software & Distribuzione Edge</div>
+      <div id="selectedPlanReadout">Piano selezionato: Pro Scale (Mensile)</div>
+    </div>
+  </footer>
+</div>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("kx_theme")||"dark";
+root.setAttribute("data-theme",savedTheme);
+themeBtn.addEventListener("click",()=>{
+  const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  root.setAttribute("data-theme",next);
+  localStorage.setItem("kx_theme",next);
+});
+const snippets={
+  js:{
+    endpoint:"POST https://api.kinetix.dev/v2/events",
+    latency:"201 Created · 11ms",
+    code:`import { KinetixClient } from "@kinetix/sdk";
+const client = new KinetixClient({ apiKey: process.env.KX_KEY });
+const res = await client.events.publish({
+  topic: "billing.invoice.settled",
+  idempotencyKey: "inv_904821",
+  payload: { workspaceId: "ws_8821", amountEur: 14900 }
+});
+console.log(res.deliveryId, res.region);`
+  },
+  py:{
+    endpoint:"POST https://api.kinetix.dev/v2/jobs/run",
+    latency:"202 Accepted · 13ms",
+    code:`from kinetix import Kinetix
+client = Kinetix(api_key="kx_live_98a76f...")
+job = client.jobs.dispatch(
+    workflow="sync-warehouse-ledger",
+    region="eu-central-1",
+    retries=3,
+    data={"batch_id": "b_4410", "strict_order": True}
+)
+print(job.id, job.status)`
+  },
+  curl:{
+    endpoint:"GET https://api.kinetix.dev/v2/health/clusters",
+    latency:"200 OK · 9ms",
+    code:`curl -X POST https://api.kinetix.dev/v2/webhooks/test \\
+  -H "Authorization: Bearer kx_live_98a76f..." \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "event": "deploy.succeeded",
+    "service": "auth-edge",
+    "latencyMs": 12
+  }'`
+  }
+};
+const codeBlock=document.getElementById("codeBlock");
+const codeEndpoint=document.getElementById("codeEndpoint");
+const codeLatency=document.getElementById("codeLatency");
+const tabs=document.querySelectorAll(".tab-btn");
+const copyBtn=document.getElementById("copyCodeBtn");
+function renderTab(key){
+  const item=snippets[key]||snippets.js;
+  codeBlock.textContent=item.code;
+  codeEndpoint.textContent=item.endpoint;
+  codeLatency.textContent=item.latency;
+  tabs.forEach(btn=>{
+    const active=btn.dataset.tab===key;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-selected",String(active));
+  });
+}
+renderTab("js");
+tabs.forEach(btn=>btn.addEventListener("click",()=>renderTab(btn.dataset.tab)));
+copyBtn.addEventListener("click",()=>{
+  navigator.clipboard?.writeText(codeBlock.textContent||"");
+  const prev=copyBtn.textContent;
+  copyBtn.textContent="Copiato";
+  setTimeout(()=>{copyBtn.textContent=prev},1400);
+});
+const billingSwitch=document.getElementById("billingSwitch");
+const labelMonthly=document.getElementById("labelMonthly");
+const labelAnnual=document.getElementById("labelAnnual");
+const amounts=document.querySelectorAll(".plan-amount");
+const readout=document.getElementById("selectedPlanReadout");
+let isAnnual=false;
+let activePlan="Pro Scale";
+function updateBilling(){
+  billingSwitch.setAttribute("aria-checked",String(isAnnual));
+  labelMonthly.style.color=isAnnual?"var(--text-muted)":"var(--text)";
+  labelMonthly.style.fontWeight=isAnnual?"400":"600";
+  labelAnnual.style.color=isAnnual?"var(--text)":"var(--text-muted)";
+  labelAnnual.style.fontWeight=isAnnual?"600":"400";
+  amounts.forEach(el=>{
+    const val=isAnnual?el.dataset.annual:el.dataset.monthly;
+    el.textContent="€"+val;
+  });
+  readout.textContent=`Piano selezionato: ${activePlan} (${isAnnual?"Annuale":"Mensile"})`;
+}
+billingSwitch.addEventListener("click",()=>{
+  isAnnual=!isAnnual;
+  updateBilling();
+});
+document.querySelectorAll("[data-plan]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    activePlan=btn.dataset.plan;
+    updateBilling();
+  });
+});
+function animateCounter(el){
+  if(el.dataset.done)return;
+  el.dataset.done="1";
+  const target=parseFloat(el.dataset.target||"0");
+  const decimals=parseInt(el.dataset.decimals||"0",10);
+  const suffix=el.dataset.suffix||"";
+  const dur=1100;
+  const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const eased=1-Math.pow(1-p,3);
+    const cur=target*eased;
+    el.textContent=(decimals>0?cur.toFixed(decimals):Math.round(cur).toLocaleString("it-IT"))+suffix;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    entry.target.classList.add("is-visible");
+    const counter=entry.target.querySelector(".metric-val");
+    if(counter)animateCounter(counter);
+    io.unobserve(entry.target);
+  });
+},{threshold:0.14});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

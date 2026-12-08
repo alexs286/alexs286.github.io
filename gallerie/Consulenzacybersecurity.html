@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRONOS SECOPS — Consulenza Cybersecurity &amp; Audit Tecnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b10;--bg-elev:#0d131c;--bg-card:#111924;--bg-sub:#0a0f16;--text:#e8eef6;--text-muted:#8a99ad;--border:rgba(56,189,248,.18);--border-strong:rgba(56,189,248,.36);--accent:#22d3ee;--accent-2:#10b981;--warn:#f59e0b;--crit:#ef4444;--grid:rgba(34,211,238,.05);--shadow:0 20px 50px rgba(0,0,0,.55);--glass:rgba(7,11,16,.78)}
+[data-theme="light"]{--bg:#f2f6fa;--bg-elev:#ffffff;--bg-card:#ffffff;--bg-sub:#e8eef5;--text:#0b1522;--text-muted:#475569;--border:rgba(2,132,199,.22);--border-strong:rgba(2,132,199,.45);--accent:#0284c7;--accent-2:#059669;--warn:#d97706;--crit:#dc2626;--grid:rgba(2,132,199,.06);--shadow:0 16px 40px rgba(15,23,42,.08);--glass:rgba(242,246,250,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;transition:background .3s ease,color .3s ease}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:.06em;font-size:.92rem}
+.brand svg{width:28px;height:28px;color:var(--accent);flex-shrink:0}
+.nav{display:flex;align-items:center;gap:18px;font-size:.82rem}
+.nav a{color:var(--text-muted);text-decoration:none;font-family:'JetBrains Mono',monospace;transition:color .2s}
+.nav a:hover{color:var(--accent)}
+.hdr-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--accent);color:#041018}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg-card);color:var(--text);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{opacity:1;transform:none}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@keyframes floatScan{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2);animation:pulseDot 2s infinite}
+.hero{padding:52px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:stretch}
+.hero-main{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2),transparent)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:6px;background:var(--bg-sub);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(1.75rem,3.4vw,2.65rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+h1 span{color:var(--accent)}
+.hero-copy{color:var(--text-muted);font-size:.95rem;max-width:60ch;margin-bottom:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.telemetry-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.tele-box{background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.tele-box .k{font-size:.68rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+.tele-box .v{font-size:1rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-top:2px}
+.hero-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:10px}
+.topo-svg{width:100%;height:auto;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border);animation:floatScan 5s ease-in-out infinite}
+.log-feed{display:flex;flex-direction:column;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.72rem}
+.log-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;background:var(--bg-sub);border:1px solid var(--border)}
+.tag{padding:2px 7px;border-radius:4px;font-size:.66rem;font-weight:700;text-transform:uppercase}
+.tag-crit{background:rgba(239,68,68,.16);color:var(--crit);border:1px solid rgba(239,68,68,.35)}
+.tag-high{background:rgba(245,158,11,.16);color:var(--warn);border:1px solid rgba(245,158,11,.35)}
+.tag-ok{background:rgba(16,185,129,.16);color:var(--accent-2);border:1px solid rgba(16,185,129,.35)}
+section.sec{padding:36px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:1.35rem;letter-spacing:-.01em}
+.sec-head p{color:var(--text-muted);font-size:.86rem;max-width:58ch}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-title{font-weight:700;font-size:.98rem}
+.card p{color:var(--text-muted);font-size:.84rem;margin-bottom:12px}
+.meter{height:6px;background:var(--bg-sub);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),var(--crit));border-radius:99px}
+.meter.med > i{background:linear-gradient(90deg,var(--accent),var(--warn))}
+.card-foot{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);margin-top:8px}
+.metrics-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px}
+dl.metrics-dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+dl.metrics-dl > div{background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;padding:12px}
+dl.metrics-dl dt{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px}
+dl.metrics-dl dd{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--text)}
+.assess-box{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px}
+.q-list{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}
+.q-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border);cursor:pointer;transition:.2s}
+.q-item:hover{border-color:var(--accent)}
+.q-item input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+.q-text{flex:1}
+.q-title{font-size:.84rem;font-weight:600;display:block}
+.q-sub{font-size:.74rem;color:var(--text-muted);display:block;margin-top:2px}
+.q-pts{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--warn);white-space:nowrap}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.field label{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);margin-bottom:5px;text-transform:uppercase}
+.field input,.field select{width:100%;padding:9px 11px;border-radius:7px;border:1px solid var(--border);background:var(--bg-sub);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.score-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px;position:sticky;top:82px}
+.score-dial{display:flex;align-items:baseline;justify-content:space-between;padding:14px;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border);margin:12px 0}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700}
+.prio-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.prio-list li{padding:9px 11px;border-radius:7px;background:var(--bg-sub);border-left:3px solid var(--accent);font-size:.8rem;color:var(--text-muted)}
+.prio-list li strong{color:var(--text);display:block;font-family:'JetBrains Mono',monospace;font-size:.74rem}
+.feedback-msg{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--accent-2);min-height:18px}
+footer{margin-top:32px;padding:22px 0 34px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.78rem}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(4,9,16,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--bg-card);border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--border-strong);box-shadow:var(--shadow);transform:translateY(32px) scale(.94);transition:.4s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--warn))}
+.dv-popup-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--bg-sub);color:var(--text);font-size:20px;line-height:1;cursor:pointer;transition:.25s;font-family:'JetBrains Mono',monospace}
+.dv-popup-close:hover{background:var(--accent);color:#041018;transform:rotate(90deg)}
+.dv-popup-content{padding:42px 32px 30px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 12px;border-radius:6px;background:var(--bg-sub);border:1px solid var(--border);color:var(--accent);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+.dv-popup-title{font-size:clamp(1.65rem,4vw,2.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:12px}
+.dv-popup-text{font-size:.94rem;line-height:1.7;color:var(--text-muted);margin-bottom:14px}
+.dv-popup-note{font-size:.76rem;line-height:1.6;color:var(--text-muted);font-family:'JetBrains Mono',monospace;opacity:.85}
+@media(max-width:960px){.hero-grid,.grid-3,.grid-2{grid-template-columns:1fr}dl.metrics-dl{grid-template-columns:repeat(2,1fr)}.score-panel{position:static}}
+@media(max-width:600px){.nav{display:none}.telemetry-strip,.form-row{grid-template-columns:1fr}dl.metrics-dl{grid-template-columns:1fr}.dv-popup-content{padding:36px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2L4 6v6c0 5.2 3.4 9.8 8 11 4.6-1.2 8-5.8 8-11V6l-8-4z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 5v4M12 15v4M5 12h4M15 12h4"/>
+      </svg>
+      <span>KRONOS SECOPS</span>
+    </a>
+    <nav class="nav">
+      <a href="#rischi">RISCHI &amp; AUDIT</a>
+      <a href="#metriche">STANDARD</a>
+      <a href="#autovalutazione">ASSESSMENT</a>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Tema Chiaro / Scuro">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+      <a class="btn btn-primary" href="#autovalutazione">AVVIA AUDIT</a>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-main reveal">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>SOC / GRC TELEMETRY ACTIVE • ZERO-TRUST ADVISORY</span>
+        </div>
+        <h1>Difesa perimetrale, <span>threat hunting</span> e conformità verificabile.</h1>
+        <p class="hero-copy">Unità operativa di consulenza cybersecurity per infrastrutture ibride, cloud e OT. Analizziamo superfici d'attacco esposte, identità privilegiate e controlli normativi con prove tecniche riproducibili.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#autovalutazione">Calcola esposizione</a>
+          <a class="btn btn-ghost" href="#rischi">Esplora controlli</a>
+        </div>
+        <div class="telemetry-strip">
+          <div class="tele-box">
+            <div class="k">MTTD Medio</div>
+            <div class="v">14 min</div>
+          </div>
+          <div class="tele-box">
+            <div class="k">Copertura MITRE</div>
+            <div class="v">94.2%</div>
+          </div>
+          <div class="tele-box">
+            <div class="k">SLA Incidenti</div>
+            <div class="v">&lt; 30 min</div>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-panel reveal">
+        <div class="panel-head">
+          <span class="mono">MAPPA SUPERFICIE &amp; CONTROLLI</span>
+          <span class="tag tag-ok">LIVE</span>
+        </div>
+        <svg class="topo-svg" viewBox="0 0 420 175" fill="none">
+          <rect x="14" y="14" width="112" height="54" rx="6" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="4 3"/>
+          <text x="24" y="34" fill="currentColor" font-family="JetBrains Mono" font-size="9" opacity=".7">EXTERNAL EDGE</text>
+          <text x="24" y="51" fill="#22d3ee" font-family="JetBrains Mono" font-size="10" font-weight="600">WAF + BGP RPKI</text>
+          <rect x="154" y="14" width="112" height="54" rx="6" stroke="#22d3ee" stroke-opacity=".6"/>
+          <text x="164" y="34" fill="currentColor" font-family="JetBrains Mono" font-size="9" opacity=".7">IDENTITY MESH</text>
+          <text x="164" y="51" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="600">PAM + FIDO2 SSO</text>
+          <rect x="294" y="14" width="112" height="54" rx="6" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="4 3"/>
+          <text x="304" y="34" fill="currentColor" font-family="JetBrains Mono" font-size="9" opacity=".7">CLOUD &amp; K8S</text>
+          <text x="304" y="51" fill="#f59e0b" font-family="JetBrains Mono" font-size="10" font-weight="600">CSPM + eBPF EDR</text>
+          <path d="M126 41H154M266 41H294" stroke="#22d3ee" stroke-width="1.5"/>
+          <rect x="54" y="102" width="312" height="56" rx="7" fill="rgba(34,211,238,.07)" stroke="#22d3ee" stroke-opacity=".35"/>
+          <text x="70" y="124" fill="currentColor" font-family="JetBrains Mono" font-size="9.5" opacity=".8">SIEM / SOAR CORRELATION ENGINE</text>
+          <text x="70" y="143" fill="#22d3ee" font-family="JetBrains Mono" font-size="10" font-weight="600">24/7 CONTENIMENTO AUTOMATIZZATO &amp; FORENSICS</text>
+          <path d="M110 68V102M210 68V102M350 68V102" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="log-feed">
+          <div class="log-row">
+            <span>IAM-04 Token replay bloccato</span>
+            <span class="tag tag-crit">CRITICO</span>
+          </div>
+          <div class="log-row">
+            <span>S3/Blob bucket drift rilevato</span>
+            <span class="tag tag-high">ALTO</span>
+          </div>
+          <div class="log-row">
+            <span>Backup immutabile verificato</span>
+            <span class="tag tag-ok">VERIFICATO</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="rischi" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="mono">01 // RISCHI PRINCIPALI &amp; BLOCCHI DI AUDIT</h2>
+          <p>Aree di controllo ispezionate durante pentest, architecture review e readiness audit.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-top">
+            <span class="card-title mono">IAM &amp; Privileged Access</span>
+            <span class="tag tag-crit">SEVERITÀ 9.1</span>
+          </div>
+          <p>Verifica di MFA resistente al phishing, rotazione chiavi API, sessioni JIT e separazione dei ruoli amministrativi su directory ibride.</p>
+          <div class="meter"><i style="width:86%"></i></div>
+          <div class="card-foot"><span>ESPOSIZIONE MEDIA: 86%</span><span>CIS 5 / 6</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top">
+            <span class="card-title mono">Cloud, API &amp; Container</span>
+            <span class="tag tag-high">SEVERITÀ 8.3</span>
+          </div>
+          <p>Analisi configurazioni RBAC Kubernetes, policy egress, esposizione endpoint GraphQL/REST, segreti hardcoded e immagine firmate.</p>
+          <div class="meter med"><i style="width:74%"></i></div>
+          <div class="card-foot"><span>ESPOSIZIONE MEDIA: 74%</span><span>OWASP API TOP 10</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top">
+            <span class="card-title mono">Ransomware &amp; Resilienza</span>
+            <span class="tag tag-crit">SEVERITÀ 8.8</span>
+          </div>
+          <p>Test di segmentazione rete, snapshot offline/air-gapped, tempi di ripristino RTO/RPO e playbook di risposta a incidenti estorsivi.</p>
+          <div class="meter"><i style="width:81%"></i></div>
+          <div class="card-foot"><span>ESPOSIZIONE MEDIA: 81%</span><span>NIST CSF 2.0</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="metriche" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="mono">02 // METRICHE OPERATIVE &amp; STANDARD DI RIFERIMENTO</h2>
+          <p>Indicatori tecnici e framework adottati nei programmi di governance e sicurezza offensiva/difensiva.</p>
+        </div>
+      </div>
+      <div class="metrics-wrap reveal">
+        <dl class="metrics-dl">
+          <div>
+            <dt>Framework Normativi</dt>
+            <dd>NIS2 • ISO 27001 • DORA</dd>
+          </div>
+          <div>
+            <dt>Standard Tecnici</dt>
+            <dd>NIST 800-53 • CIS v8</dd>
+          </div>
+          <div>
+            <dt>RTO / RPO Obiettivo</dt>
+            <dd>&le; 4h / &le; 15m</dd>
+          </div>
+          <div>
+            <dt>Patch SLA Critiche</dt>
+            <dd>&le; 72 ore (KEV)</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section id="autovalutazione" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="mono">03 // AUTOVALUTAZIONE INIZIALE &amp; CALCOLO ESPOSIZIONE</h2>
+          <p>Seleziona le criticità o lacune presenti nel perimetro per calcolare l'indice di esposizione e le azioni prioritarie.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <form id="auditForm" class="assess-box reveal" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="orgScope">Perimetro Principale</label>
+              <select id="orgScope">
+                <option value="1.0">Infrastruttura Cloud &amp; SaaS</option>
+                <option value="1.15">Ambiente Ibrido On-Prem / Cloud</option>
+                <option value="1.25">OT / Industriale &amp; Reti Critiche</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orgSize">Fascia Asset Critici</label>
+              <select id="orgSize">
+                <option value="0.9">Fino a 100 endpoint / servizi</option>
+                <option value="1.05">100 - 1.000 endpoint / servizi</option>
+                <option value="1.2">Oltre 1.000 endpoint / servizi</option>
+              </select>
+            </div>
+          </div>
+          <div class="q-list" id="checklistItems">
+            <label class="q-item">
+              <input type="checkbox" data-pts="20" data-prio="Abilitare MFA FIDO2/hardware su account admin, VPN, IdP e console cloud." checked>
+              <span class="q-text">
+                <span class="q-title">Account privilegiati senza MFA resistente al phishing</span>
+                <span class="q-sub">Accessi amministrativi protetti solo da SMS, push generica o OTP legacy.</span>
+              </span>
+              <span class="q-pts">+20 PT</span>
+            </label>
+            <label class="q-item">
+              <input type="checkbox" data-pts="18" data-prio="Implementare backup immutabili offline e testare il restore completo a freddo.">
+              <span class="q-text">
+                <span class="q-title">Backup non immutabili o mai testati in restore</span>
+                <span class="q-sub">Assenza di replica WORM isolata dalle credenziali di dominio/cloud.</span>
+              </span>
+              <span class="q-pts">+18 PT</span>
+            </label>
+            <label class="q-item">
+              <input type="checkbox" data-pts="16" data-prio="Centralizzare log EDR, identity, firewall e DNS in SIEM con alert correlati.">
+              <span class="q-text">
+                <span class="q-title">Visibilità log parziale o assenza di monitoraggio 24/7</span>
+                <span class="q-sub">Telemetria frammentata tra cloud, endpoint e rete perimetrale.</span>
+              </span>
+              <span class="q-pts">+16 PT</span>
+            </label>
+            <label class="q-item">
+              <input type="checkbox" data-pts="15" data-prio="Eseguire remediation immediata sulle CVE sfruttate attivamente (CISA KEV) ed esporre solo servizi necessari.">
+              <span class="q-text">
+                <span class="q-title">Servizi esposti su internet o patch critiche in ritardo</span>
+                <span class="q-sub">Porte RDP/SMB/admin aperte o vulnerabilità note non mitigate entro 72h.</span>
+              </span>
+              <span class="q-pts">+15 PT</span>
+            </label>
+            <label class="q-item">
+              <input type="checkbox" data-pts="14" data-prio="Segmentare la rete con micro-segmentazione e regole zero-trust est-ovest.">
+              <span class="q-text">
+                <span class="q-title">Reti piatte con facile movimento laterale</span>
+                <span class="q-sub">Mancanza di VLAN/subnet isolate tra uffici, server applicativi e dati sensibili.</span>
+              </span>
+              <span class="q-pts">+14 PT</span>
+            </label>
+            <label class="q-item">
+              <input type="checkbox" data-pts="12" data-prio="Condurre esercitazione tabletop di incident response e aggiornare catene di notifica.">
+              <span class="q-text">
+                <span class="q-title">Playbook di incident response assenti o non esercitati</span>
+                <span class="q-sub">Ruoli, contatti forensi e procedure di isolamento non testati.</span>
+              </span>
+              <span class="q-pts">+12 PT</span>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="contactEmail">Email Referente Tecnico</label>
+              <input type="email" id="contactEmail" placeholder="ciso@azienda-esempio.it">
+            </div>
+            <div class="field">
+              <label for="urgencySel">Urgenza Valutazione</label>
+              <select id="urgencySel">
+                <option value="Standard (5 gg)">Standard (5 giorni)</option>
+                <option value="Prioritaria (48h)">Prioritaria (48 ore)</option>
+                <option value="Incident / Emergenza">Incident / Emergenza</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary">Registra valutazione iniziale</button>
+            <button type="button" class="btn btn-ghost" id="resetAudit">Azzera selezione</button>
+          </div>
+          <div class="feedback-msg" id="formFeedback"></div>
+        </form>
+        <aside class="score-panel reveal" id="scorePanel">
+          <div class="panel-head">
+            <span class="mono">INDICE DI ESPOSIZIONE CALCOLATO</span>
+            <span class="tag tag-crit" id="riskBadge">ALTO</span>
+          </div>
+          <div class="score-dial">
+            <div>
+              <div class="mono" style="font-size:.7rem;color:var(--text-muted)">EXPOSURE SCORE</div>
+              <div class="score-num" id="scoreValue">0/100</div>
+            </div>
+            <div class="mono" style="text-align:right;font-size:.75rem;color:var(--text-muted)" id="scoreVerdict">In attesa di dati</div>
+          </div>
+          <div class="meter"><i id="scoreBar" style="width:0%"></i></div>
+          <div class="mono" style="font-size:.74rem;color:var(--text);margin-top:16px">PRIORITÀ DI INTERVENTO</div>
+          <ul class="prio-list" id="priorityList"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-inner">
+    <span>KRONOS SECOPS • CONSULENZA CYBERSECURITY</span>
+    <span>ISO/IEC 27001 • NIST CSF • ZERO-TRUST ARCHITECTURE</span>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const toggleBtn=document.getElementById("themeToggle");
+const sunIcon=document.getElementById("iconSun");
+const moonIcon=document.getElementById("iconMoon");
+const applyTheme=t=>{
+root.setAttribute("data-theme",t);
+const isLight=t==="light";
+sunIcon.style.display=isLight?"block":"none";
+moonIcon.style.display=isLight?"none":"block";
+try{localStorage.setItem("kronos_theme",t)}catch(e){}
+};
+const savedTheme=(()=>{try{return localStorage.getItem("kronos_theme")}catch(e){return null}})();
+applyTheme(savedTheme||"dark");
+toggleBtn.addEventListener("click",()=>{
+applyTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+const io=new IntersectionObserver(entries=>{
+entries.forEach(en=>{
+if(en.isIntersecting){
+en.target.classList.add("is-visible");
+io.unobserve(en.target);
+}
+});
+},{threshold:0.12,rootMargin:"0px 0px -24px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const form=document.getElementById("auditForm");
+const scopeEl=document.getElementById("orgScope");
+const sizeEl=document.getElementById("orgSize");
+const checks=[...document.querySelectorAll("#checklistItems input[type='checkbox']")];
+const scoreValEl=document.getElementById("scoreValue");
+const scoreBarEl=document.getElementById("scoreBar");
+const scoreVerdictEl=document.getElementById("scoreVerdict");
+const riskBadgeEl=document.getElementById("riskBadge");
+const prioListEl=document.getElementById("priorityList");
+const feedbackEl=document.getElementById("formFeedback");
+const resetBtn=document.getElementById("resetAudit");
+const calcExposure=()=>{
+const base=checks.filter(c=>c.checked).reduce((acc,c)=>acc+Number(c.dataset.pts||0),0);
+const mult=Number(scopeEl.value||1)*Number(sizeEl.value||1);
+const raw=Math.round(base*mult);
+const score=Math.min(100,raw);
+scoreValEl.textContent=`${score}/100`;
+scoreBarEl.style.width=`${score}%`;
+if(score>=70){
+riskBadgeEl.className="tag tag-crit";
+riskBadgeEl.textContent="CRITICO";
+scoreVerdictEl.textContent="Esposizione elevata\nHardening immediato";
+}else if(score>=38){
+riskBadgeEl.className="tag tag-high";
+riskBadgeEl.textContent="MEDIO-ALTO";
+scoreVerdictEl.textContent="Lacune significative\nPiano remediation 30gg";
+}else{
+riskBadgeEl.className="tag tag-ok";
+riskBadgeEl.textContent="CONTROLLATO";
+scoreVerdictEl.textContent="Baseline solida\nOttimizzazione continua";
+}
+const selected=checks
+.filter(c=>c.checked)
+.map(c=>({pts:Number(c.dataset.pts||0),prio:c.dataset.prio,title:c.closest(".q-item").querySelector(".q-title").textContent}))
+.sort((a,b)=>b.pts-a.pts);
+prioListEl.innerHTML="";
+if(!selected.length){
+const li=document.createElement("li");
+li.innerHTML="<strong>NESSUNA LACUNA SELEZIONATA</strong>Procedere con audit di validazione e test di penetrazione periodico.";
+prioListEl.appendChild(li);
+return;
+}
+selected.forEach((item,idx)=>{
+const li=document.createElement("li");
+li.innerHTML=`<strong>PRIORITÀ ${idx+1} (${item.pts} PT) — ${item.title}</strong>${item.prio}`;
+prioListEl.appendChild(li);
+});
+};
+checks.forEach(c=>c.addEventListener("change",calcExposure));
+scopeEl.addEventListener("change",calcExposure);
+sizeEl.addEventListener("change",calcExposure);
+resetBtn.addEventListener("click",()=>{
+checks.forEach(c=>{c.checked=false});
+feedbackEl.textContent="";
+calcExposure();
+});
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const email=document.getElementById("contactEmail").value.trim();
+const urg=document.getElementById("urgencySel").value;
+if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+feedbackEl.style.color="var(--crit)";
+feedbackEl.textContent="Formato email non valido.";
+return;
+}
+calcExposure();
+feedbackEl.style.color="var(--accent-2)";
+feedbackEl.textContent=`Valutazione aggiornata (${urg})${email?" • Riepilogo preparato per "+email:""}.`;
+});
+calcExposure();
+const p=document.getElementById("dvPopup");
+const b=document.getElementById("dvPopupClose");
+const c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

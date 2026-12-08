@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TORQUE LAB 09 — Officina Meccanica e Diagnostica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0d0f;--panel:#131518;--panel-2:#191c20;--line:#262a30;--line-hi:#3b414a;--ink:#eef1f4;--muted:#8d95a0;--accent:#ff5500;--accent-soft:rgba(255,85,0,.14);--warn:#eab308;--ok:#22c55e;--err:#ef4444;--r:2px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;background-image:linear-gradient(to right,rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.02) 1px,transparent 1px);background-size:40px 40px}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;color:inherit}
+.scroll-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:1200;box-shadow:0 0 12px var(--accent)}
+.hdr{position:sticky;top:0;z-index:500;background:rgba(12,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.brand-box{width:34px;height:34px;border:1px solid var(--accent);background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600}
+.brand-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.14em;display:block}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:7px 11px;border:1px solid transparent;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
+.nav a:hover{border-color:var(--line-hi);color:var(--ink);background:var(--panel)}
+.btn-top{font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:9px 15px;border:1px solid var(--accent);background:var(--accent);color:#0c0d0f;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn-top:hover{background:transparent;color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .95fr;border:1px solid var(--line);background:var(--panel)}
+.hero-main{padding:36px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(255,85,0,.16);transform:rotate(45deg);pointer-events:none;animation:pulseRot 14s linear infinite}
+@keyframes pulseRot{0%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.06)}100%{transform:rotate(45deg) scale(1)}}
+.tag-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.led{width:8px;height:8px;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blinkLed 2.4s ease-in-out infinite}
+@keyframes blinkLed{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(34px,5vw,58px);line-height:1.02;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--accent);display:block}
+.hero-copy{color:var(--muted);font-size:15px;max-width:56ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{font-family:'Chakra Petch',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;border:1px solid var(--accent);background:var(--accent);color:#0c0d0f;cursor:pointer;transition:.2s}
+.btn-p:hover{background:#ff6a1f;border-color:#ff6a1f}
+.btn-g{font-family:'Chakra Petch',sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;border:1px solid var(--line-hi);background:var(--panel-2);color:var(--ink);cursor:pointer;transition:.2s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+.hero-side{display:flex;flex-direction:column}
+.hero-vis{position:relative;height:240px;border-bottom:1px solid var(--line);overflow:hidden;background:#090a0c}
+.hero-vis img{width:100%;height:100%;object-fit:cover;filter:contrast(1.12) saturate(.75) brightness(.72);transform:scale(calc(1 + var(--sc,0)*.12));transition:transform .12s linear}
+.vis-cap{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(12,13,15,.88);border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.vis-cap b{color:var(--accent)}
+.hero-meters{padding:20px 24px;display:grid;gap:14px;background:var(--panel)}
+.meter-head{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;margin-bottom:5px}
+.meter-head span:last-child{color:var(--accent)}
+.bar-track{height:7px;background:#0a0b0d;border:1px solid var(--line);overflow:hidden}
+.bar-fill{height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--accent),#ff884d);transition:width .9s cubic-bezier(.16,1,.3,1)}
+.bar-fill.ok{background:linear-gradient(90deg,#16a34a,var(--ok))}
+.bar-fill.wn{background:linear-gradient(90deg,#ca8a04,var(--warn))}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sec-kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
+h2{font-family:'Chakra Petch',sans-serif;font-size:clamp(24px,3.2vw,34px);text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.sec-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel)}
+.cell{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.cell:nth-child(3n){border-right:none}
+.cell:nth-last-child(-n+3){border-bottom:none}
+.cell-top{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+.badge{padding:3px 7px;border:1px solid var(--line-hi);background:var(--panel-2);color:var(--ink);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.badge.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.cell h3{font-family:'Chakra Petch',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.cell p{font-size:13px;color:var(--muted)}
+.cell-img{height:132px;border:1px solid var(--line);overflow:hidden;background:#090a0c}
+.cell-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.7);transition:transform .45s ease}
+.cell:hover .cell-img img{transform:scale(1.05)}
+.spec-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.spec-panel{border:1px solid var(--line);background:var(--panel)}
+.panel-bar{padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel-2);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.panel-bar b{color:var(--accent)}
+dl.tech-dl{display:grid;grid-template-columns:1fr 1fr}
+dl.tech-dl dt{padding:12px 18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.01)}
+dl.tech-dl dd{padding:12px 18px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);font-weight:500}
+dl.tech-dl dt:last-of-type,dl.tech-dl dd:last-of-type{border-bottom:none}
+.diag-box{border:1px solid var(--line);background:var(--panel)}
+.diag-controls{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.ctrl{padding:16px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:7px;background:var(--panel)}
+.ctrl:last-child{border-right:none}
+.ctrl label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.ctrl select,.ctrl input[type="number"]{width:100%;padding:10px 11px;border:1px solid var(--line-hi);background:#0c0e11;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;outline:none}
+.ctrl select:focus,.ctrl input[type="number"]:focus{border-color:var(--accent)}
+.diag-summary{padding:18px 20px;border-bottom:1px solid var(--line);background:var(--panel-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.veh-title{font-family:'Chakra Petch',sans-serif;font-size:20px;text-transform:uppercase}
+.veh-sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.km-bar-wrap{min-width:220px;flex:1;max-width:340px}
+.int-list{display:grid;grid-template-columns:repeat(2,1fr)}
+.int-item{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.int-item:nth-child(2n){border-right:none}
+.int-item:nth-last-child(-n+2){border-bottom:none}
+.int-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.int-name{font-family:'Chakra Petch',sans-serif;font-size:16px;text-transform:uppercase}
+.int-prio{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 7px;border:1px solid var(--line-hi);text-transform:uppercase}
+.prio-urg{border-color:var(--err);color:var(--err);background:rgba(239,68,68,.12)}
+.prio-rec{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.prio-chk{border-color:var(--ok);color:var(--ok);background:rgba(34,197,94,.1)}
+.int-desc{font-size:13px;color:var(--muted)}
+.int-meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink);display:flex;justify-content:space-between;padding-top:4px;border-top:1px dashed var(--line)}
+.book-grid{display:grid;grid-template-columns:1.25fr .75fr;border:1px solid var(--line);background:var(--panel)}
+form.book-form{padding:24px;border-right:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field.full{grid-column:1 / -1}
+.f-field label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.f-field input,.f-field select{padding:11px 12px;border:1px solid var(--line-hi);background:#0c0e11;color:var(--ink);font-size:13px;outline:none}
+.f-field input:focus,.f-field select:focus{border-color:var(--accent)}
+.f-field.invalid input,.f-field.invalid select{border-color:var(--err)}
+.err-msg{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--err);min-height:15px}
+.form-foot{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}
+.form-status{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:12px 14px;border:1px solid var(--ok);background:rgba(34,197,94,.1);color:#86efac;display:none;grid-column:1 / -1}
+.form-status.show{display:block}
+.book-side{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--panel-2)}
+.book-side h3{font-family:'Chakra Petch',sans-serif;font-size:20px;text-transform:uppercase}
+.book-side p{font-size:13px;color:var(--muted)}
+.side-list{list-style:none;display:grid;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.side-list li{padding:10px 12px;border:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between}
+.side-list span{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.ftr{padding:26px 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+.ftr-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(12,13,15,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--panel);border-radius:var(--r);overflow:hidden;position:relative;border:1px solid var(--accent);box-shadow:0 28px 80px rgba(0,0,0,.75);transform:translateY(32px) scale(.95);transition:.4s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--warn))}
+.dv-popup-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1px solid var(--line-hi);border-radius:var(--r);background:var(--panel-2);color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:18px;cursor:pointer;transition:.25s}
+.dv-popup-close:hover{background:var(--accent);color:#0c0d0f;border-color:var(--accent)}
+.dv-popup-content{padding:44px 36px 34px;text-align:left}
+.dv-popup-badge{display:inline-block;padding:5px 10px;border-radius:var(--r);background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:18px;font-family:'IBM Plex Mono',monospace}
+.dv-popup-title{font-family:'Chakra Petch',sans-serif;font-size:clamp(28px,4vw,38px);font-weight:700;text-transform:uppercase;line-height:1.08;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.7;color:var(--ink);margin-bottom:16px;font-family:'Inter',sans-serif}
+.dv-popup-note{font-size:12px;line-height:1.6;color:var(--muted);font-family:'IBM Plex Mono',monospace;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:980px){
+  .hero-grid,.spec-layout,.book-grid,.grid-3{grid-template-columns:1fr}
+  .hero-main{border-right:none;border-bottom:1px solid var(--line)}
+  .cell,.int-item{border-right:none}
+  form.book-form{border-right:none;border-bottom:1px solid var(--line)}
+  .diag-controls{grid-template-columns:1fr}
+  .ctrl{border-right:none;border-bottom:1px solid var(--line)}
+  .nav{display:none}
+}
+@media(max-width:600px){
+  .int-list,dl.tech-dl,form.book-form{grid-template-columns:1fr}
+  dl.tech-dl dt{border-right:none}
+  .dv-popup-content{padding:38px 22px 26px}
+}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar"></div>
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#top" class="brand">
+      <div class="brand-box">T09</div>
+      <div>TORQUE LAB 09<span class="brand-sub">Officina Meccanica &bull; Diagnostica</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#servizi">Reparti</a>
+      <a href="#specifiche">Specifiche</a>
+      <a href="#diagnostica">Piano Tagliando</a>
+      <a href="#prenota">Prenotazione</a>
+    </nav>
+    <a href="#prenota" class="btn-top">Prenota Banco</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div>
+            <div class="tag-row">
+              <span class="led"></span>
+              <span>Linea 01–04 Operativa &bull; Tolleranza Officina &plusmn;0,01 mm</span>
+            </div>
+            <h1 style="margin-top:16px">Tagliandi, Assetto<span>e Diagnostica Motore</span></h1>
+          </div>
+          <p class="hero-copy">Interventi meccanici programmati, analisi centraline OBD-II, freni ad alta dissipazione termica e assetto laser su vetture stradali, ibride e sportive.</p>
+          <div class="hero-cta">
+            <a href="#diagnostica" class="btn-p">Calcola Interventi</a>
+            <a href="#prenota" class="btn-g">Fissa Appuntamento</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-vis">
+            <img id="heroParallaxImg" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80" alt="Motore e comparto meccanico in officina">
+            <div class="vis-cap"><span>BAY-02 // BANCO MOTORE</span><b>LIVE TELEMETRY</b></div>
+          </div>
+          <div class="hero-meters">
+            <div>
+              <div class="meter-head"><span>Occupazione Ponti Sollevatori</span><span>78%</span></div>
+              <div class="bar-track"><div class="bar-fill wn" data-w="78%"></div></div>
+            </div>
+            <div>
+              <div class="meter-head"><span>Calibrazione Banco Freni &amp; Assetto</span><span>100%</span></div>
+              <div class="bar-track"><div class="bar-fill ok" data-w="100%"></div></div>
+            </div>
+            <div>
+              <div class="meter-head"><span>Disponibilità Ricambi OE / OEM</span><span>92%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="92%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="servizi" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 // Aree Tecniche</div>
+          <h2>Reparti di Lavorazione</h2>
+        </div>
+        <div class="sec-note">Procedure conformi a specifiche costruttore</div>
+      </div>
+      <div class="grid-3">
+        <article class="cell">
+          <div class="cell-top"><span>REP-01</span><span class="badge hot">Tagliando</span></div>
+          <div class="cell-img"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Componenti motore e manutenzione"></div>
+          <h3>Manutenzione &amp; Fluidi</h3>
+          <p>Sostituzione olio sintetico a specifica viscosità, filtri abitacolo/aria/carburante, controllo cinghie servizi e distribuzione.</p>
+        </article>
+        <article class="cell">
+          <div class="cell-top"><span>REP-02</span><span class="badge">OBD-II / CAN</span></div>
+          <div class="cell-img"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Strumentazione e controllo meccanico"></div>
+          <h3>Elettronica &amp; Diagnosi</h3>
+          <p>Lettura codici guasto, oscilloscopio sensori, verifica pressione rail/iniezione, rigenerazione FAP/GPF e reset service.</p>
+        </article>
+        <article class="cell">
+          <div class="cell-top"><span>REP-03</span><span class="badge">Telaio</span></div>
+          <div class="cell-img"><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80" alt="Ruota, impianto frenante e sospensioni"></div>
+          <h3>Freni, Sospensioni &amp; Assetto</h3>
+          <p>Misura spessore dischi e pastiglie, spurgo liquido freni DOT 4 LV, controllo bracci/silent-block e convergenza ottica.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="specifiche" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 // Scheda Tecnica</div>
+          <h2>Standard &amp; Parametri Officina</h2>
+        </div>
+        <div class="sec-note">Dati verificati su banchi di collaudo interni</div>
+      </div>
+      <div class="spec-layout">
+        <div class="spec-panel">
+          <div class="panel-bar"><span>Parametri Officina</span><b>SPEC-A01</b></div>
+          <dl class="tech-dl">
+            <dt>Ponti Sollevatori</dt><dd>4 Ponti (2 Elettroidraulici / 2 Scissor)</dd>
+            <dt>Portata Massima</dt><dd>3.500 kg per postazione</dd>
+            <dt>Coppia Serraggio Ruote</dt><dd>90 – 140 Nm (Dinamometrica Cert.)</dd>
+            <dt>Liquido Freni Standard</dt><dd>DOT 4 Low Viscosity (Ebollizione &gt;260&deg;C)</dd>
+            <dt>Rilevamento Assetto</dt><dd>4 Sensori CCD &bull; Precisione &plusmn;0,05&deg;</dd>
+            <dt>Garanzia Intervento</dt><dd>24 Mesi su ricambi e manodopera</dd>
+          </dl>
+        </div>
+        <div class="spec-panel">
+          <div class="panel-bar"><span>Stato Operativo Linee</span><b>TELEMETRIA</b></div>
+          <dl class="tech-dl">
+            <dt>Linea Tagliandi Rapidi</dt><dd>Attiva &bull; Tempo medio 75 min</dd>
+            <dt>Linea Diagnosi Motore</dt><dd>Attiva &bull; Protocollo CAN / UDS</dd>
+            <dt>Linea Freni &amp; Avantreno</dt><dd>Attiva &bull; Prova su rulli</dd>
+            <dt>Smaltimento Oli &amp; Filtri</dt><dd>Filiera certificata CER 13.02 / 16.01</dd>
+            <dt>Report Pre-Consegna</dt><dd>Spessori, usura gomme, codici DTC</dd>
+            <dt>Orario Accettazione</dt><dd>Lun–Sab 08:00–18:30</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="diagnostica" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 // Selettore Interventi</div>
+          <h2>Piano Tagliando per Marca, Modello e Km</h2>
+        </div>
+        <div class="sec-note">Aggiornamento automatico in base al chilometraggio</div>
+      </div>
+      <div class="diag-box">
+        <div class="diag-controls">
+          <div class="ctrl">
+            <label for="selMarca">Marca Veicolo</label>
+            <select id="selMarca"></select>
+          </div>
+          <div class="ctrl">
+            <label for="selModello">Modello &amp; Motorizzazione</label>
+            <select id="selModello"></select>
+          </div>
+          <div class="ctrl">
+            <label for="inpKm">Chilometraggio Attuale (km)</label>
+            <input id="inpKm" type="number" min="0" max="600000" step="1000" value="85000">
+          </div>
+        </div>
+        <div class="diag-summary">
+          <div>
+            <div class="veh-title" id="vehSummaryTitle">ALFA ROMEO — GIULIA 2.0 TURBO</div>
+            <div class="veh-sub" id="vehSummarySub">85.000 km &bull; Intervallo service consigliato ogni 15.000–20.000 km</div>
+          </div>
+          <div class="km-bar-wrap">
+            <div class="meter-head"><span>Ciclo Vita Stimato (su 250.000 km)</span><span id="kmPctText">34%</span></div>
+            <div class="bar-track"><div class="bar-fill" id="kmProgressBar" style="width:34%"></div></div>
+          </div>
+        </div>
+        <div class="int-list" id="interventiList"></div>
+      </div>
+    </div>
+  </section>
+  <section id="prenota" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 // Accettazione</div>
+          <h2>Prenotazione Tagliando o Diagnosi</h2>
+        </div>
+        <div class="sec-note">Conferma slot e preparazione ricambi a magazzino</div>
+      </div>
+      <div class="book-grid">
+        <form class="book-form" id="bookingForm" novalidate>
+          <div class="f-field">
+            <label for="fNome">Nome e Cognome</label>
+            <input id="fNome" name="nome" type="text" placeholder="Es. Marco Bellini">
+            <span class="err-msg" id="errNome"></span>
+          </div>
+          <div class="f-field">
+            <label for="fTelefono">Telefono / Cellulare</label>
+            <input id="fTelefono" name="telefono" type="tel" placeholder="Es. +39 333 1234567">
+            <span class="err-msg" id="errTelefono"></span>
+          </div>
+          <div class="f-field">
+            <label for="fTarga">Targa Veicolo</label>
+            <input id="fTarga" name="targa" type="text" placeholder="Es. GA412BC" style="text-transform:uppercase">
+            <span class="err-msg" id="errTarga"></span>
+          </div>
+          <div class="f-field">
+            <label for="fServizio">Tipo Intervento</label>
+            <select id="fServizio" name="servizio">
+              <option value="">Seleziona intervento...</option>
+              <option value="Tagliando Completo">Tagliando Completo (Olio + Filtri)</option>
+              <option value="Diagnosi Elettronica OBD">Diagnosi Elettronica OBD &amp; Motore</option>
+              <option value="Freni e Assetto">Freni, Liquido DOT 4 &amp; Assetto</option>
+              <option value="Distribuzione / Trasmissione">Distribuzione / Trasmissione</option>
+            </select>
+            <span class="err-msg" id="errServizio"></span>
+          </div>
+          <div class="f-field">
+            <label for="fData">Data Preferita</label>
+            <input id="fData" name="data" type="date">
+            <span class="err-msg" id="errData"></span>
+          </div>
+          <div class="f-field">
+            <label for="fFascia">Fascia Oraria</label>
+            <select id="fFascia" name="fascia">
+              <option value="">Seleziona fascia...</option>
+              <option value="08:30 – 10:30">08:30 – 10:30 (Ingresso Mattina)</option>
+              <option value="10:30 – 12:30">10:30 – 12:30</option>
+              <option value="14:00 – 16:30">14:00 – 16:30 (Pomeriggio)</option>
+            </select>
+            <span class="err-msg" id="errFascia"></span>
+          </div>
+          <div class="form-foot">
+            <span class="sec-note" id="syncVeicoloNote">Veicolo collegato: Alfa Romeo — Giulia 2.0 Turbo</span>
+            <button type="submit" class="btn-p">Conferma Prenotazione</button>
+          </div>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+        <aside class="book-side">
+          <div>
+            <div class="sec-kicker">Protocollo Accettazione</div>
+            <h3>Cosa Prepariamo</h3>
+            <p style="margin-top:8px">Prima dell'ingresso sul ponte verifichiamo disponibilità ricambi, bollettini tecnici e parametri di serraggio specifici per il tuo telaio.</p>
+          </div>
+          <ul class="side-list">
+            <li><span>01</span>Check visivo &amp; OBD all'arrivo</li>
+            <li><span>02</span>Preventivo trasparente prima dei lavori</li>
+            <li><span>03</span>Fotografie parti usurate su richiesta</li>
+            <li><span>04</span>Reset service &amp; prova su strada</li>
+          </ul>
+          <div class="sec-note">Via dell'Industria 48 &bull; Tel. +39 02 5550192</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <span>TORQUE LAB 09 &bull; OFFICINA MECCANICA E DIAGNOSTICA</span>
+    <span>P.IVA 09482710963 &bull; TUTTI I DIRITTI RISERVATI</span>
+  </div>
+</footer>
+<style>
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(12,13,15,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--panel);border-radius:4px;overflow:hidden;position:relative;border:1px solid rgba(255,85,0,.35);box-shadow:0 30px 90px rgba(0,0,0,.65);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--warn))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--line-hi);border-radius:4px;background:var(--panel-2);color:var(--accent);font-size:22px;cursor:pointer;transition:.35s;font-family:'IBM Plex Mono',monospace}
+.dv-popup-close:hover{background:var(--accent);color:#0c0d0f;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:left}
+.dv-popup-badge{display:inline-block;padding:7px 14px;border-radius:2px;background:var(--accent-soft);border:1px solid rgba(255,85,0,.35);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:'IBM Plex Mono',monospace}
+.dv-popup-title{font-family:'Chakra Petch',sans-serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;text-transform:uppercase;line-height:1.08;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15px;line-height:1.75;color:var(--ink);font-weight:400;margin-bottom:18px;font-family:'Inter',sans-serif}
+.dv-popup-note{font-size:12px;line-height:1.7;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+@media(max-width:600px){.dv-popup-content{padding:46px 24px 30px}.dv-popup-title{font-size:30px}.dv-popup-text{font-size:14px}}
+</style>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);b.onclick=c;p.onclick=e=>{if(e.target===p)c()}})();
+</script>
+<script>
+(()=>{
+const catalogo={
+  "Alfa Romeo":{
+    "Giulia 2.0 Turbo":{step:15000,beltKm:100000,oil:"0W-20 C5"},
+    "Tonale 1.5 Hybrid":{step:15000,beltKm:120000,oil:"0W-20 FE"}
+  },
+  "Volkswagen":{
+    "Golf 2.0 TDI":{step:20000,beltKm:180000,oil:"5W-30 LL"},
+    "Polo 1.0 TSI":{step:15000,beltKm:150000,oil:"0W-20 VW508"}
+  },
+  "BMW":{
+    "Serie 3 320d":{step:20000,beltKm:180000,oil:"0W-30 LL-04"},
+    "X1 xDrive23i":{step:20000,beltKm:160000,oil:"0W-20 LL-17"}
+  },
+  "Toyota":{
+    "Corolla 1.8 Hybrid":{step:15000,beltKm:150000,oil:"0W-16"},
+    "Yaris GR / 1.5":{step:15000,beltKm:140000,oil:"0W-20"}
+  }
+};
+const selMarca=document.getElementById("selMarca");
+const selModello=document.getElementById("selModello");
+const inpKm=document.getElementById("inpKm");
+const vehTitle=document.getElementById("vehSummaryTitle");
+const vehSub=document.getElementById("vehSummarySub");
+const kmPctText=document.getElementById("kmPctText");
+const kmBar=document.getElementById("kmProgressBar");
+const intList=document.getElementById("interventiList");
+const syncNote=document.getElementById("syncVeicoloNote");
+function popModelli(){
+  const m=selMarca.value;
+  const mods=Object.keys(catalogo[m]);
+  selModello.innerHTML=mods.map(x=>`<option value="${x}">${x}</option>`).join("");
+}
+function getInterventi(marca,modello,km){
+  const spec=catalogo[marca][modello];
+  const k=Math.max(0,Number(km)||0);
+  const items=[];
+  items.push({
+    name:"Olio Motore & Filtro Cartuccia",
+    prio:k%spec.step>=spec.step*0.85||k>=spec.step?"urg":"rec",
+    label:k%spec.step>=spec.step*0.85||k>=spec.step?"Da Eseguire":"Programmato",
+    desc:`Sostituzione lubrificante specifica ${spec.oil}, filtro olio e azzeramento contatore service.`,
+    meta:`Ogni ${spec.step.toLocaleString("it-IT")} km / 12 mesi`
+  });
+  items.push({
+    name:"Impianto Frenante & Liquido DOT 4",
+    prio:k>=50000?"rec":"chk",
+    label:k>=50000?"Controllo Spessori":"Verifica",
+    desc:"Misura dischi/pastiglie su 4 ruote, pulizia sedi pinze e controllo punto ebollizione liquido.",
+    meta:"Ogni 30.000 km / Spurgo 24 mesi"
+  });
+  items.push({
+    name:k>=80000?"Kit Distribuzione / Cinghia & Pompa":"Cinghia Servizi & Tendi-cinghia",
+    prio:k>=spec.beltKm?"urg":(k>=spec.beltKm*0.8?"rec":"chk"),
+    label:k>=spec.beltKm?"Scadenza Superata":(k>=spec.beltKm*0.8?"Prossimo Ciclo":"In Tolleranza"),
+    desc:k>=80000?"Ispezione/sostituzione kit distribuzione, cuscinetti, cinghia ausiliaria e verifica tenuta pompa acqua.":"Controllo visivo tensione, allineamento pulegge e rumorosità a freddo.",
+    meta:`Soglia modello: ${spec.beltKm.toLocaleString("it-IT")} km`
+  });
+  items.push({
+    name:"Diagnosi OBD-II, Filtri & Assetto",
+    prio:k>=60000?"rec":"chk",
+    label:k>=60000?"Scan Completo":"Controllo Base",
+    desc:"Scansione centraline motore/ABS/cambio, filtro aria/abitacolo, pressione pneumatici e convergenza.",
+    meta:"Ad ogni tagliando principale"
+  });
+  return items;
+}
+function renderPiano(){
+  const marca=selMarca.value;
+  const modello=selModello.value;
+  const km=Math.max(0,parseInt(inpKm.value,10)||0);
+  const spec=catalogo[marca][modello];
+  const pct=Math.min(100,Math.round((km/250000)*100));
+  vehTitle.textContent=`${marca.toUpperCase()} — ${modello.toUpperCase()}`;
+  vehSub.textContent=`${km.toLocaleString("it-IT")} km • Olio ${spec.oil} • Intervallo ${spec.step.toLocaleString("it-IT")} km`;
+  kmPctText.textContent=`${pct}%`;
+  kmBar.style.width=`${pct}%`;
+  syncNote.textContent=`Veicolo collegato: ${marca} — ${modello} (${km.toLocaleString("it-IT")} km)`;
+  const list=getInterventi(marca,modello,km);
+  intList.innerHTML=list.map(it=>{
+    const cls=it.prio==="urg"?"prio-urg":(it.prio==="rec"?"prio-rec":"prio-chk");
+    return `<div class="int-item">
+      <div class="int-head"><span class="int-name">${it.name}</span><span class="int-prio ${cls}">${it.label}</span></div>
+      <p class="int-desc">${it.desc}</p>
+      <div class="int-meta"><span>${it.meta}</span><span>BAY-01/04</span></div>
+    </div>`;
+  }).join("");
+}
+selMarca.innerHTML=Object.keys(catalogo).map(m=>`<option value="${m}">${m}</option>`).join("");
+popModelli();
+renderPiano();
+selMarca.addEventListener("change",()=>{popModelli();renderPiano()});
+selModello.addEventListener("change",renderPiano);
+inpKm.addEventListener("input",renderPiano);
+const form=document.getElementById("bookingForm");
+const fNome=document.getElementById("fNome");
+const fTelefono=document.getElementById("fTelefono");
+const fTarga=document.getElementById("fTarga");
+const fServizio=document.getElementById("fServizio");
+const fData=document.getElementById("fData");
+const fFascia=document.getElementById("fFascia");
+const statusBox=document.getElementById("formStatus");
+const todayStr=new Date().toISOString().split("T")[0];
+fData.min=todayStr;
+function setErr(input,errId,msg){
+  const wrap=input.closest(".f-field");
+  const el=document.getElementById(errId);
+  if(msg){wrap.classList.add("invalid");el.textContent=msg;return false}
+  wrap.classList.remove("invalid");el.textContent="";return true;
+}
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  statusBox.classList.remove("show");
+  const nomeVal=fNome.value.trim();
+  const telVal=fTelefono.value.trim().replace(/\s+/g,"");
+  const targaVal=fTarga.value.trim().toUpperCase();
+  const servVal=fServizio.value;
+  const dataVal=fData.value;
+  const fasciaVal=fFascia.value;
+  const okNome=setErr(fNome,"errNome",nomeVal.length<3?"Inserisci nome e cognome valido.":"");
+  const okTel=setErr(fTelefono,"errTelefono",!/^\+?[0-9]{7,15}$/.test(telVal)?"Inserisci un numero di telefono valido.":"");
+  const okTarga=setErr(fTarga,"errTarga",!/^[A-Z0-9]{5,8}$/.test(targaVal)?"Inserisci una targa valida (5-8 caratteri).":"");
+  const okServ=setErr(fServizio,"errServizio",!servVal?"Seleziona il tipo di intervento.":"");
+  const okData=setErr(fData,"errData",!dataVal?"Seleziona una data di accettazione.":"");
+  const okFascia=setErr(fFascia,"errFascia",!fasciaVal?"Seleziona una fascia oraria.":"");
+  if(okNome&&okTel&&okTarga&&okServ&&okData&&okFascia){
+    fTarga.value=targaVal;
+    statusBox.innerHTML=`PRENOTAZIONE REGISTRATA — <b>${nomeVal}</b> &bull; Targa <b>${targaVal}</b> (${selMarca.value} ${selModello.value}) &bull; <b>${servVal}</b> il <b>${dataVal}</b> (${fasciaVal}).`;
+    statusBox.classList.add("show");
+  }
+});
+const scrollBar=document.getElementById("scrollBar");
+const heroImg=document.getElementById("heroParallaxImg");
+const bars=document.querySelectorAll(".bar-fill[data-w]");
+function onScroll(){
+  const maxH=document.documentElement.scrollHeight-window.innerHeight;
+  const sc=maxH>0?Math.min(1,Math.max(0,window.scrollY/maxH)):0;
+  scrollBar.style.width=`${sc*100}%`;
+  if(heroImg)heroImg.style.setProperty("--sc",sc.toFixed(3));
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      en.target.querySelectorAll(".bar-fill[data-w]").forEach(b=>{b.style.width=b.dataset.w});
+      revObs.unobserve(en.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>revObs.observe(el));
+setTimeout(()=>bars.forEach(b=>{if(b.closest(".hero"))b.style.width=b.dataset.w}),160);
+})();
+</script>
+</body>
+</html>

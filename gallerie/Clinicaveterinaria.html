@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinica Veterinaria VerdeSalute — Cura e Prevenzione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f6;--surface:#ffffff;--surface-alt:#e7f1ec;--ink:#152922;--muted:#486259;--accent:#1f7a63;--accent-dark:#155947;--accent-soft:rgba(31,122,99,.12);--warm:#d97742;--border:rgba(21,41,34,.12);--radius:16px;--gap:24px;--shadow:0 12px 32px rgba(21,41,34,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(244,248,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;color:var(--accent-dark)}
+.brand-mark{width:38px;height:38px;border-radius:var(--radius);background:linear-gradient(135deg,var(--accent),#2fa384);display:grid;place-items:center;color:#fff;animation:gentlePulse 5s ease-in-out infinite}
+.nav-links{display:flex;align-items:center;gap:var(--gap);list-style:none}
+.nav-links a{font-size:.93rem;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:var(--radius);transition:.25s}
+.nav-links a:hover{color:var(--accent-dark);background:var(--accent-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--radius);border:none;font-weight:600;font-size:.95rem;cursor:pointer;transition:.28s cubic-bezier(.22,1,.36,1)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(31,122,99,.22)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-soft{background:var(--surface-alt);color:var(--accent-dark);border:1px solid var(--border)}
+.btn-soft:hover{background:#d7e8df}
+.hero{padding:64px 0 56px;background:radial-gradient(circle at 88% 18%,rgba(217,119,66,.12),transparent 42%),radial-gradient(circle at 12% 85%,rgba(31,122,99,.14),transparent 45%)}
+.hero-flex{display:flex;align-items:center;gap:calc(var(--gap) * 1.5);flex-wrap:wrap}
+.hero-copy{flex:1 1 420px;display:flex;flex-direction:column;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.82rem;font-weight:700;color:var(--accent-dark);box-shadow:0 4px 12px rgba(21,41,34,.04)}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--warm);animation:blinkSoft 2.4s ease-in-out infinite}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.3rem);color:var(--ink)}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;padding-top:4px}
+.hero-visual{flex:1 1 380px;position:relative}
+.hero-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface)}
+.hero-frame img{width:100%;aspect-ratio:4/3;object-fit:cover;animation:slowFloat 8s ease-in-out infinite}
+.floating-badge{position:absolute;bottom:-14px;left:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);animation:hoverBob 4.5s ease-in-out infinite}
+.floating-badge strong{display:block;font-size:.9rem;color:var(--ink)}
+.floating-badge span{font-size:.8rem;color:var(--muted)}
+.section{padding:64px 0}
+.section-alt{background:var(--surface-alt);border-block:1px solid var(--border)}
+.section-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:64ch}
+.section-head h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.section-head p{color:var(--muted)}
+.search-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:28px;display:flex;flex-direction:column;gap:14px}
+.search-row{display:flex;gap:12px;flex-wrap:wrap}
+.search-input-wrap{flex:1 1 260px;position:relative;display:flex;align-items:center}
+.search-input-wrap input{width:100%;padding:13px 16px 13px 42px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.96rem;outline:none;transition:.2s}
+.search-input-wrap input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{position:absolute;left:14px;color:var(--muted);pointer-events:none}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:.83rem;font-weight:600;cursor:pointer;transition:.2s}
+.chip:hover,.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.services-stream{display:flex;flex-direction:column;gap:var(--gap)}
+.service-card{display:flex;align-items:center;gap:var(--gap);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 6px 20px rgba(21,41,34,.05);transition:.35s ease}
+.service-card:nth-child(even){flex-direction:row-reverse}
+.service-card:hover{border-color:rgba(31,122,99,.35);box-shadow:var(--shadow)}
+.service-media{flex:0 0 280px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.service-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.service-card:hover .service-media img{transform:scale(1.04)}
+.service-body{flex:1 1 280px;display:flex;flex-direction:column;gap:10px}
+.service-tag{align-self:flex-start;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-dark);background:var(--accent-soft);padding:5px 10px;border-radius:var(--radius)}
+.service-body h3{font-size:1.3rem}
+.service-body p{color:var(--muted);font-size:.95rem}
+.service-symptoms{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.symptom-pill{font-size:.78rem;padding:4px 10px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+.empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:32px;text-align:center;color:var(--muted);display:none}
+.empty-state.visible{display:block}
+.reminder-layout{display:flex;gap:var(--gap);flex-wrap:wrap;align-items:stretch}
+.reminder-form{flex:1 1 360px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-group label{font-size:.88rem;font-weight:700;color:var(--ink)}
+.field-row{display:flex;gap:12px;flex-wrap:wrap}
+.field-row .field-group{flex:1 1 140px}
+.field-group input,.field-group select{padding:11px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.94rem;outline:none}
+.field-group input:focus,.field-group select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.reminder-output{flex:1.25 1 420px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.reminder-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.age-badge{background:rgba(217,119,66,.14);color:#9c491c;font-weight:700;font-size:.84rem;padding:6px 12px;border-radius:var(--radius)}
+.plan-list{display:flex;flex-direction:column;gap:12px}
+.plan-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--border)}
+.plan-item strong{display:block;font-size:.95rem;color:var(--ink)}
+.plan-item p{font-size:.86rem;color:var(--muted);margin-top:2px}
+.plan-when{flex-shrink:0;font-size:.8rem;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);padding:6px 10px;border-radius:var(--radius)}
+.faq-list{display:flex;flex-direction:column;gap:14px}
+details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;box-shadow:0 4px 14px rgba(21,41,34,.04);transition:.25s}
+details.faq-item[open]{border-color:var(--accent);box-shadow:var(--shadow)}
+details.faq-item summary{cursor:pointer;font-weight:700;font-size:1rem;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.faq-item summary::-webkit-details-marker{display:none}
+.faq-plus{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;font-weight:700;transition:transform .25s}
+details.faq-item[open] .faq-plus{transform:rotate(45deg);background:var(--accent);color:#fff}
+details.faq-item p{margin-top:12px;color:var(--muted);font-size:.94rem;padding-top:12px;border-top:1px solid var(--border)}
+.site-footer{background:var(--ink);color:#dce8e3;padding:36px 0;margin-top:24px}
+.footer-flex{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);flex-wrap:wrap}
+.footer-flex p{font-size:.88rem;color:#a7bdb4}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes gentlePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes blinkSoft{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes slowFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hoverBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:820px){.service-card,.service-card:nth-child(even){flex-direction:column;align-items:stretch}.service-media{flex:none}.nav-links{gap:6px}.nav-links a{padding:7px 9px;font-size:.86rem}}
+@media(max-width:600px){.nav-bar{flex-wrap:wrap}.hero{padding-top:36px}.floating-badge{position:static;margin-top:12px}}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(21,41,34,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--surface);border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 28px 70px rgba(21,41,34,.28);transform:translateY(32px) scale(.95);transition:.4s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--warm))}
+.dv-popup-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dv-popup-content{padding:44px 34px 32px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 14px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid rgba(31,122,99,.22);color:var(--accent-dark);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:18px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(28px,4.5vw,38px);font-weight:600;line-height:1.15;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:12.5px;line-height:1.6;color:#667d74;background:var(--bg);padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border)}
+@media(max-width:600px){.dv-popup-content{padding:38px 22px 26px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-bar">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+      </span>
+      <span>VerdeSalute Vet</span>
+    </a>
+    <nav aria-label="Navigazione principale">
+      <ul class="nav-links">
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#promemoria">Vaccini e età</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#promemoria" class="btn btn-primary">Piano Salute</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-flex">
+      <div class="hero-copy reveal">
+        <div class="pill"><span class="pill-dot"></span><span>Accoglienza calma e protocolli senza stress</span></div>
+        <h1>Cura veterinaria <span>dolce e precisa</span> per cani e gatti</h1>
+        <p>Visite preventive, diagnostica rapida, odontoiatria e piani vaccinali su misura in un ambiente progettato per ridurre l'ansia del tuo animale fin dal primo ingresso.</p>
+        <div class="hero-actions">
+          <a href="#servizi" class="btn btn-primary">Cerca sintomo o servizio</a>
+          <a href="#promemoria" class="btn btn-soft">Calcola promemoria età</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="Cane sereno durante una visita veterinaria preventiva">
+        </div>
+        <div class="floating-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f7a63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <strong>Area separata Cani &amp; Gatti</strong>
+            <span>Sale d'attesa tranquille e feromoni dedicati</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="servizi" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Servizi e orientamento per sintomi</h2>
+        <p>Filtra per parola chiave o sintomo comune per individuare subito il percorso clinico più indicato.</p>
+      </div>
+      <div class="search-panel reveal">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="search" id="symptomSearch" placeholder="Scrivi un sintomo (es. prurito, zoppia, alito cattivo, vomito) o servizio..." aria-label="Cerca per sintomo o servizio">
+          </div>
+          <button type="button" id="resetFilter" class="btn btn-soft">Mostra tutti</button>
+        </div>
+        <div class="chip-row" id="quickChips">
+          <button type="button" class="chip active" data-term="">Tutti</button>
+          <button type="button" class="chip" data-term="prurito">Prurito / cute</button>
+          <button type="button" class="chip" data-term="zoppia">Zoppia / mobilità</button>
+          <button type="button" class="chip" data-term="denti">Denti / alito</button>
+          <button type="button" class="chip" data-term="vaccin">Vaccini / cuccioli</button>
+          <button type="button" class="chip" data-term="digest">Vomito / appetito</button>
+        </div>
+      </div>
+      <div class="services-stream" id="servicesList">
+        <article class="service-card reveal" data-keywords="medicina preventiva visite vaccini cuccioli gattini checkup anziani">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Gatto monitorato con attenzione durante una visita di controllo">
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Prevenzione &amp; Vaccini</span>
+            <h3>Visite di Controllo e Immunizzazione</h3>
+            <p>Valutazione clinica completa, peso, auscultazione e calendari vaccinali personalizzati in base a stile di vita, specie ed età.</p>
+            <div class="service-symptoms">
+              <span class="symptom-pill">Primo vaccino</span>
+              <span class="symptom-pill">Richiamo annuale</span>
+              <span class="symptom-pill">Calo energia</span>
+            </div>
+          </div>
+        </article>
+        <article class="service-card reveal" data-keywords="dermatologia prurito cute arrossamenti otite pelo allergie">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Due cani felici all'aperto con mantello curato">
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Dermatologia</span>
+            <h3>Cura della Cute e Allergie</h3>
+            <p>Indagine mirata su irritazioni cutanee, grattamento persistente, perdita di pelo o fastidi auricolari con piani lenitivi graduali.</p>
+            <div class="service-symptoms">
+              <span class="symptom-pill">Prurito costante</span>
+              <span class="symptom-pill">Scuotimento orecchie</span>
+              <span class="symptom-pill">Arrossamenti</span>
+            </div>
+          </div>
+        </article>
+        <article class="service-card reveal" data-keywords="ortopedia fisioterapia zoppia articolazioni rigidita anziani mobilita">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80" alt="Proprietario che accompagna il cane con dolcezza">
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Ortopedia &amp; Mobilità</span>
+            <h3>Valutazione Articolare e Supporto Motorio</h3>
+            <p>Percorsi dedicati a rigidità mattutina, esitazione sulle scale o zoppia, con controllo del dolore e tutela delle articolazioni.</p>
+            <div class="service-symptoms">
+              <span class="symptom-pill">Zoppia</span>
+              <span class="symptom-pill">Rigidità al risveglio</span>
+              <span class="symptom-pill">Difficoltà a saltare</span>
+            </div>
+          </div>
+        </article>
+        <article class="service-card reveal" data-keywords="odontoiatria denti gengive alito tartaro masticazione">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80" alt="Gatto rilassato su superficie chiara">
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Odontoiatria</span>
+            <h3>Igiene Orale e Salute Dentale</h3>
+            <p>Controllo di gengive, tartaro e dolori del cavo orale per prevenire infiammazioni sistemiche e difficoltà durante il pasto.</p>
+            <div class="service-symptoms">
+              <span class="symptom-pill">Alito cattivo</span>
+              <span class="symptom-pill">Gengive arrossate</span>
+              <span class="symptom-pill">Masticazione lenta</span>
+            </div>
+          </div>
+        </article>
+        <article class="service-card reveal" data-keywords="medicina interna digestione vomito diarrea appetito esami sangue ecografia">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80" alt="Cane attento in giardino durante una giornata serena">
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Medicina Interna</span>
+            <h3>Diagnostica e Benessere Digestivo</h3>
+            <p>Analisi ematiche, ecografie e inquadramento clinico per disturbi gastrointestinali, variazioni dell'appetito o sete insolita.</p>
+            <div class="service-symptoms">
+              <span class="symptom-pill">Vomito occasionale</span>
+              <span class="symptom-pill">Appetito alterno</span>
+              <span class="symptom-pill">Disturbi digestivi</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyServices">
+        Nessun servizio corrisponde esattamente alla ricerca. Prova con parole come <strong>prurito</strong>, <strong>zoppia</strong>, <strong>denti</strong> o <strong>vaccini</strong>.
+      </div>
+    </div>
+  </section>
+  <section id="promemoria" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Widget promemoria vaccini e controlli</h2>
+        <p>Inserisci specie ed età del tuo animale per ottenere una tabella orientativa di richiami, antiparassitari e controlli periodici.</p>
+      </div>
+      <div class="reminder-layout">
+        <form class="reminder-form reveal" id="reminderForm">
+          <div class="field-group">
+            <label for="petName">Nome dell'animale</label>
+            <input type="text" id="petName" placeholder="Es. Luna, Micio, Thor" value="Luna">
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="petSpecies">Specie</label>
+              <select id="petSpecies">
+                <option value="cane">Cane</option>
+                <option value="gatto">Gatto</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="ageValue">Età</label>
+              <input type="number" id="ageValue" min="1" max="240" value="8" required>
+            </div>
+            <div class="field-group">
+              <label for="ageUnit">Unità</label>
+              <select id="ageUnit">
+                <option value="months" selected>Mesi</option>
+                <option value="years">Anni</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Aggiorna promemoria</button>
+        </form>
+        <div class="reminder-output reveal" id="reminderOutput" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Domande frequenti</h2>
+        <p>Risposte chiare su preparazione alle visite, gestione dell'ansia e controlli preventivi.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal" open>
+          <summary>
+            <span>Come devo preparare il mio animale prima di una visita o di un vaccino?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <p>Porta con te il libretto sanitario, eventuali esami recenti e qualche bocconcino gradito (salvo diversa indicazione per prelievi a digiuno). Per i gatti è utile lasciare il trasportino aperto in casa nei giorni precedenti.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span>Ogni quanto vanno ripetuti i vaccini e i controlli generali?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <p>Cuccioli e gattini seguono un ciclo iniziale a intervalli ravvicinati; in età adulta il piano viene modulato in base a rischio ambientale e stile di vita, con visita clinica generale almeno una volta l'anno e controlli semestrali nei soggetti senior.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span>Cosa fare se il cane o il gatto ha molta paura in clinica?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <p>Segnalalo al momento della prenotazione: organizziamo l'ingresso riducendo i tempi d'attesa, usiamo movimenti lenti e lavoriamo a livello del pavimento quando l'animale lo preferisce.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span>Quali segnali richiedono un controllo rapido anche se l'animale sembra attivo?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <p>Grattamento insistente, scuotimento ripetuto della testa, lieve zoppia che dura oltre 24 ore, cambio improvviso della sete o alito particolarmente sgradevole sono campanelli d'allarme che conviene valutare precocemente.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-flex">
+    <div class="brand" style="color:#fff">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+      </span>
+      <span>VerdeSalute Vet</span>
+    </div>
+    <p>Lun–Sab 08:30–19:30 · Via dei Tigli 14 · Cura preventiva e clinica quotidiana</p>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Nota Clinica Dimostrativa</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo per il settore veterinario.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+  setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+  b.onclick=c;
+  p.onclick=e=>{if(e.target===p)c()};
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  const searchInput=document.getElementById("symptomSearch");
+  const resetBtn=document.getElementById("resetFilter");
+  const chips=document.querySelectorAll("#quickChips .chip");
+  const cards=document.querySelectorAll("#servicesList .service-card");
+  const emptyBox=document.getElementById("emptyServices");
+  const filterServices=()=>{
+    const q=searchInput.value.trim().toLowerCase();
+    let visibleCount=0;
+    cards.forEach(card=>{
+      const hay=(card.dataset.keywords+" "+card.innerText).toLowerCase();
+      const match=!q||hay.includes(q);
+      card.style.display=match?"":"none";
+      if(match)visibleCount++;
+    });
+    emptyBox.classList.toggle("visible",visibleCount===0);
+  };
+  searchInput.addEventListener("input",()=>{
+    chips.forEach(ch=>ch.classList.toggle("active",ch.dataset.term===""));
+    filterServices();
+  });
+  chips.forEach(chip=>{
+    chip.addEventListener("click",()=>{
+      chips.forEach(c=>c.classList.remove("active"));
+      chip.classList.add("active");
+      searchInput.value=chip.dataset.term;
+      filterServices();
+    });
+  });
+  resetBtn.addEventListener("click",()=>{
+    searchInput.value="";
+    chips.forEach(c=>c.classList.toggle("active",c.dataset.term===""));
+    filterServices();
+  });
+  const form=document.getElementById("reminderForm");
+  const output=document.getElementById("reminderOutput");
+  const buildPlan=(name,species,totalMonths)=>{
+    const cleanName=name.trim()||(species==="cane"?"il tuo cane":"il tuo gatto");
+    const isDog=species==="cane";
+    const ageLabel=totalMonths<12
+      ?`${totalMonths} ${totalMonths===1?"mese":"mesi"}`
+      :`${(totalMonths/12).toFixed(totalMonths%12===0?0:1).replace(".",",")} anni`;
+    const stage=totalMonths<12?"Cucciolo / Giovane":totalMonths<(isDog?84:96)?"Età Adulta":"Maturità / Senior";
+    const items=[];
+    if(totalMonths<4){
+      items.push({
+        title:"Ciclo vaccinale primario e microchip",
+        desc:isDog?"Vaccinazioni core (cimurro, epatite, parvovirosi), identificazione e controllo parassiti intestinali.":"Vaccinazioni core (panleucopenia, calicivirus, herpesvirus), microchip e test parassitari.",
+        when:"Ogni 3–4 settimane"
+      });
+      items.push({
+        title:"Socializzazione e visita di crescita",
+        desc:"Controllo peso, dentizione, alimentazione equilibrata e abituazione serena alle manipolazioni.",
+        when:"Entro 30 giorni"
+      });
+    }else if(totalMonths<12){
+      items.push({
+        title:"Richiamo vaccinale di completamento",
+        desc:"Verifica copertura immunitaria, aggiornamento scheda sanitaria e piano antiparassitario stagionale.",
+        when:"Entro 12 mesi"
+      });
+      items.push({
+        title:"Valutazione sviluppo e sterilizzazione",
+        desc:"Confronto su tempi di sterilizzazione, crescita scheletrica e prevenzione del sovrappeso.",
+        when:"Prossima visita"
+      });
+    }else if(totalMonths<(isDog?84:96)){
+      items.push({
+        title:"Visita clinica annuale e richiami",
+        desc:isDog?"Controllo generale, richiami vaccinali calibrati sul rischio e protezione contro zecche, pulci e filaria.":"Controllo generale, richiami vaccinali in base allo stile di vita e profilassi antiparassitaria.",
+        when:"Ogni 12 mesi"
+      });
+      items.push({
+        title:"Igiene orale e controllo peso",
+        desc:"Ispezione di gengive e tartaro, stima della massa corporea e gestione nutrizionale.",
+        when:"Ogni 6–12 mesi"
+      });
+    }else{
+      items.push({
+        title:"Check-up senior e esami ematici",
+        desc:"Controllo clinico semestrale, analisi del sangue, pressione e monitoraggio di reni, cuore e articolazioni.",
+        when:"Ogni 6 mesi"
+      });
+      items.push({
+        title:"Comfort articolare e prevenzione dolore",
+        desc:"Valutazione della mobilità quotidiana, adattamento degli spazi domestici e supporto mirato.",
+        when:"A ogni controllo"
+      });
+    }
+    items.push({
+      title:"Copertura antiparassitaria attiva",
+      desc:isDog?"Protezione continua contro ectoparassiti e vettori secondo clima e uscite all'aperto.":"Protezione costante anche per gatti che vivono in casa o con accesso a balconi e giardini.",
+      when:"Mensile / Stagionale"
+    });
+    output.innerHTML=`
+      <div class="reminder-header">
+        <div>
+          <h3>Piano per ${cleanName}</h3>
+          <p style="color:var(--muted);font-size:.88rem">${isDog?"Cane":"Gatto"} · Età indicata: ${ageLabel}</p>
+        </div>
+        <span class="age-badge">${stage}</span>
+      </div>
+      <div class="plan-list">
+        ${items.map(it=>`
+          <div class="plan-item">
+            <div>
+              <strong>${it.title}</strong>
+              <p>${it.desc}</p>
+            </div>
+            <span class="plan-when">${it.when}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  };
+  const handleReminderUpdate=()=>{
+    const name=document.getElementById("petName").value;
+    const species=document.getElementById("petSpecies").value;
+    const rawVal=Math.max(1,parseInt(document.getElementById("ageValue").value,10)||1);
+    const unit=document.getElementById("ageUnit").value;
+    const totalMonths=unit==="years"?rawVal*12:rawVal;
+    buildPlan(name,species,totalMonths);
+  };
+  form.addEventListener("submit",e=>{e.preventDefault();handleReminderUpdate()});
+  ["petName","petSpecies","ageValue","ageUnit"].forEach(id=>{
+    document.getElementById(id).addEventListener("change",handleReminderUpdate);
+  });
+  handleReminderUpdate();
+})();
+</script>
+</body>
+</html>

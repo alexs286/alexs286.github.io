@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251f">
+<meta name="description" content="Studio Valore - Strumenti di pianificazione patrimoniale e simulazione del capitale composto.">
+<title>Studio Valore — Pianificazione Patrimoniale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f6f3;
+--white:#fff;
+--navy:#10251f;
+--navy2:#193b31;
+--green:#17634a;
+--green2:#2b8964;
+--green-light:#e9f2ed;
+--ink:#172a23;
+--muted:#75817b;
+--border:#e1e7e2;
+--serif:'Newsreader',Georgia,serif;
+--sans:'DM Sans',sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.container{width:min(1200px,calc(100% - 48px));margin:auto}
+.section{padding:105px 0}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--green)}
+.section-title{font:500 clamp(34px,4vw,48px)/1.12 var(--serif);color:var(--navy);letter-spacing:-1px}
+.section-desc{color:var(--muted);max-width:570px;font-size:15px;margin-top:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 23px;border-radius:5px;font-weight:600;font-size:13px;transition:.3s var(--ease);border:1px solid transparent}
+.btn-dark{background:var(--navy);color:white}
+.btn-dark:hover{background:var(--green);transform:translateY(-2px)}
+.btn-light{border-color:rgba(255,255,255,.35);color:white}
+.btn-light:hover{background:white;color:var(--navy)}
+.btn-green{background:var(--green);color:white}
+.btn-green:hover{background:var(--navy);transform:translateY(-2px)}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(16,37,31,.97);backdrop-filter:blur(15px);color:white;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-symbol{width:37px;height:37px;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font:500 22px var(--serif);color:#c3d9cb}
+.logo-name{font:600 25px var(--serif);letter-spacing:-.5px}
+.logo-small{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#b5c5bd}
+.nav-links{display:flex;align-items:center;gap:31px}
+.nav-links a{font-size:12px;color:#d0d9d4;transition:.2s}
+.nav-links a:hover{color:white}
+.nav-cta{padding:11px 17px;border:1px solid rgba(255,255,255,.4);font-size:12px}
+.nav-cta:hover{background:white;color:var(--navy)}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{background:var(--navy);color:white;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid rgba(255,255,255,.07);border-radius:50%;right:-100px;top:-260px}
+.hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(255,255,255,.06);border-radius:50%;right:0;top:-165px}
+.hero-grid{min-height:600px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:60px;padding-top:70px;padding-bottom:75px;position:relative;z-index:1}
+.hero .eyebrow{color:#9bc9ac;margin-bottom:24px}
+.hero h1{font:500 clamp(46px,6vw,72px)/1.04 var(--serif);letter-spacing:-1.8px;max-width:700px}
+.hero h1 em{color:#a7cbb2;font-weight:400}
+.hero-text{font-size:15px;color:#c0cec7;max-width:510px;margin:25px 0 30px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:43px;display:flex;align-items:center;gap:12px;color:#9eafa5;font-size:11px;letter-spacing:.5px}
+.hero-note:before{content:"";width:30px;height:1px;background:#7eaa8e}
+.hero-visual{position:relative;min-height:400px;display:grid;place-items:center}
+.visual-card{width:100%;max-width:390px;background:#19382f;border:1px solid rgba(255,255,255,.13);padding:30px;position:relative;z-index:2;box-shadow:0 30px 80px rgba(0,0,0,.2)}
+.visual-top{display:flex;justify-content:space-between;color:#b5c8bd;font-size:11px;margin-bottom:30px}
+.visual-number{font:500 42px var(--serif);color:white}
+.visual-caption{font-size:11px;color:#a8bdb0;margin-top:5px}
+.visual-chart{width:100%;height:145px;margin-top:22px}
+.visual-chart svg{width:100%;height:100%;overflow:visible}
+.visual-bottom{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.13);padding-top:18px;margin-top:20px}
+.visual-bottom strong{display:block;font:500 20px var(--serif);color:white}
+.visual-bottom span{font-size:10px;color:#a8bdb0}
+.visual-decoration{position:absolute;width:280px;height:280px;border:1px solid rgba(165,204,177,.25);border-radius:50%;right:-20px;bottom:-15px}
+.trust-strip{background:white;border-bottom:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.trust-item{padding:25px 30px;border-right:1px solid var(--border);display:flex;align-items:center;gap:15px}
+.trust-item:last-child{border:0}
+.trust-icon{font:26px var(--serif);color:var(--green)}
+.trust-item strong{display:block;font-size:13px;color:var(--navy)}
+.trust-item span{font-size:11px;color:var(--muted)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.intro-visual{min-height:390px;background:var(--navy);padding:40px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.intro-visual:before{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(255,255,255,.16);border-radius:50%;top:-90px;right:-70px}
+.intro-visual:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;top:-45px;right:-25px}
+.intro-quote{position:relative;z-index:2;color:white}
+.intro-quote span{font:italic 68px var(--serif);color:#a7cbb2;line-height:1}
+.intro-quote p{font:400 29px/1.3 var(--serif);max-width:350px;margin:12px 0 24px}
+.intro-quote small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a8bdb0}
+.intro-content .section-title{margin:18px 0}
+.intro-content p{font-size:14px;color:var(--muted);margin-bottom:18px}
+.intro-list{list-style:none;margin:25px 0}
+.intro-list li{font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:12px}
+.intro-list li:before{content:"✓";color:var(--green);font-weight:bold}
+.simulator-section{background:#eaf0ec}
+.sim-heading{text-align:center;margin-bottom:45px}
+.sim-heading .section-desc{margin-left:auto;margin-right:auto}
+.sim-layout{display:grid;grid-template-columns:355px 1fr;gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--border);border-radius:8px;padding:25px;box-shadow:0 8px 30px rgba(16,37,31,.035)}
+.panel-heading{font:500 25px var(--serif);color:var(--navy)}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:4px;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.slider-group{margin-bottom:23px}
+.slider-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:11px}
+.slider-head label{font-size:12px;font-weight:600}
+.slider-val{font-size:12px;font-weight:700;color:var(--green);background:var(--green-light);padding:5px 9px;border-radius:3px;white-space:nowrap}
+input[type=range]{width:100%;height:5px;accent-color:var(--green);cursor:pointer}
+.range-bounds{display:flex;justify-content:space-between;font-size:10px;color:#89958f;margin-top:5px}
+.sim-hint{background:var(--green-light);padding:14px;font-size:11px;color:#47675a;line-height:1.7;margin-top:12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:20px}
+.kpi-box{background:#f6f8f6;padding:19px;border:1px solid #e8eee9;min-width:0}
+.kpi-name{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi-num{font:500 clamp(23px,2.6vw,33px)/1.2 var(--serif);color:var(--navy);margin-top:9px;overflow-wrap:anywhere}
+.kpi-num.accent{color:var(--green)}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.summary-table-wrap,.table-scroll{overflow-x:auto;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th{background:#f4f7f4;color:#74817a;font-size:10px;letter-spacing:.7px;text-transform:uppercase;text-align:left;padding:13px 15px;white-space:nowrap}
+td{font-size:12px;padding:13px 15px;border-top:1px solid var(--border);white-space:nowrap}
+.num-col{text-align:right}
+.gain-cell{color:var(--green);font-weight:700}
+.chart-panel{margin-top:20px}
+.chart-title{font:500 23px var(--serif);color:var(--navy)}
+.chart-subtitle{font-size:11px;color:var(--muted);margin-top:4px}
+.chart-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:11px;color:var(--muted)}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--green)}
+.legend-dot.second{background:#b4c9bb}
+.chart-canvas-wrap{height:260px;position:relative;margin-top:20px}
+#growthChart{width:100%;height:100%;display:block}
+.schedule-card{margin-top:22px}
+.schedule-head{margin-bottom:18px}
+.schedule-head .panel-sub{border:0;margin:4px 0 0;padding:0}
+.disclaimer{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.7}
+.method-section{background:white}
+.method-header{text-align:center;margin-bottom:55px}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.method-card{padding:30px 27px;border:1px solid var(--border);transition:.3s}
+.method-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(16,37,31,.07)}
+.method-number{font:500 35px var(--serif);color:#8eaf9b}
+.method-card h3{font:500 23px var(--serif);color:var(--navy);margin:17px 0 10px}
+.method-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.cta-section{background:var(--navy);color:white;padding:85px 0;position:relative;overflow:hidden}
+.cta-section:after{content:"";position:absolute;width:400px;height:400px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-100px;top:-180px}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px;position:relative;z-index:1}
+.cta-inner .eyebrow{color:#a4cbb0}
+.cta-inner h2{font:500 clamp(32px,4vw,46px)/1.15 var(--serif);margin-top:12px;max-width:650px}
+.cta-inner p{font-size:13px;color:#bdcbc3;margin-top:12px}
+footer{background:#0b1c17;color:white;padding:55px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;padding-bottom:45px}
+.footer-brand p{font-size:12px;color:#9eafa5;max-width:310px;margin-top:18px;line-height:1.8}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#b5cbbd;margin-bottom:18px}
+.footer-col a,.footer-col span{display:block;font-size:12px;color:#9eafa5;margin:10px 0;transition:.2s}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#80938a;font-size:10px}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(7,22,17,.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;transition:.4s;padding:20px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:510px;background:white;position:relative;transform:translateY(25px);transition:.4s;border-radius:8px;overflow:hidden}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--navy),var(--green2))}
+.dv-popup-close{position:absolute;right:15px;top:15px;width:35px;height:35px;border:1px solid var(--border);background:white;border-radius:50%;font-size:21px;color:var(--ink)}
+.dv-popup-content{text-align:center;padding:55px 35px 40px}
+.dv-popup-badge{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);background:var(--green-light);padding:8px 13px;display:inline-block;margin-bottom:20px}
+.dv-popup-title{font:500 40px var(--serif);color:var(--navy)}
+.dv-popup-text{font-size:14px;color:var(--muted);margin:15px 0;line-height:1.8}
+.dv-popup-note{font-size:11px;color:#89958f;line-height:1.7}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){
+.nav-links{gap:16px}
+.nav-links a{font-size:11px}
+.hero-grid{grid-template-columns:1fr 1fr;gap:25px}
+.sim-layout{grid-template-columns:1fr}
+.intro-grid{gap:35px}
+}
+@media(max-width:700px){
+.container{width:calc(100% - 36px)}
+.section{padding:75px 0}
+.nav-inner{height:70px}
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:20px 25px 28px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(255,255,255,.1)}
+.nav-links.open{display:flex}
+.nav-links a{padding:12px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-links .nav-cta{margin-top:15px;text-align:center;border:1px solid rgba(255,255,255,.3)}
+.hero-grid{grid-template-columns:1fr;padding-top:75px;padding-bottom:55px}
+.hero h1{font-size:52px}
+.hero-visual{min-height:330px}
+.visual-card{max-width:100%;padding:23px}
+.trust-grid{grid-template-columns:1fr}
+.trust-item{border-right:0;border-bottom:1px solid var(--border);padding:18px 5px}
+.intro-grid{grid-template-columns:1fr}
+.intro-visual{min-height:300px;order:2}
+.intro-content{order:1}
+.kpi-grid{grid-template-columns:1fr 1fr}
+.kpi-box{padding:14px}
+.kpi-num{font-size:24px}
+.method-grid{grid-template-columns:1fr}
+.cta-inner{flex-direction:column;align-items:flex-start}
+.footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+.footer-brand{grid-column:1/-1}
+.chart-canvas-wrap{height:220px}
+}
+@media(max-width:420px){
+.hero h1{font-size:43px}
+.kpi-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.footer-brand{grid-column:auto}
+.dv-popup-content{padding:50px 23px 30px}
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+ <div class="container nav-inner">
+  <a href="#home" class="logo">
+   <span class="logo-symbol">V</span>
+   <span><span class="logo-name">Studio Valore</span><span class="logo-small">Pianificazione patrimoniale</span></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#studio">Lo Studio</a>
+   <a href="#simulatore">Simulatore</a>
+   <a href="#metodo">Il Metodo</a>
+   <a href="#contatti" class="nav-cta">Richiedi informazioni ↗</a>
+  </nav>
+ </div>
+</header>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Strategia · Pianificazione · Patrimonio</div>
+   <h1>Il valore del tempo.<br><em>La forza delle scelte.</em></h1>
+   <p class="hero-text">
+    Comprendere le dinamiche della crescita patrimoniale è il primo passo per pianificare il futuro. Scopri come capitale, costanza e tempo possono interagire attraverso la capitalizzazione composta.
+   </p>
+   <div class="hero-actions">
+    <a href="#simulatore" class="btn btn-green">Esplora il simulatore ↗</a>
+    <a href="#studio" class="btn btn-light">Scopri Studio Valore</a>
+   </div>
+   <div class="hero-note">Uno strumento di analisi a scopo illustrativo</div>
+  </div>
+  <div class="hero-visual">
+   <div class="visual-card">
+    <div class="visual-top"><span>CAPITALIZZAZIONE COMPOSTA</span><span>01 / 03</span></div>
+    <div class="visual-number">Il tempo è una risorsa.</div>
+    <div class="visual-caption">Una prospettiva di lungo periodo sulla crescita del capitale.</div>
+    <div class="visual-chart">
+     <svg viewBox="0 0 400 145" preserveAspectRatio="none" aria-label="Illustrazione della crescita composta">
+      <defs>
+       <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#8ec3a0" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#8ec3a0" stop-opacity="0"/>
+       </linearGradient>
+      </defs>
+      <path d="M0 130 C70 126 100 117 150 110 S240 80 275 65 S340 25 400 8 L400 145 L0 145Z" fill="url(#chartFill)"/>
+      <path d="M0 130 C70 126 100 117 150 110 S240 80 275 65 S340 25 400 8" stroke="#9ac9a9" stroke-width="2.5" fill="none"/>
+      <path d="M0 140 L400 140" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+     </svg>
+    </div>
+    <div class="visual-bottom">
+     <div><strong>Tempo</strong><span>Orizzonte temporale</span></div>
+     <div><strong>Metodo</strong><span>Costanza e disciplina</span></div>
+    </div>
+   </div>
+   <div class="visual-decoration"></div>
+  </div>
+ </div>
+</section>
+<div class="trust-strip">
+ <div class="container trust-grid">
+  <div class="trust-item"><div class="trust-icon">01</div><div><strong>Analisi quantitativa</strong><span>Numeri e proiezioni comprensibili</span></div></div>
+  <div class="trust-item"><div class="trust-icon">02</div><div><strong>Visione di lungo periodo</strong><span>Il ruolo del tempo nella crescita</span></div></div>
+  <div class="trust-item"><div class="trust-icon">03</div><div><strong>Consapevolezza finanziaria</strong><span>Scenari e variabili a confronto</span></div></div>
+ </div>
+</div>
+<section class="section" id="studio">
+ <div class="container intro-grid">
+  <div class="intro-visual reveal">
+   <div class="intro-quote">
+    <span>“</span>
+    <p>Le decisioni di oggi contribuiscono a definire le possibilità di domani.</p>
+    <small>La prospettiva di Studio Valore</small>
+   </div>
+  </div>
+  <div class="intro-content reveal">
+   <div class="eyebrow">La nostra filosofia</div>
+   <h2 class="section-title">Dare valore alle decisioni finanziarie.</h2>
+   <p>La pianificazione patrimoniale parte dalla comprensione delle risorse disponibili, degli obiettivi e dell'orizzonte temporale.</p>
+   <p>Studio Valore nasce con l'obiettivo di rendere più accessibili concetti finanziari complessi attraverso strumenti di analisi chiari e intuitivi.</p>
+   <ul class="intro-list">
+    <li>Comprendere il rapporto tra capitale e rendimento.</li>
+    <li>Analizzare l'effetto dei versamenti periodici.</li>
+    <li>Valutare differenti orizzonti temporali.</li>
+    <li>Interpretare le dinamiche della capitalizzazione composta.</li>
+   </ul>
+   <a href="#simulatore" class="btn btn-dark">Prova il simulatore ↗</a>
+  </div>
+ </div>
+</section>
+<section class="section simulator-section" id="simulatore">
+ <div class="container">
+  <div class="sim-heading reveal">
+   <div class="eyebrow">Strumento interattivo</div>
+   <h2 class="section-title">Simulatore di crescita patrimoniale</h2>
+   <p class="section-desc">Modifica i parametri e osserva come capitale iniziale, versamenti periodici, rendimento e tempo influenzano il montante finale.</p>
+  </div>
+  <div class="sim-layout">
+   <div class="panel reveal">
+    <h3 class="panel-heading">Parametri di simulazione</h3>
+    <p class="panel-sub">Personalizza lo scenario ipotetico</p>
+    <div class="slider-group">
+     <div class="slider-head"><label for="initialCapital">Capitale iniziale</label><span class="slider-val" id="initialCapitalVal">€ 15.000</span></div>
+     <input type="range" id="initialCapital" min="0" max="200000" step="2500" value="15000">
+     <div class="range-bounds"><span>€ 0</span><span>€ 200.000</span></div>
+    </div>
+    <div class="slider-group">
+     <div class="slider-head"><label for="monthlyContribution">Versamento mensile (PAC)</label><span class="slider-val" id="monthlyContributionVal">€ 400</span></div>
+     <input type="range" id="monthlyContribution" min="0" max="3000" step="50" value="400">
+     <div class="range-bounds"><span>€ 0</span><span>€ 3.000</span></div>
+    </div>
+    <div class="slider-group">
+     <div class="slider-head"><label for="annualRate">Rendimento annuo lordo</label><span class="slider-val" id="annualRateVal">6,0%</span></div>
+     <input type="range" id="annualRate" min="0" max="14" step="0.5" value="6">
+     <div class="range-bounds"><span>0,0%</span><span>14,0%</span></div>
+    </div>
+    <div class="slider-group">
+     <div class="slider-head"><label for="yearsHorizon">Orizzonte temporale</label><span class="slider-val" id="yearsHorizonVal">15 anni</span></div>
+     <input type="range" id="yearsHorizon" min="1" max="40" step="1" value="15">
+     <div class="range-bounds"><span>1 anno</span><span>40 anni</span></div>
+    </div>
+    <div class="sim-hint">
+     <strong>Nota metodologica</strong><br>
+     Il calcolo ipotizza un rendimento costante, capitalizzato mensilmente, con versamenti effettuati all'inizio di ciascun mese.
+    </div>
+   </div>
+   <div>
+    <div class="kpi-grid reveal">
+     <div class="kpi-box">
+      <div class="kpi-name">Montante finale stimato</div>
+      <div class="kpi-num accent" id="kpiFinal">€ 0</div>
+      <div class="kpi-sub" id="kpiFinalSub">Dopo 15 anni</div>
+     </div>
+     <div class="kpi-box">
+      <div class="kpi-name">Capitale versato totale</div>
+      <div class="kpi-num" id="kpiInvested">€ 0</div>
+      <div class="kpi-sub" id="kpiInvestedSub">Iniziale + quote mensili</div>
+     </div>
+     <div class="kpi-box">
+      <div class="kpi-name">Interessi composti maturati</div>
+      <div class="kpi-num accent" id="kpiInterest">€ 0</div>
+      <div class="kpi-sub" id="kpiGainPct">Incremento sul versato: +0,0%</div>
+     </div>
+     <div class="kpi-box">
+      <div class="kpi-name">Rendita mensile teorica (4%)</div>
+      <div class="kpi-num" id="kpiMonthlyIncome">€ 0</div>
+      <div class="kpi-sub">Prelievo annuo teorico del 4% / 12</div>
+     </div>
+    </div>
+    <div class="panel reveal">
+     <h3 class="chart-title">Composizione del montante</h3>
+     <p class="chart-subtitle">Ripartizione tra capitale investito e interessi maturati</p>
+     <div class="chart-canvas-wrap" style="height:115px;margin-top:15px">
+      <div style="height:12px;border-radius:20px;background:#e6ece7;overflow:hidden;display:flex;margin-top:30px">
+       <div id="investedBar" style="width:0;background:#b4c9bb;transition:width .4s"></div>
+       <div id="interestBar" style="width:0;background:#17634a;transition:width .4s"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:15px;font-size:11px">
+       <span><i class="legend-dot second"></i>Capitale versato</span>
+       <strong id="investedShare">—</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:9px;gap:15px;font-size:11px">
+       <span><i class="legend-dot"></i>Interessi maturati</span>
+       <strong id="interestShareText">—</strong>
+      </div>
+     </div>
+     <div class="summary-table-wrap">
+      <table>
+       <thead><tr><th>Voce patrimoniale</th><th class="num-col">Valore</th><th class="num-col">Incidenza</th></tr></thead>
+       <tbody id="breakdownTbody"></tbody>
+      </table>
+     </div>
+    </div>
+    <div class="panel chart-panel reveal">
+     <h3 class="chart-title">Evoluzione del capitale</h3>
+     <p class="chart-subtitle">Confronto tra capitale versato e montante complessivo nel tempo</p>
+     <div class="chart-legend">
+      <span><i class="legend-dot"></i>Montante complessivo</span>
+      <span><i class="legend-dot second"></i>Capitale versato</span>
+     </div>
+     <div class="chart-canvas-wrap"><canvas id="growthChart"></canvas></div>
+    </div>
+   </div>
+  </div>
+  <div class="panel schedule-card reveal">
+   <div class="schedule-head">
+    <h3 class="panel-heading">Proiezione annuale dettagliata</h3>
+    <p class="panel-sub">Evoluzione anno per anno di versamenti, interessi e controvalore</p>
+   </div>
+   <div class="table-scroll">
+    <table>
+     <thead>
+      <tr>
+       <th>Anno</th>
+       <th class="num-col">Versamento annuo</th>
+       <th class="num-col">Capitale versato</th>
+       <th class="num-col">Interessi cumulati</th>
+       <th class="num-col">Montante fine anno</th>
+      </tr>
+     </thead>
+     <tbody id="scheduleTbody"></tbody>
+    </table>
+   </div>
+   <p class="disclaimer">Nota: simulazione puramente illustrativa a rendimento costante. I risultati non considerano fiscalità, costi, inflazione, volatilità o eventuali perdite. Non costituisce consulenza personalizzata né garanzia di risultati futuri.</p>
+  </div>
+ </div>
+</section>
+<section class="section method-section" id="metodo">
+ <div class="container">
+  <div class="method-header reveal">
+   <div class="eyebrow">Comprendere per pianificare</div>
+   <h2 class="section-title">Tre elementi, una prospettiva.</h2>
+   <p class="section-desc" style="margin-left:auto;margin-right:auto">La capitalizzazione composta permette di comprendere come diverse variabili interagiscono nella costruzione di un capitale nel tempo.</p>
+  </div>
+  <div class="method-grid">
+   <article class="method-card reveal">
+    <div class="method-number">01</div>
+    <h3>Il capitale</h3>
+    <p>La somma iniziale rappresenta il punto di partenza. La sua dimensione influenza il capitale sul quale maturano i rendimenti nel corso del tempo.</p>
+   </article>
+   <article class="method-card reveal">
+    <div class="method-number">02</div>
+    <h3>La costanza</h3>
+    <p>I versamenti periodici permettono di alimentare progressivamente il capitale, contribuendo alla crescita del montante nel lungo periodo.</p>
+   </article>
+   <article class="method-card reveal">
+    <div class="method-number">03</div>
+    <h3>Il tempo</h3>
+    <p>La capitalizzazione composta considera anche gli interessi precedentemente maturati, creando una dinamica di crescita cumulativa.</p>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="cta-section" id="contatti">
+ <div class="container cta-inner">
+  <div>
+   <div class="eyebrow">Studio Valore</div>
+   <h2>Ogni progetto patrimoniale inizia da una maggiore consapevolezza.</h2>
+   <p>Utilizza il simulatore per esplorare scenari ipotetici e approfondire le dinamiche della crescita composta.</p>
+  </div>
+  <a href="#simulatore" class="btn btn-light">Torna al simulatore ↗</a>
+ </div>
+</section>
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="#home" class="logo">
+     <span class="logo-symbol">V</span>
+     <span><span class="logo-name">Studio Valore</span><span class="logo-small">Pianificazione patrimoniale</span></span>
+    </a>
+    <p>Uno spazio dedicato alla comprensione delle dinamiche finanziarie, alla pianificazione e all'analisi quantitativa del patrimonio.</p>
+   </div>
+   <div class="footer-col">
+    <h4>Navigazione</h4>
+    <a href="#home">Home</a>
+    <a href="#studio">Lo Studio</a>
+    <a href="#simulatore">Simulatore</a>
+    <a href="#metodo">Il Metodo</a>
+   </div>
+   <div class="footer-col">
+    <h4>Informazioni</h4>
+    <a href="#contatti">Contatti</a>
+    <span>Note informative</span>
+    <span>Disclaimer</span>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="currentYear"></span> Studio Valore. Tutti i diritti riservati.</span>
+   <span>Contenuti e simulazioni a scopo esclusivamente illustrativo.</span>
+  </div>
+ </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+ <div class="dv-popup">
+  <div class="dv-popup-bar"></div>
+  <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">×</button>
+  <div class="dv-popup-content">
+   <div class="dv-popup-badge">Informazione tecnica</div>
+   <h2 class="dv-popup-title" id="popupTitle">Avviso</h2>
+   <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+   <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const inputs={
+ initial:$("initialCapital"),
+ monthly:$("monthlyContribution"),
+ rate:$("annualRate"),
+ years:$("yearsHorizon")
+};
+const labels={
+ initial:$("initialCapitalVal"),
+ monthly:$("monthlyContributionVal"),
+ rate:$("annualRateVal"),
+ years:$("yearsHorizonVal")
+};
+const out={
+ final:$("kpiFinal"),
+ finalSub:$("kpiFinalSub"),
+ invested:$("kpiInvested"),
+ investedSub:$("kpiInvestedSub"),
+ interest:$("kpiInterest"),
+ gainPct:$("kpiGainPct"),
+ monthlyIncome:$("kpiMonthlyIncome"),
+ breakdown:$("breakdownTbody"),
+ schedule:$("scheduleTbody")
+};
+const fmtCurrency=v=>"€ "+Math.round(v).toLocaleString("it-IT");
+const fmtPct=v=>v.toFixed(1).replace(".",",")+"%";
+let chartData=[];
+function simulate(){
+ const p0=Number(inputs.initial.value)||0;
+ const pmt=Number(inputs.monthly.value)||0;
+ const annualRate=(Number(inputs.rate.value)||0)/100;
+ const years=Number(inputs.years.value)||1;
+ const monthlyRate=annualRate/12;
+ labels.initial.textContent=fmtCurrency(p0);
+ labels.monthly.textContent=fmtCurrency(pmt);
+ labels.rate.textContent=fmtPct(annualRate*100);
+ labels.years.textContent=years+(years===1?" anno":" anni");
+ let balance=p0;
+ let invested=p0;
+ const rows=[];
+ chartData=[{year:0,invested:p0,balance:p0}];
+ for(let y=1;y<=years;y++){
+  for(let m=1;m<=12;m++){
+   balance=(balance+pmt)*(1+monthlyRate);
+   invested+=pmt;
+  }
+  rows.push({
+   year:y,
+   contribution:pmt*12,
+   invested:invested,
+   interest:balance-invested,
+   balance:balance
+  });
+  chartData.push({year:y,invested:invested,balance:balance});
+ }
+ const finalBalance=balance;
+ const totalInvested=invested;
+ const totalInterest=Math.max(0,finalBalance-totalInvested);
+ const gain=totalInvested>0?totalInterest/totalInvested*100:0;
+ const interestShare=finalBalance>0?totalInterest/finalBalance*100:0;
+ const investedShare=finalBalance>0?totalInvested/finalBalance*100:0;
+ out.final.textContent=fmtCurrency(finalBalance);
+ out.finalSub.textContent=`Orizzonte ${years} ${years===1?"anno":"anni"} · tasso ${fmtPct(annualRate*100)}`;
+ out.invested.textContent=fmtCurrency(totalInvested);
+ out.investedSub.textContent=`Iniziale ${fmtCurrency(p0)} + PAC ${fmtCurrency(pmt*12*years)}`;
+ out.interest.textContent=fmtCurrency(totalInterest);
+ out.gainPct.textContent=`Rendimento sul versato: +${fmtPct(gain)}`;
+ out.monthlyIncome.textContent=fmtCurrency(finalBalance*.04/12);
+ $("investedBar").style.width=investedShare+"%";
+ $("interestBar").style.width=interestShare+"%";
+ $("investedShare").textContent=fmtPct(investedShare);
+ $("interestShareText").textContent=fmtPct(interestShare);
+ const pmtTotal=pmt*12*years;
+ const shareInit=finalBalance>0?p0/finalBalance*100:0;
+ const sharePmt=finalBalance>0?pmtTotal/finalBalance*100:0;
+ out.breakdown.innerHTML=`
+ <tr><td>Capitale iniziale</td><td class="num-col">${fmtCurrency(p0)}</td><td class="num-col">${fmtPct(shareInit)}</td></tr>
+ <tr><td>Versamenti periodici (${years*12} mesi)</td><td class="num-col">${fmtCurrency(pmtTotal)}</td><td class="num-col">${fmtPct(sharePmt)}</td></tr>
+ <tr><td>Interessi composti maturati</td><td class="num-col gain-cell">${fmtCurrency(totalInterest)}</td><td class="num-col gain-cell">${fmtPct(interestShare)}</td></tr>
+ `;
+ out.schedule.innerHTML=rows.map(r=>`
+ <tr>
+ <td>Anno ${r.year}</td>
+ <td class="num-col">${fmtCurrency(r.contribution)}</td>
+ <td class="num-col">${fmtCurrency(r.invested)}</td>
+ <td class="num-col gain-cell">${fmtCurrency(r.interest)}</td>
+ <td class="num-col"><strong>${fmtCurrency(r.balance)}</strong></td>
+ </tr>`).join("");
+ drawChart();
+}
+function drawChart(){
+ const canvas=$("growthChart");
+ const ctx=canvas.getContext("2d");
+ const rect=canvas.getBoundingClientRect();
+ const width=rect.width;
+ const height=rect.height;
+ if(!width||!height)return;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+ ctx.scale(dpr,dpr);
+ const pad={top:15,right:15,bottom:32,left:65};
+ const w=width-pad.left-pad.right;
+ const h=height-pad.top-pad.bottom;
+ const maxValue=Math.max(1,...chartData.map(d=>d.balance))*1.12;
+ const x=i=>pad.left+(i/(chartData.length-1||1))*w;
+ const y=v=>pad.top+h-(v/maxValue)*h;
+ ctx.clearRect(0,0,width,height);
+ ctx.font="10px DM Sans";
+ ctx.textAlign="right";
+ ctx.textBaseline="middle";
+ for(let i=0;i<=4;i++){
+  const value=maxValue*i/4;
+  const yy=y(value);
+  ctx.strokeStyle="#e9eeea";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(pad.left,yy);
+  ctx.lineTo(width-pad.right,yy);
+  ctx.stroke();
+  ctx.fillStyle="#89958f";
+  ctx.fillText(value>=1000000?(value/1000000).toFixed(1)+"M":Math.round(value/1000)+"k",pad.left-10,yy);
+ }
+ ctx.textAlign="center";
+ const ticks=Math.min(5,chartData.length-1);
+ for(let i=0;i<=ticks;i++){
+  const index=Math.round(i*(chartData.length-1)/ticks);
+  ctx.fillStyle="#89958f";
+  ctx.fillText("Anno "+chartData[index].year,x(index),height-12);
+ }
+ function drawLine(key,color,lineWidth){
+  ctx.beginPath();
+  chartData.forEach((d,i)=>{
+   if(i===0)ctx.moveTo(x(i),y(d[key]));
+   else ctx.lineTo(x(i),y(d[key]));
+  });
+  ctx.strokeStyle=color;
+  ctx.lineWidth=lineWidth;
+  ctx.lineJoin="round";
+  ctx.lineCap="round";
+  ctx.stroke();
+ }
+ ctx.beginPath();
+ chartData.forEach((d,i)=>{
+  if(i===0)ctx.moveTo(x(i),y(d.balance));
+  else ctx.lineTo(x(i),y(d.balance));
+ });
+ ctx.lineTo(x(chartData.length-1),pad.top+h);
+ ctx.lineTo(x(0),pad.top+h);
+ ctx.closePath();
+ const gradient=ctx.createLinearGradient(0,pad.top,0,pad.top+h);
+ gradient.addColorStop(0,"rgba(23,99,74,.18)");
+ gradient.addColorStop(1,"rgba(23,99,74,0)");
+ ctx.fillStyle=gradient;
+ ctx.fill();
+ drawLine("invested","#b4c9bb",2.5);
+ drawLine("balance","#17634a",3);
+ const last=chartData[chartData.length-1];
+ ctx.beginPath();
+ ctx.arc(x(chartData.length-1),y(last.balance),4,0,Math.PI*2);
+ ctx.fillStyle="#17634a";
+ ctx.fill();
+}
+Object.values(inputs).forEach(el=>{
+ el.addEventListener("input",simulate);
+});
+window.addEventListener("resize",drawChart);
+$("currentYear").textContent=new Date().getFullYear();
+const menuToggle=$("menuToggle");
+const navLinks=$("navLinks");
+menuToggle.addEventListener("click",()=>{
+ const open=navLinks.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.textContent=open?"×":"☰";
+});
+navLinks.querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.textContent="☰";
+ });
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const popup=$("dvPopup");
+const closeButton=$("dvPopupClose");
+function closePopup(){
+ popup.classList.remove("active");
+ document.body.style.overflow="";
+}
+closeButton.addEventListener("click",closePopup);
+popup.addEventListener("click",e=>{
+ if(e.target===popup)closePopup();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closePopup();
+});
+simulate();
+setTimeout(()=>{
+ popup.classList.add("active");
+ document.body.style.overflow="hidden";
+},1800);
+})();
+</script>
+</body>
+</html>

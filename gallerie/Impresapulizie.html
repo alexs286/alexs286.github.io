@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Igienica Nord — Pulizie Civili e Aziendali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8f7;
+  --surface:#ffffff;
+  --surface-alt:#e7f0ed;
+  --ink:#0d2626;
+  --ink-muted:#476463;
+  --accent:#0b7a6e;
+  --accent-strong:#06574e;
+  --accent-soft:rgba(11,122,110,.11);
+  --border:#c9dbd6;
+  --shadow:0 14px 36px rgba(13,38,38,.08);
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --font-display:'Fraunces',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --scroll-p:0;
+}
+[data-theme="dark"]{
+  --bg:#091414;
+  --surface:#0f1f1f;
+  --surface-alt:#152b2a;
+  --ink:#ebf5f3;
+  --ink-muted:#94b2b0;
+  --accent:#2ec4b6;
+  --accent-strong:#62dfd3;
+  --accent-soft:rgba(46,196,182,.14);
+  --border:#223e3d;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:clip;
+  transition:background-color .35s ease,color .35s ease;
+}
+.scroll-rail{position:fixed;top:0;left:0;right:0;height:3px;z-index:1200;background:transparent;pointer-events:none}
+.scroll-rail span{display:block;height:100%;width:calc(var(--scroll-p)*100%);background:linear-gradient(90deg,var(--accent),var(--accent-strong));transition:width .08s linear}
+.shell{max-width:1220px;margin:0 auto;padding:0 24px}
+.top-dock{
+  position:sticky;top:14px;z-index:900;margin:14px auto 0;max-width:1220px;padding:0 24px;
+}
+.dock-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 14px 10px 20px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 84%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand-mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;transform:rotate(calc(var(--scroll-p)*24deg));transition:transform .12s linear;
+}
+.nav-cluster{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-cluster a{
+  text-decoration:none;color:var(--ink-muted);font-size:13px;font-weight:600;
+  padding:7px 13px;border-radius:999px;transition:.25s ease;
+}
+.nav-cluster a:hover,.nav-cluster a.active{background:var(--accent-soft);color:var(--accent)}
+.dock-actions{display:flex;align-items:center;gap:8px}
+.theme-toggle{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface-alt);color:var(--ink);display:grid;place-items:center;
+  cursor:pointer;transition:.28s ease;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05)}
+.cta-pill{
+  text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:13px;
+  padding:10px 16px;border-radius:999px;border:none;cursor:pointer;transition:.25s ease;
+}
+[data-theme="dark"] .cta-pill{color:#061413}
+.cta-pill:hover{background:var(--accent-strong);transform:translateY(-1px)}
+.hero{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;
+  padding:52px 0 42px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;
+}
+h1{
+  font-family:var(--font-display);font-weight:600;line-height:1.08;
+  font-size:clamp(36px,5.2vw,60px);letter-spacing:-.02em;margin-bottom:18px;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-copy{font-size:16px;color:var(--ink-muted);max-width:56ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+.ghost-btn{
+  text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;
+  padding:11px 18px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);transition:.25s ease;
+}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.metric-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.metric-box strong{display:block;font-size:21px;font-weight:700;color:var(--accent)}
+.metric-box span{font-size:12px;color:var(--ink-muted)}
+.hero-visual{position:relative;min-height:430px;display:grid;grid-template-rows:1fr auto;gap:14px}
+.hero-frame{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);
+  box-shadow:var(--shadow);min-height:330px;background:var(--surface-alt);
+}
+.hero-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(calc(1.06 - var(--scroll-p)*.06)) translateY(calc(var(--scroll-p)*-18px));
+  transition:transform .12s linear;
+}
+.float-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transform:translateY(calc(var(--scroll-p)*-22px));transition:transform .12s linear;
+}
+.float-card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:700}
+.float-card strong{font-size:14px}
+.section-block{padding:56px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.section-head h2{font-family:var(--font-display);font-size:clamp(28px,3.6vw,42px);line-height:1.14;font-weight:600}
+.section-head p{max-width:48ch;color:var(--ink-muted);font-size:15px}
+.sector-tabs{display:inline-flex;background:var(--surface-alt);padding:5px;border-radius:999px;border:1px solid var(--border);margin-bottom:22px}
+.sector-tab{
+  border:none;background:transparent;color:var(--ink-muted);font-family:var(--font-body);
+  font-weight:600;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.25s ease;
+}
+.sector-tab.active{background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.split-sectors{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sector-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease;
+}
+.sector-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.sector-media{height:175px;border-radius:var(--radius-md);overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
+.sector-media img{width:100%;height:100%;object-fit:cover;display:block}
+.sector-card h3{font-size:20px;margin-bottom:8px}
+.sector-card>p{color:var(--ink-muted);font-size:14px;margin-bottom:16px}
+.checklist-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.checklist-table th,.checklist-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+.checklist-table th{background:var(--surface-alt);font-weight:700;color:var(--ink)}
+.checklist-table tr:last-child td{border-bottom:none}
+.badge-freq{
+  display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:var(--accent-soft);color:var(--accent);
+}
+.quote-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.calc-panel,.summary-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:26px;box-shadow:var(--shadow);
+}
+fieldset.group-box{
+  border:1px solid var(--border);border-radius:var(--radius-md);padding:18px;
+  margin-bottom:18px;background:var(--bg);
+}
+fieldset.group-box legend{
+  padding:0 10px;font-weight:700;font-size:13.5px;color:var(--accent);
+}
+.range-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:10px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.mq-readout{
+  font-weight:700;font-size:15px;padding:6px 12px;border-radius:var(--radius-sm);
+  background:var(--surface);border:1px solid var(--border);min-width:92px;text-align:center;
+}
+.freq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.freq-option{position:relative}
+.freq-option input{position:absolute;opacity:0;pointer-events:none}
+.freq-option label{
+  display:block;text-align:center;padding:12px 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;
+  cursor:pointer;transition:.22s ease;
+}
+.freq-option input:checked+label{
+  border-color:var(--accent);background:var(--accent-soft);color:var(--accent);
+}
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.check-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--surface);font-size:13px;cursor:pointer;transition:.2s ease;
+}
+.check-item:hover{border-color:var(--accent)}
+.check-item input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.check-left{display:flex;align-items:center;gap:9px;font-weight:500}
+.check-rate{font-size:12px;color:var(--ink-muted);font-weight:600}
+.summary-panel{position:sticky;top:92px}
+.summary-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:16px}
+.price-big{font-family:var(--font-display);font-size:38px;font-weight:600;color:var(--accent)}
+.summary-lines{list-style:none;display:grid;gap:9px;margin-bottom:18px;font-size:13.5px}
+.summary-lines li{display:flex;justify-content:space-between;gap:12px;color:var(--ink-muted)}
+.summary-lines strong{color:var(--ink)}
+.disclaimer-note{font-size:12px;color:var(--ink-muted);background:var(--surface-alt);padding:12px 14px;border-radius:var(--radius-sm)}
+.inspection-form{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:28px;box-shadow:var(--shadow);
+}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.form-status{margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+footer{
+  margin-top:48px;padding:28px 0 42px;border-top:1px solid var(--border);
+  color:var(--ink-muted);font-size:13px;
+}
+.footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+@media(max-width:960px){
+  .hero,.split-sectors,.quote-layout{grid-template-columns:1fr}
+  .summary-panel{position:static}
+}
+@media(max-width:680px){
+  .nav-cluster{display:none}
+  .form-grid,.check-grid,.hero-metrics{grid-template-columns:1fr}
+  .freq-grid{grid-template-columns:1fr}
+}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(9,20,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-strong))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s;font-family:var(--font-body)}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(32px,5vw,44px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--ink-muted);margin-bottom:18px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--ink-muted);opacity:.8}
+@media(max-width:600px){.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="scroll-rail"><span id="scrollBar"></span></div>
+<header class="top-dock">
+  <div class="dock-bar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 4.8L19 9.7l-5.1 1.9L12 16.4l-1.9-4.8L5 9.7l5.1-1.9L12 3z"/>
+          <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+        </svg>
+      </span>
+      <span>Igienica Nord</span>
+    </a>
+    <nav class="nav-cluster" aria-label="Navigazione principale">
+      <a href="#ambienti" class="active">Ambienti</a>
+      <a href="#preventivo">Preventivo</a>
+      <a href="#sopralluogo">Sopralluogo</a>
+    </nav>
+    <div class="dock-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro">
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+      <a class="cta-pill" href="#preventivo">Calcola Ora</a>
+    </div>
+  </div>
+</header>
+<main id="top" class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Sanificazione Certificata · Civile &amp; Business</div>
+      <h1>Superfici <em>impeccabili</em>, protocolli misurabili.</h1>
+      <p class="hero-copy">
+        Interventi programmati e straordinari per appartamenti, ville, uffici direzionali e spazi operativi.
+        Detergenti a basso impatto ambientale, squadre dedicate e preventivo trasparente al metro quadro.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-pill" href="#preventivo">Configura il Preventivo</a>
+        <a class="ghost-btn" href="#sopralluogo">Richiedi Sopralluogo Gratuito</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <strong>24–48h</strong>
+          <span>Attivazione turno</span>
+        </div>
+        <div class="metric-box">
+          <strong>100%</strong>
+          <span>Prodotti Ecolabel</span>
+        </div>
+        <div class="metric-box">
+          <strong>38+</strong>
+          <span>Voci in checklist</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=80" alt="Operatore professionale durante la pulizia e sanificazione di superfici interne">
+      </div>
+      <div class="float-card">
+        <div>
+          <small>Turno Attivo</small>
+          <strong>Fascia serale e weekend senza intralci</strong>
+        </div>
+        <span class="badge-freq">ISO 9001</span>
+      </div>
+    </div>
+  </section>
+  <section id="ambienti" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <h2>Divisioni Civili e Aziendali</h2>
+        <p>Piani di intervento distinti con griglie di controllo dedicate a spazi abitativi e sedi operative.</p>
+      </div>
+      <div class="sector-tabs" role="tablist" aria-label="Filtro divisione">
+        <button type="button" class="sector-tab active" data-filter="all">Entrambe</button>
+        <button type="button" class="sector-tab" data-filter="civile">Civile</button>
+        <button type="button" class="sector-tab" data-filter="aziendale">Aziendale</button>
+      </div>
+    </div>
+    <div class="split-sectors">
+      <section class="sector-card" data-sector="civile" aria-label="Servizi Civili">
+        <div class="sector-media">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Interno residenziale luminoso e ordinato dopo intervento di pulizia">
+        </div>
+        <h3>Settore Civile e Residenziale</h3>
+        <p>Cura di appartamenti, case indipendenti, post-ristrutturazione e cambio inquilini con attenzione ai materiali pregiati.</p>
+        <table class="checklist-table" aria-label="Checklist servizi civili">
+          <thead>
+            <tr>
+              <th>Area / Attività</th>
+              <th>Cadenza</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cucine, piani cottura, cappe e superfici a contatto</td>
+              <td><span class="badge-freq">Settimanale / Una tantum</span></td>
+            </tr>
+            <tr>
+              <td>Bagni, sanitari, rubinetterie e disincrostazione</td>
+              <td><span class="badge-freq">Settimanale / Quindicinale</span></td>
+            </tr>
+            <tr>
+              <td>Lavaggio pavimenti in parquet, gres, marmo e cotto</td>
+              <td><span class="badge-freq">Su misura</span></td>
+            </tr>
+            <tr>
+              <td>Rifinitura fine cantiere, infissi e vetri interni</td>
+              <td><span class="badge-freq">Una tantum</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="sector-card" data-sector="aziendale" aria-label="Servizi Aziendali">
+        <div class="sector-media">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Ufficio moderno e sale riunioni igienizzate">
+        </div>
+        <h3>Settore Aziendale e Commerciale</h3>
+        <p>Manutenzione igienica continua per uffici, studi professionali, showroom, cliniche e aree comuni ad alta affluenza.</p>
+        <table class="checklist-table" aria-label="Checklist servizi aziendali">
+          <thead>
+            <tr>
+              <th>Area / Attività</th>
+              <th>Cadenza</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Postazioni lavoro, scrivanie, tastiere e sale riunioni</td>
+              <td><span class="badge-freq">Settimanale / Quindicinale</span></td>
+            </tr>
+            <tr>
+              <td>Servizi igienici comuni, dispenser e rifornimento carta</td>
+              <td><span class="badge-freq">Settimanale</span></td>
+            </tr>
+            <tr>
+              <td>Zone break, macchine caffè e superfici ad alto contatto</td>
+              <td><span class="badge-freq">Settimanale / Quindicinale</span></td>
+            </tr>
+            <tr>
+              <td>Trattamento moquette, vetrate e sanificazione periodica</td>
+              <td><span class="badge-freq">Una tantum</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+  <section id="preventivo" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <h2>Calcolatore Indicativo al Metro Quadro</h2>
+        <p>Seleziona metratura, frequenza e ambienti per ottenere una stima immediata prima del sopralluogo.</p>
+      </div>
+    </div>
+    <div class="quote-layout">
+      <div class="calc-panel">
+        <fieldset class="group-box">
+          <legend>1. Superficie indicativa (m²)</legend>
+          <div class="range-row">
+            <input type="range" id="mqRange" min="25" max="800" step="5" value="120" aria-label="Metri quadri">
+            <span class="mq-readout" id="mqDisplay">120 m²</span>
+          </div>
+          <small style="color:var(--ink-muted)">Tariffa base graduata in base alla metratura e alla frequenza scelta.</small>
+        </fieldset>
+        <fieldset class="group-box">
+          <legend>2. Frequenza di intervento</legend>
+          <div class="freq-grid">
+            <div class="freq-option">
+              <input type="radio" name="freq" id="freqOnce" value="once">
+              <label for="freqOnce">Una tantum</label>
+            </div>
+            <div class="freq-option">
+              <input type="radio" name="freq" id="freqWeekly" value="weekly" checked>
+              <label for="freqWeekly">Settimanale</label>
+            </div>
+            <div class="freq-option">
+              <input type="radio" name="freq" id="freqBiweekly" value="biweekly">
+              <label for="freqBiweekly">Quindicinale</label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="group-box" style="margin-bottom:0">
+          <legend>3. Ambienti e servizi inclusi</legend>
+          <div class="check-grid">
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="1.40" value="Pavimenti e superfici" checked> Pavimenti e superfici</span>
+              <span class="check-rate">+1,40 €/m²</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="0.95" value="Bagni e sanitari" checked> Bagni e sanitari</span>
+              <span class="check-rate">+0,95 €/m²</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="0.85" value="Cucina / Zona break"> Cucina / Zona break</span>
+              <span class="check-rate">+0,85 €/m²</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="1.15" value="Vetri e infissi interni"> Vetri e infissi interni</span>
+              <span class="check-rate">+1,15 €/m²</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="0.75" value="Sanificazione superfici"> Sanificazione superfici</span>
+              <span class="check-rate">+0,75 €/m²</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" class="srv-check" data-rate="1.60" value="Dettaglio fine cantiere"> Dettaglio fine cantiere</span>
+              <span class="check-rate">+1,60 €/m²</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="summary-panel" aria-label="Riepilogo preventivo">
+        <div class="summary-top">
+          <div>
+            <small style="display:block;color:var(--ink-muted);font-weight:600" id="summaryMode">Stima per singolo intervento</small>
+            <span style="font-size:13px;color:var(--accent);font-weight:700" id="summaryFreqLabel">Frequenza: Settimanale</span>
+          </div>
+          <div class="price-big" id="totalEstimate">€ 282</div>
+        </div>
+        <ul class="summary-lines">
+          <li><span>Superficie impostata</span><strong id="sumMq">120 m²</strong></li>
+          <li><span>Tariffa unitaria combinata</span><strong id="sumRate">2,35 €/m²</strong></li>
+          <li><span>Moltiplicatore frequenza</span><strong id="sumMult">1,00×</strong></li>
+          <li><span>Stima mensile orientativa</span><strong id="sumMonthly">€ 1.128 / mese</strong></li>
+        </ul>
+        <div class="disclaimer-note">
+          Valore puramente indicativo calcolato su metri quadri × tariffe ambiente × frequenza. L'importo definitivo viene confermato dopo sopralluogo gratuito.
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="sopralluogo" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <h2>Richiesta Sopralluogo Gratuito</h2>
+        <p>Compila i dati essenziali: ti ricontattiamo entro 24 ore lavorative per fissare il sopralluogo.</p>
+      </div>
+    </div>
+    <form class="inspection-form" id="inspectionForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">Nome e Cognome / Ragione Sociale</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Es. Studio Valeri Srl" required>
+        </div>
+        <div class="field">
+          <label for="contactInfo">Telefono o Email</label>
+          <input type="text" id="contactInfo" name="contactInfo" placeholder="nome@azienda.it / +39 02 000000" required>
+        </div>
+        <div class="field">
+          <label for="contextType">Tipologia ambiente</label>
+          <select id="contextType" name="contextType">
+            <option value="Civile - Appartamento / Villa">Civile — Appartamento / Villa</option>
+            <option value="Civile - Post ristrutturazione">Civile — Post ristrutturazione</option>
+            <option value="Aziendale - Uffici e Studi">Aziendale — Uffici e Studi</option>
+            <option value="Aziendale - Negozio / Showroom">Aziendale — Negozio / Showroom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="preferredSlot">Fascia preferita sopralluogo</label>
+          <select id="preferredSlot" name="preferredSlot">
+            <option value="Mattina (08:30 - 12:30)">Mattina (08:30 – 12:30)</option>
+            <option value="Pomeriggio (14:00 - 18:00)">Pomeriggio (14:00 – 18:00)</option>
+            <option value="Tardo pomeriggio (17:30 - 19:30)">Tardo pomeriggio (17:30 – 19:30)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="notes">Note sugli spazi, accessi o esigenze particolari</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Indica piano, presenza ascensore, tipologia pavimenti o orari desiderati..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="cta-pill">Invia Richiesta Sopralluogo</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-row">
+    <span><strong>Igienica Nord</strong> — Servizi di pulizia civile e aziendale</span>
+    <span>Preventivi trasparenti · Sopralluoghi senza impegno</span>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const scrollBar=document.getElementById("scrollBar");
+  const navLinks=[...document.querySelectorAll(".nav-cluster a")];
+  const sections=[...document.querySelectorAll("section[id]")];
+  const updateScroll=()=>{
+    const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    const p=Math.min(1,Math.max(0,window.scrollY/max));
+    root.style.setProperty("--scroll-p",p.toFixed(4));
+    if(scrollBar)scrollBar.style.width=`${(p*100).toFixed(2)}%`;
+    let currentId=sections[0]?.id||"";
+    for(const sec of sections){
+      if(window.scrollY>=sec.offsetTop-180)currentId=sec.id;
+    }
+    navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===`#${currentId}`));
+  };
+  window.addEventListener("scroll",updateScroll,{passive:true});
+  updateScroll();
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  const themeBtn=document.getElementById("themeToggle");
+  const sunIcon=document.getElementById("iconSun");
+  const moonIcon=document.getElementById("iconMoon");
+  const applyTheme=mode=>{
+    if(mode==="dark"){
+      root.setAttribute("data-theme","dark");
+      sunIcon.style.display="block";
+      moonIcon.style.display="none";
+    }else{
+      root.removeAttribute("data-theme");
+      sunIcon.style.display="none";
+      moonIcon.style.display="block";
+    }
+    try{localStorage.setItem("igienica_theme",mode)}catch(e){}
+  };
+  const savedTheme=(()=>{try{return localStorage.getItem("igienica_theme")}catch(e){return null}})();
+  applyTheme(savedTheme||"light");
+  themeBtn.addEventListener("click",()=>{
+    const isDark=root.getAttribute("data-theme")==="dark";
+    applyTheme(isDark?"light":"dark");
+  });
+  const filterBtns=[...document.querySelectorAll(".sector-tab")];
+  const sectorCards=[...document.querySelectorAll(".sector-card")];
+  const splitGrid=document.querySelector(".split-sectors");
+  filterBtns.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const filter=btn.dataset.filter;
+      filterBtns.forEach(b=>b.classList.toggle("active",b===btn));
+      sectorCards.forEach(card=>{
+        const match=filter==="all"||card.dataset.sector===filter;
+        card.style.display=match?"block":"none";
+      });
+      splitGrid.style.gridTemplateColumns=filter==="all"?"1fr 1fr":"1fr";
+    });
+  });
+  const mqRange=document.getElementById("mqRange");
+  const mqDisplay=document.getElementById("mqDisplay");
+  const sumMq=document.getElementById("sumMq");
+  const sumRate=document.getElementById("sumRate");
+  const sumMult=document.getElementById("sumMult");
+  const sumMonthly=document.getElementById("sumMonthly");
+  const totalEstimate=document.getElementById("totalEstimate");
+  const summaryFreqLabel=document.getElementById("summaryFreqLabel");
+  const summaryMode=document.getElementById("summaryMode");
+  const checks=[...document.querySelectorAll(".srv-check")];
+  const freqRadios=[...document.querySelectorAll('input[name="freq"]')];
+  const freqConfig={
+    once:{label:"Una tantum",mult:1.25,perMonth:1,mode:"Stima singolo intervento"},
+    weekly:{label:"Settimanale",mult:0.90,perMonth:4,mode:"Stima singolo intervento"},
+    biweekly:{label:"Quindicinale",mult:1.00,perMonth:2,mode:"Stima singolo intervento"}
+  };
+  const recalc=()=>{
+    const mq=Number(mqRange.value)||25;
+    const freqKey=(freqRadios.find(r=>r.checked)?.value)||"weekly";
+    const cfg=freqConfig[freqKey];
+    let baseRate=checks.reduce((acc,c)=>acc+(c.checked?Number(c.dataset.rate):0),0);
+    if(baseRate===0)baseRate=0.80;
+    const sizeDiscount=mq>=400?0.85:mq>=200?0.92:1.00;
+    const effectiveRate=baseRate*sizeDiscount;
+    const perVisit=Math.max(65,Math.round(mq*effectiveRate*cfg.mult));
+    const monthly=perVisit*cfg.perMonth;
+    mqDisplay.textContent=`${mq} m²`;
+    sumMq.textContent=`${mq} m²`;
+    sumRate.textContent=`${effectiveRate.toFixed(2).replace(".",",")} €/m²`;
+    sumMult.textContent=`${cfg.mult.toFixed(2).replace(".",",")}×`;
+    summaryFreqLabel.textContent=`Frequenza: ${cfg.label}`;
+    summaryMode.textContent=cfg.mode;
+    totalEstimate.textContent=`€ ${perVisit.toLocaleString("it-IT")}`;
+    sumMonthly.textContent=freqKey==="once"
+      ?`€ ${monthly.toLocaleString("it-IT")} (singolo)`
+      :`€ ${monthly.toLocaleString("it-IT")} / mese`;
+  };
+  mqRange.addEventListener("input",recalc);
+  checks.forEach(c=>c.addEventListener("change",recalc));
+  freqRadios.forEach(r=>r.addEventListener("change",recalc));
+  recalc();
+  const form=document.getElementById("inspectionForm");
+  const statusEl=document.getElementById("formStatus");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=document.getElementById("fullName").value.trim();
+    const slot=document.getElementById("preferredSlot").value;
+    const est=totalEstimate.textContent;
+    statusEl.textContent=`Richiesta registrata per ${name} (${slot}). Stima di riferimento allegata: ${est}.`;
+    form.reset();
+    recalc();
+  });
+  const p=document.getElementById("dvPopup");
+  const b=document.getElementById("dvPopupClose");
+  const c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+  setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+  b.onclick=c;
+  p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

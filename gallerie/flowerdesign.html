@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottega Petalo — Fiorista & Flower Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--surface:#fbf9f5;--ink:#1f2a22;--muted:#5c6b60;--sage:#3d5a45;--sage-soft:#dce5dd;--terracotta:#b5654b;--ochre:#c9964c;--radius-a:62% 38% 46% 54% / 52% 58% 42% 48%;--radius-b:38% 62% 57% 43% / 44% 37% 63% 56%;--shadow:0 20px 50px rgba(31,42,34,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;position:relative}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.12}
+img{display:block;max-width:100%;height:auto}
+.blob{position:fixed;pointer-events:none;z-index:0;filter:blur(2px);transition:transform .25s ease-out}
+.blob-1{width:380px;height:380px;top:-90px;right:-110px;background:radial-gradient(circle at 35% 35%,rgba(181,101,75,.22),rgba(201,150,76,.08) 70%,transparent);border-radius:var(--radius-a);animation:driftA 14s ease-in-out infinite alternate}
+.blob-2{width:320px;height:320px;bottom:8%;left:-100px;background:radial-gradient(circle at 60% 40%,rgba(61,90,69,.2),rgba(220,229,221,.15) 72%,transparent);border-radius:var(--radius-b);animation:driftB 18s ease-in-out infinite alternate}
+@keyframes driftA{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(-26px,32px) rotate(14deg)}}
+@keyframes driftB{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(28px,-24px) rotate(-12deg)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+header{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:28px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:46px;height:46px;background:var(--sage);color:var(--surface);display:grid;place-items:center;border-radius:var(--radius-a);font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.02em}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;position:relative;transition:color .25s}
+nav a:hover{color:var(--sage)}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--terracotta);border-radius:99px;transition:width .3s}
+nav a:hover::after{width:100%}
+.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:36px 24px 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-tag{display:inline-block;padding:6px 16px;background:var(--sage-soft);color:var(--sage);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:48% 52% 60% 40% / 55% 42% 58% 45%;margin-bottom:20px}
+.hero h1{font-size:clamp(46px,6vw,76px);margin-bottom:20px;color:var(--ink)}
+.hero h1 em{color:var(--terracotta);font-style:italic}
+.hero p{color:var(--muted);font-size:17px;max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s}
+.btn-primary{background:var(--sage);color:#fff;border-radius:54% 46% 42% 58% / 48% 60% 40% 52%;box-shadow:0 12px 24px rgba(61,90,69,.22)}
+.btn-primary:hover{background:#2f4736;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid rgba(31,42,34,.22);border-radius:44% 56% 52% 48% / 58% 42% 58% 42%}
+.btn-outline:hover{border-color:var(--terracotta);color:var(--terracotta);transform:translateY(-2px)}
+.hero-visual{position:relative;display:grid;place-items:center}
+.hero-frame{width:100%;max-width:440px;aspect-ratio:4/5;overflow:hidden;border-radius:58% 42% 49% 51% / 44% 55% 45% 56%;box-shadow:var(--shadow);animation:floatSlow 7s ease-in-out infinite;position:relative;z-index:2}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.hero-stamp{position:absolute;bottom:14px;left:4%;z-index:3;background:var(--surface);padding:14px 20px;border-radius:42% 58% 46% 54% / 53% 44% 56% 47%;box-shadow:var(--shadow);border:1px solid rgba(61,90,69,.14)}
+.hero-stamp strong{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--terracotta)}
+.hero-stamp span{font-size:12px;color:var(--muted)}
+.section{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:72px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(34px,4.5vw,52px)}
+.section-head p{max-width:420px;color:var(--muted);font-size:15px}
+.atelier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.composition-card{position:relative;background:var(--surface);padding:20px;border-radius:36px 20px 42px 24px;box-shadow:var(--shadow);border:1px solid rgba(61,90,69,.1);transition:transform .35s ease,box-shadow .35s ease}
+.composition-card:nth-child(2){margin-top:34px;border-radius:22px 44px 26px 40px}
+.composition-card:nth-child(3){border-radius:44px 24px 22px 42px}
+.composition-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(31,42,34,.13)}
+.comp-img-wrap{position:relative;aspect-ratio:4/4.3;overflow:hidden;border-radius:48% 52% 38% 62% / 52% 42% 58% 48%;margin-bottom:18px}
+.comp-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.composition-card:hover .comp-img-wrap img{transform:scale(1.06)}
+.comp-badge{position:absolute;top:12px;right:12px;background:rgba(251,249,245,.92);color:var(--sage);font-size:11px;font-weight:600;padding:5px 12px;border-radius:50% 50% 35% 65% / 60% 40% 60% 40%;backdrop-filter:blur(4px)}
+.composition-card h3{font-size:28px;margin-bottom:8px}
+.composition-card p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.comp-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed rgba(61,90,69,.22);font-size:13px}
+.comp-price{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--terracotta)}
+.comp-select{background:var(--sage-soft);color:var(--sage);border:none;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.comp-select:hover{background:var(--sage);color:#fff}
+.builder-box{position:relative;background:var(--surface);border-radius:44px 26px 52px 30px;padding:40px;box-shadow:var(--shadow);border:1px solid rgba(61,90,69,.14);display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.builder-box::before{content:"";position:absolute;top:-16px;right:48px;width:72px;height:72px;background:var(--ochre);opacity:.22;border-radius:var(--radius-b)}
+.field-group{margin-bottom:22px}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.option-chip{padding:9px 16px;background:var(--bg);color:var(--ink);border:1.5px solid rgba(31,42,34,.15);border-radius:46% 54% 48% 52% / 55% 45% 55% 45%;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s}
+.option-chip:hover{border-color:var(--sage)}
+.option-chip.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.stem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stem-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:18px 10px 20px 12px;border:1px solid rgba(31,42,34,.1);cursor:pointer;font-size:13px;transition:all .25s}
+.stem-item input{accent-color:var(--terracotta);width:16px;height:16px;cursor:pointer}
+.stem-item.selected{background:#eef3ee;border-color:var(--sage)}
+.summary-panel{background:linear-gradient(160deg,#2c4433,#1f2f24);color:#f7f5ef;padding:30px;border-radius:32px 48px 28px 44px;position:relative;overflow:hidden}
+.summary-panel::after{content:"";position:absolute;bottom:-30px;right:-30px;width:130px;height:130px;background:rgba(201,150,76,.18);border-radius:var(--radius-a)}
+.summary-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d6c6a5;margin-bottom:6px;position:relative;z-index:1}
+.summary-panel h3{font-size:32px;color:#fff;margin-bottom:16px;position:relative;z-index:1}
+.summary-list{list-style:none;margin-bottom:20px;position:relative;z-index:1}
+.summary-list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.price-box{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 22px;position:relative;z-index:1}
+.price-box span{font-size:13px;color:#ced8d0}
+.price-box strong{font-family:'Cormorant Garamond',serif;font-size:42px;color:#f3c49b}
+.order-note{font-size:12px;color:#d6e0d8;margin-top:12px;min-height:18px;position:relative;z-index:1}
+.season-list{display:grid;gap:14px}
+details{background:var(--surface);border-radius:24px 14px 28px 16px;border:1px solid rgba(61,90,69,.14);box-shadow:0 10px 28px rgba(31,42,34,.05);overflow:hidden;transition:border-color .25s}
+details[open]{border-color:var(--sage)}
+summary{list-style:none;padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink);user-select:none}
+summary::-webkit-details-marker{display:none}
+.sum-badge{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:5px 12px;background:var(--sage-soft);color:var(--sage);border-radius:999px}
+details[open] .sum-badge{background:var(--terracotta);color:#fff}
+.details-body{padding:0 24px 22px;color:var(--muted);font-size:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flower-pill{background:var(--bg);padding:12px 14px;border-radius:16px 10px 18px 12px;border:1px solid rgba(31,42,34,.08)}
+.flower-pill strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.flower-pill span{font-size:12px;color:var(--muted)}
+footer{position:relative;z-index:2;max-width:1180px;margin:48px auto 0;padding:32px 24px 48px;border-top:1px solid rgba(31,42,34,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(24,35,27,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:linear-gradient(165deg,#25382b,#19241c);border-radius:36px 20px 40px 24px;overflow:hidden;position:relative;border:1px solid rgba(220,229,221,.22);box-shadow:0 30px 90px rgba(0,0,0,.5);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--ochre),var(--terracotta),#9bb8a2)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:52% 48% 44% 56% / 46% 54% 46% 54%;background:rgba(220,229,221,.14);color:#eef3ee;font-size:22px;cursor:pointer;transition:.35s;font-family:'Plus Jakarta Sans',sans-serif}
+.dv-popup-close:hover{background:var(--terracotta);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 16px;border-radius:48% 52% 60% 40% / 55% 42% 58% 45%;background:rgba(201,150,76,.18);border:1px solid rgba(201,150,76,.35);color:#f0cf99;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:'Plus Jakarta Sans',sans-serif}
+.dv-popup-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,46px);font-weight:400;line-height:1.1;color:#fff;margin-bottom:16px}
+.dv-popup-text{font-size:15px;line-height:1.75;color:#e2e8e3;font-weight:300;margin-bottom:18px;font-family:'Plus Jakarta Sans',sans-serif}
+.dv-popup-note{font-size:12px;line-height:1.65;color:#a8b8ac;font-family:'Plus Jakarta Sans',sans-serif}
+@media(max-width:900px){.hero,.builder-box{grid-template-columns:1fr}.atelier-grid,.details-body{grid-template-columns:1fr}.composition-card:nth-child(2){margin-top:0}}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start}.stem-grid{grid-template-columns:1fr}.builder-box{padding:24px}.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="blob blob-1" data-speed="0.25"></div>
+<div class="blob blob-2" data-speed="-0.18"></div>
+<header>
+  <a href="#" class="brand">
+    <span class="brand-mark">P</span>
+    <span class="brand-name">Bottega Petalo</span>
+  </a>
+  <nav>
+    <a href="#composizioni">Composizioni</a>
+    <a href="#componi">Componi Bouquet</a>
+    <a href="#stagionalita">Stagionalità</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="reveal">
+    <span class="hero-tag">Flower Design &amp; Coltivazione Locale</span>
+    <h1>Sculture vive di <em>petali</em>, rami e profumi.</h1>
+    <p>Progettiamo bouquet scomposti, centrotavola organici e allestimenti botanici seguendo il ritmo naturale delle stagioni e la forma libera degli steli.</p>
+    <div class="hero-actions">
+      <a href="#componi" class="btn btn-primary">Crea il tuo bouquet</a>
+      <a href="#composizioni" class="btn btn-outline">Esplora le linee</a>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="hero-frame">
+      <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=80" alt="Bouquet botanico di fiori misti in vaso artigianale">
+    </div>
+    <div class="hero-stamp">
+      <strong>100% Stagionale</strong>
+      <span>Raccolto fresco ogni mattina</span>
+    </div>
+  </div>
+</section>
+<section class="section" id="composizioni">
+  <div class="section-head reveal">
+    <div>
+      <h2>Composizioni d’Atelier</h2>
+    </div>
+    <p>Ogni proposta nasce da un equilibrio asimmetrico tra fiori protagonisti, foglie d’architettura e movimento naturale.</p>
+  </div>
+  <div class="atelier-grid">
+    <article class="composition-card reveal" data-preset="romantico">
+      <div class="comp-img-wrap">
+        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80" alt="Composizione floreale dai toni caldi e vellutati">
+        <span class="comp-badge">Linea Calda</span>
+      </div>
+      <h3>Velluto &amp; Terracotta</h3>
+      <p>Ranuncoli, rose da giardino e rami d’eucalipto per un abbraccio morbido e avvolgente.</p>
+      <div class="comp-meta">
+        <span class="comp-price">da € 48</span>
+        <button type="button" class="comp-select" data-preset="romantico">Carica nel preventivo</button>
+      </div>
+    </article>
+    <article class="composition-card reveal" data-preset="campestre">
+      <div class="comp-img-wrap">
+        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" alt="Bouquet campestre con fiori di campo e steli slanciati">
+        <span class="comp-badge">Linea Libera</span>
+      </div>
+      <h3>Prato Spontaneo</h3>
+      <p>Camomille, graminacee, anemoni e fiordalisi legati con spago grezzo per un effetto di campo.</p>
+      <div class="comp-meta">
+        <span class="comp-price">da € 42</span>
+        <button type="button" class="comp-select" data-preset="campestre">Carica nel preventivo</button>
+      </div>
+    </article>
+    <article class="composition-card reveal" data-preset="scultoreo">
+      <div class="comp-img-wrap">
+        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80" alt="Composizione botanica scultorea con foglie e boccioli">
+        <span class="comp-badge">Linea Architettura</span>
+      </div>
+      <h3>Linea &amp; Foglia</h3>
+      <p>Proteee, rami potati e calle essenziali per interni contemporanei e tavole conviviali.</p>
+      <div class="comp-meta">
+        <span class="comp-price">da € 56</span>
+        <button type="button" class="comp-select" data-preset="scultoreo">Carica nel preventivo</button>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="section" id="componi">
+  <div class="section-head reveal">
+    <div>
+      <h2>Componi &amp; Calcola</h2>
+    </div>
+    <p>Seleziona occasione, taglia e fiori disponibili in stagione per ottenere una stima indicativa immediata.</p>
+  </div>
+  <div class="builder-box reveal">
+    <div>
+      <div class="field-group">
+        <span class="field-label">1. Occasione o destinazione</span>
+        <div class="chip-row" id="occasionGroup">
+          <button type="button" class="option-chip active" data-occasion="Dono spontaneo" data-mult="1">Dono spontaneo</button>
+          <button type="button" class="option-chip" data-occasion="Cena &amp; Tavola" data-mult="1.15">Cena &amp; Tavola</button>
+          <button type="button" class="option-chip" data-occasion="Cerimonia &amp; Evento" data-mult="1.35">Cerimonia &amp; Evento</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">2. Taglia del bouquet</span>
+        <div class="chip-row" id="sizeGroup">
+          <button type="button" class="option-chip" data-size="Piccolo (12 steli)" data-base="24">Piccolo</button>
+          <button type="button" class="option-chip active" data-size="Medio (20 steli)" data-base="38">Medio</button>
+          <button type="button" class="option-chip" data-size="Ampio (32 steli)" data-base="58">Ampio</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">3. Fiori di stagione disponibili</span>
+        <div class="stem-grid" id="flowersList"></div>
+      </div>
+    </div>
+    <aside class="summary-panel">
+      <div class="summary-eyebrow">Preventivo indicativo</div>
+      <h3 id="summaryTitle">Bouquet Medio</h3>
+      <ul class="summary-list" id="summaryList"></ul>
+      <div class="price-box">
+        <span>Stima totale</span>
+        <strong id="estimatedPrice">€ 50</strong>
+      </div>
+      <button type="button" class="btn btn-primary" id="confirmBtn" style="width:100%">Richiedi preparazione in bottega</button>
+      <div class="order-note" id="orderNote"></div>
+    </aside>
+  </div>
+</section>
+<section class="section" id="stagionalita">
+  <div class="section-head reveal">
+    <div>
+      <h2>Stagionalità dei Fiori</h2>
+    </div>
+    <p>Apri ogni stagione per consultare le varietà più fresche e i periodi di fioritura.</p>
+  </div>
+  <div class="season-list reveal">
+    <details open>
+      <summary>
+        <span>Inverno — Dicembre / Febbraio</span>
+        <span class="sum-badge">Fioritura Invernale</span>
+      </summary>
+      <div class="details-body">
+        <div class="flower-pill"><strong>Elleboro (Rosa di Natale)</strong><span>Corolle delicate bianco crema e verde bosco</span></div>
+        <div class="flower-pill"><strong>Mimosa &amp; Ginestra</strong><span>Grappoli dorati dal profumo intenso e solare</span></div>
+        <div class="flower-pill"><strong>Rami di Prugnolo &amp; Cotogno</strong><span>Boccioli legnosi che sbocciano in acqua</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span>Primavera — Marzo / Maggio</span>
+        <span class="sum-badge">Piena Fioritura</span>
+      </summary>
+      <div class="details-body">
+        <div class="flower-pill"><strong>Ranuncoli &amp; Anemoni</strong><span>Petali sottili come carta velina e cuori scuri</span></div>
+        <div class="flower-pill"><strong>Tulipani Pappagallo</strong><span>Steli elastici e sfumature cangianti</span></div>
+        <div class="flower-pill"><strong>Fior di Pisello Odoroso</strong><span>Viticci mossi e fragranza dolce</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span>Estate — Giugno / Agosto</span>
+        <span class="sum-badge">Raccolto Solare</span>
+      </summary>
+      <div class="details-body">
+        <div class="flower-pill"><strong>Dalie &amp; Cosmee</strong><span>Colori saturi e geometrie naturali</span></div>
+        <div class="flower-pill"><strong>Lavanda &amp; Achillea</strong><span>Spighe aromatiche e tonalità ocra</span></div>
+        <div class="flower-pill"><strong>Graminacee di Campo</strong><span>Movimento leggero e sfumature paglierine</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span>Autunno — Settembre / Novembre</span>
+        <span class="sum-badge">Toni Caldi</span>
+      </summary>
+      <div class="details-body">
+        <div class="flower-pill"><strong>Crisantemi a Fiore Grande</strong><span>Petali ricchi e tenuta prolungata</span></div>
+        <div class="flower-pill"><strong>Amaranto Pendente</strong><span>Cascate color borgogna e rame</span></div>
+        <div class="flower-pill"><strong>Bacche di Rosa Canina &amp; Fogliame</strong><span>Contrasti caldi tra rosso, ruggine e salvia</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+<footer>
+  <span>Bottega Petalo — Laboratorio di Flower Design</span>
+  <span>Consegna in carta riciclata e acqua viva</span>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+  setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+  b.onclick=c;
+  p.onclick=e=>{if(e.target===p)c()};
+  const reveals=document.querySelectorAll(".reveal");
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("visible");io.unobserve(entry.target)}
+    });
+  },{threshold:0.14});
+  reveals.forEach(el=>io.observe(el));
+  const blobs=document.querySelectorAll(".blob");
+  window.addEventListener("scroll",()=>{
+    const y=window.scrollY;
+    blobs.forEach(blob=>{
+      const sp=parseFloat(blob.dataset.speed||"0.2");
+      blob.style.transform=`translateY(${y*sp}px)`;
+    });
+  },{passive:true});
+  const seasonalFlowers=[
+    {id:"elleboro",name:"Elleboro invernale",price:6,checked:true},
+    {id:"mimosa",name:"Mimosa dorata",price:5,checked:true},
+    {id:"ranuncolo",name:"Ranuncoli di serra",price:7,checked:false},
+    {id:"eucalipto",name:"Eucalipto & rami",price:4,checked:true},
+    {id:"amaranto",name:"Amaranto & bacche",price:6,checked:false},
+    {id:"tulipano",name:"Tulipani pregiati",price:5,checked:false}
+  ];
+  const state={
+    occasion:"Dono spontaneo",
+    mult:1,
+    size:"Medio (20 steli)",
+    base:38,
+    selected:new Set(seasonalFlowers.filter(f=>f.checked).map(f=>f.id))
+  };
+  const flowersList=document.getElementById("flowersList");
+  const summaryTitle=document.getElementById("summaryTitle");
+  const summaryList=document.getElementById("summaryList");
+  const estimatedPrice=document.getElementById("estimatedPrice");
+  const orderNote=document.getElementById("orderNote");
+  function renderFlowers(){
+    flowersList.innerHTML="";
+    seasonalFlowers.forEach(fl=>{
+      const active=state.selected.has(fl.id);
+      const label=document.createElement("label");
+      label.className="stem-item"+(active?" selected":"");
+      label.innerHTML=`<span><input type="checkbox" ${active?"checked":""} data-id="${fl.id}"> ${fl.name}</span><strong>+€ ${fl.price}</strong>`;
+      label.querySelector("input").addEventListener("change",e=>{
+        if(e.target.checked)state.selected.add(fl.id);
+        else state.selected.delete(fl.id);
+        orderNote.textContent="";
+        renderFlowers();
+        updateSummary();
+      });
+      flowersList.appendChild(label);
+    });
+  }
+  function updateSummary(){
+    const chosen=seasonalFlowers.filter(f=>state.selected.has(f.id));
+    const stemsSum=chosen.reduce((acc,f)=>acc+f.price,0);
+    const total=Math.round((state.base+stemsSum)*state.mult);
+    summaryTitle.textContent="Bouquet "+state.size.split(" ")[0];
+    summaryList.innerHTML=`
+      <li><span>Occasione</span><strong>${state.occasion}</strong></li>
+      <li><span>Base &amp; incarto</span><strong>€ ${state.base}</strong></li>
+      <li><span>Fiori (${chosen.length})</span><strong>+€ ${stemsSum}</strong></li>
+    `;
+    estimatedPrice.textContent="€ "+total;
+  }
+  document.querySelectorAll("#occasionGroup .option-chip").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#occasionGroup .option-chip").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      state.occasion=btn.dataset.occasion;
+      state.mult=parseFloat(btn.dataset.mult);
+      orderNote.textContent="";
+      updateSummary();
+    });
+  });
+  document.querySelectorAll("#sizeGroup .option-chip").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#sizeGroup .option-chip").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      state.size=btn.dataset.size;
+      state.base=parseInt(btn.dataset.base,10);
+      orderNote.textContent="";
+      updateSummary();
+    });
+  });
+  const presets={
+    romantico:{occasion:"Dono spontaneo",mult:1,size:"Medio (20 steli)",base:38,flowers:["elleboro","ranuncolo","eucalipto"]},
+    campestre:{occasion:"Cena & Tavola",mult:1.15,size:"Piccolo (12 steli)",base:24,flowers:["mimosa","eucalipto","tulipano"]},
+    scultoreo:{occasion:"Cerimonia & Evento",mult:1.35,size:"Ampio (32 steli)",base:58,flowers:["elleboro","amaranto","eucalipto"]}
+  };
+  document.querySelectorAll(".comp-select").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const pKey=btn.dataset.preset;
+      const pr=presets[pKey];
+      if(!pr)return;
+      state.occasion=pr.occasion;
+      state.mult=pr.mult;
+      state.size=pr.size;
+      state.base=pr.base;
+      state.selected=new Set(pr.flowers);
+      document.querySelectorAll("#occasionGroup .option-chip").forEach(b=>{
+        b.classList.toggle("active",b.dataset.occasion===pr.occasion);
+      });
+      document.querySelectorAll("#sizeGroup .option-chip").forEach(b=>{
+        b.classList.toggle("active",b.dataset.size===pr.size);
+      });
+      renderFlowers();
+      updateSummary();
+      orderNote.textContent="Selezione caricata dall'atelier.";
+      document.getElementById("componi").scrollIntoView({behavior:"smooth"});
+    });
+  });
+  document.getElementById("confirmBtn").addEventListener("click",()=>{
+    const names=seasonalFlowers.filter(f=>state.selected.has(f.id)).map(f=>f.name);
+    orderNote.textContent=names.length
+      ?`Stima pronta per "${state.occasion}" (${state.size}) con ${names.join(", ")}.`
+      :"Seleziona almeno una varietà floreale per completare la composizione.";
+  });
+  renderFlowers();
+  updateSummary();
+})();
+</script>
+</body>
+</html>

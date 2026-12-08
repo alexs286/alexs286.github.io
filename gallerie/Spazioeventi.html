@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark" data-activity="tutti">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonderia 48 — Spazi &amp; Architetture per Eventi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1110;--surface:#171a18;--surface-2:#1f2421;--ink:#f2efe9;--muted:#a4a9a3;--line:rgba(242,239,233,.12);--accent:#c89d54;--accent-soft:rgba(200,157,84,.16);--accent-ink:#12100c;--font-display:'Plus Jakarta Sans',sans-serif;--font-serif:'Cormorant Garamond',serif;--radius:20px;--shadow:0 24px 60px rgba(0,0,0,.38);--orb-a:rgba(200,157,84,.14);--orb-b:rgba(120,166,150,.10)}
+html[data-theme="light"]{--bg:#f5f2eb;--surface:#ffffff;--surface-2:#ece7dc;--ink:#161816;--muted:#5c625c;--line:rgba(22,24,22,.12);--accent:#9c6b24;--accent-soft:rgba(156,107,36,.12);--accent-ink:#ffffff;--shadow:0 20px 50px rgba(22,24,22,.08);--orb-a:rgba(156,107,36,.12);--orb-b:rgba(52,112,96,.09)}
+html[data-activity="conferenza"]{--accent:#4f86c6;--accent-soft:rgba(79,134,198,.16);--orb-a:rgba(79,134,198,.16)}
+html[data-activity="shooting"]{--accent:#d46a4e;--accent-soft:rgba(212,106,78,.16);--orb-a:rgba(212,106,78,.16)}
+html[data-activity="festa privata"]{--accent:#c8829b;--accent-soft:rgba(200,130,155,.16);--orb-a:rgba(200,130,155,.16)}
+html[data-activity="mostra"]{--accent:#57a78a;--accent-soft:rgba(87,167,138,.16);--orb-a:rgba(87,167,138,.16)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-display);line-height:1.55;overflow-x:hidden;transition:background-color .45s ease,color .35s ease}
+button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.scroll-meter{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--ink));z-index:120;transition:width .12s linear}
+.ambient-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(75px);animation:drift 16s ease-in-out infinite alternate}
+.orb-1{width:420px;height:420px;top:-110px;right:-90px;background:var(--orb-a)}
+.orb-2{width:360px;height:360px;bottom:-120px;left:-80px;background:var(--orb-b);animation-delay:-7s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-28px,34px,0) scale(1.08)}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+.topbar{position:sticky;top:0;z-index:90;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1360px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent)}
+.brand-name{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.brand-sub{font-size:11px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:600;transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.icon-btn svg{width:17px;height:17px;flex-shrink:0}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+html[data-theme="light"] .theme-toggle .icon-sun{display:block}
+html[data-theme="light"] .theme-toggle .icon-moon{display:none}
+.rail-nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 8px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.rail-link{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 5px;border-radius:999px;transition:color .25s ease,background-color .25s ease}
+.rail-link:hover,.rail-link.active{color:var(--accent-ink);background:var(--accent)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:105;opacity:0;visibility:hidden;transition:.3s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;top:0;left:0;width:min(380px,88vw);height:100vh;background:var(--surface);border-right:1px solid var(--line);z-index:110;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(-100%);transition:transform .4s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.drawer-title{font-family:var(--font-serif);font-size:28px;font-weight:600}
+.close-drawer{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;display:grid;place-items:center}
+.drawer-menu{list-style:none;display:flex;flex-direction:column;gap:8px;margin:24px 0}
+.drawer-menu a{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-weight:600;font-size:14px;transition:background-color .25s ease,transform .25s ease}
+.drawer-menu a span{font-size:11px;color:var(--accent);letter-spacing:.1em}
+.drawer-menu a:hover{transform:translateX(4px);background:var(--accent-soft)}
+.drawer-foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.shell{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:34px 82px 84px 24px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch;margin-bottom:34px}
+.hero-main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;inset:auto -60px -60px auto;width:220px;height:220px;border-radius:50%;background:var(--accent-soft);pointer-events:none}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulseDot 2s infinite}
+.hero-title{font-family:var(--font-serif);font-size:clamp(38px,5vw,64px);line-height:1.02;font-weight:600;margin-bottom:16px;transition:color .3s ease}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:15px;max-width:58ch;margin-bottom:24px}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric-box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric-val{font-size:20px;font-weight:700;color:var(--accent)}
+.metric-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.hero-aside{display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.aside-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.aside-quote{font-family:var(--font-serif);font-size:25px;line-height:1.2}
+.aside-meta{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.filter-dock{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:36px;box-shadow:var(--shadow)}
+.filter-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.filter-heading{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.activity-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill-btn{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12px;font-weight:600;cursor:pointer;transition:all .25s ease}
+.pill-btn:hover{border-color:var(--accent)}
+.pill-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.filter-controls{display:grid;grid-template-columns:1.4fr 1fr auto;gap:16px;align-items:end;padding-top:16px;border-top:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type="range"]{flex:1;accent-color:var(--accent);cursor:pointer}
+.guest-readout{min-width:96px;text-align:right;font-size:13px;font-weight:700;color:var(--accent)}
+select,input[type="date"]{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px}
+.btn-reset{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .25s ease,background-color .25s ease}
+.btn-reset:hover{border-color:var(--accent);background:var(--accent-soft)}
+.spaces-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.space-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+.space-card.is-visible{opacity:1;transform:translateY(0)}
+.space-card:hover{border-color:var(--accent)}
+.space-card.is-hidden{display:none}
+.space-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+.space-media img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.space-card:hover .space-media img{transform:scale(1.04)}
+.space-zone{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.space-rate{position:absolute;bottom:14px;right:14px;padding:6px 12px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700}
+.space-body{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.space-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.space-title{font-family:var(--font-serif);font-size:30px;line-height:1.1;font-weight:600}
+.space-code{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.1em;padding-top:6px}
+.space-summary{font-size:14px;color:var(--muted)}
+.space-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag-chip{font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.space-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.space-specs div{display:flex;flex-direction:column;gap:2px}
+.space-specs dt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.space-specs dd{font-size:12px;font-weight:600}
+.avail-form{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.avail-form input[type="date"]{flex:1;min-width:155px}
+.btn-check{height:40px;padding:0 16px;border-radius:12px;border:none;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;cursor:pointer;transition:transform .2s ease,opacity .2s ease}
+.btn-check:hover{transform:translateY(-1px);opacity:.92}
+.avail-status{width:100%;font-size:12px;min-height:18px;font-weight:600;color:var(--accent)}
+.empty-state{display:none;grid-column:1/-1;text-align:center;padding:54px 24px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-state.show{display:block}
+.empty-state h3{font-family:var(--font-serif);font-size:30px;margin-bottom:8px}
+.empty-state p{color:var(--muted);margin-bottom:18px;font-size:14px}
+.info-strip{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.info-panel.is-visible{opacity:1;transform:translateY(0)}
+.info-panel h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+.info-panel p{font-size:13px;color:var(--muted)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(12,14,13,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--line))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s ease;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--line);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(34px,5vw,46px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15px;line-height:1.75;color:var(--muted);margin-bottom:20px}
+.dv-popup-note{font-size:12px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1024px){.hero{grid-template-columns:1fr}.spaces-grid{grid-template-columns:1fr}.info-strip{grid-template-columns:1fr}.filter-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.shell{padding:24px 16px 72px}.rail-nav{display:none}.hero-metrics{grid-template-columns:1fr}.filter-controls{grid-template-columns:1fr}.space-specs{grid-template-columns:1fr}.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="scroll-meter" id="scrollMeter"></div>
+<div class="ambient-field">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div>
+    <div class="drawer-head">
+      <span class="drawer-title">Indice Spazi</span>
+      <button class="close-drawer" id="closeDrawer" aria-label="Chiudi menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="drawer-menu">
+      <li><a href="#top-hero" class="drawer-link">Panoramica Attività <span>01</span></a></li>
+      <li><a href="#filtro-sale" class="drawer-link">Filtro Ospiti &amp; Data <span>02</span></a></li>
+      <li><a href="#catalogo-sale" class="drawer-link">Sale &amp; Ambienti <span>03</span></a></li>
+      <li><a href="#servizi-tecnici" class="drawer-link">Regia, Luce &amp; Logistica <span>04</span></a></li>
+    </ul>
+  </div>
+  <div class="drawer-foot">
+    Distretto Nord · Accesso mezzi 24/7 · Risposta disponibilità immediata.
+  </div>
+</aside>
+<nav class="rail-nav" aria-label="Navigazione rapida verticale">
+  <a href="#top-hero" class="rail-link active">Hero</a>
+  <a href="#filtro-sale" class="rail-link">Filtri</a>
+  <a href="#catalogo-sale" class="rail-link">Sale</a>
+  <a href="#servizi-tecnici" class="rail-link">Regia</a>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <button class="icon-btn" id="openDrawer" aria-label="Apri menu indice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h18"/></svg>
+        <span>Indice</span>
+      </button>
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Fonderia 48</div>
+        <div class="brand-sub">Spazi Polifunzionali</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Cambia tema chiaro o scuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+        <span id="themeLabel">Scuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" id="top-hero">
+    <div class="hero-main">
+      <div class="live-pill"><span class="live-dot"></span><span id="activityBadge">Selezione Completa · 4 Ambienti</span></div>
+      <h1 class="hero-title" id="heroTitle">Architetture pronte per <em>ogni formato</em> di evento.</h1>
+      <p class="hero-desc" id="heroDesc">Seleziona il tipo di attività e il numero di ospiti per calibrare automaticamente spazi, acustica, allestimenti e tonalità della plancia.</p>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-val" id="metricSpaces">4 Sale</div>
+          <div class="metric-lbl">Superfici modulari attive</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricMaxCap">320 Ospiti</div>
+          <div class="metric-lbl">Capienza massima raggiungibile</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricSetup">90 min</div>
+          <div class="metric-lbl">Cambio assetto rapido</div>
+        </div>
+      </div>
+    </div>
+    <aside class="hero-aside">
+      <div>
+        <div class="aside-tag" id="asideTag">Nota Regia</div>
+        <p class="aside-quote" id="asideQuote">“Ogni ambiente nasce per mutare carattere senza snaturare la luce naturale.”</p>
+      </div>
+      <div class="aside-meta">
+        <span><strong>Accesso carico:</strong> Passo carraio 3,80 m × 4,20 m</span>
+        <span><strong>Alimentazione:</strong> Quadri trifase 63A dedicati</span>
+      </div>
+    </aside>
+  </section>
+  <section class="filter-dock" id="filtro-sale">
+    <div class="filter-top">
+      <span class="filter-heading" id="filterHeading">Filtra per tipo di attività</span>
+      <div class="activity-pills" id="activityPills">
+        <button class="pill-btn active" data-activity="tutti">Tutte le attività</button>
+        <button class="pill-btn" data-activity="conferenza">Conferenza</button>
+        <button class="pill-btn" data-activity="shooting">Shooting</button>
+        <button class="pill-btn" data-activity="festa privata">Festa privata</button>
+        <button class="pill-btn" data-activity="mostra">Mostra</button>
+      </div>
+    </div>
+    <div class="filter-controls">
+      <div class="field">
+        <label for="guestRange">Numero minimo di ospiti</label>
+        <div class="range-row">
+          <input type="range" id="guestRange" min="10" max="320" step="10" value="10">
+          <span class="guest-readout" id="guestReadout">10+ ospiti</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="activitySelect">Attività selezionata</label>
+        <select id="activitySelect">
+          <option value="tutti">Tutte le attività</option>
+          <option value="conferenza">Conferenza</option>
+          <option value="shooting">Shooting</option>
+          <option value="festa privata">Festa privata</option>
+          <option value="mostra">Mostra</option>
+        </select>
+      </div>
+      <button type="button" class="btn-reset" id="resetFilters">Azzera filtri</button>
+    </div>
+  </section>
+  <section class="spaces-grid" id="catalogo-sale">
+    <article class="space-card" data-activities="conferenza,mostra" data-min-guests="40" data-max-guests="320" data-booked="2026-12-18">
+      <div class="space-media">
+        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRyIVHI-bgjf6uzOAmL1zckyLYf4dduw42pOnzeWraaRi4hrthZtXIVH3R6cjo89UxcF9rOnmO1gF20s2w" alt="Sala conferenze e auditorium con platea e palco">
+        <span class="space-zone">Ala Nord · Livello 0</span>
+        <span class="space-rate">€ 1.850 / giorno</span>
+      </div>
+      <div class="space-body">
+        <div class="space-head">
+          <h2 class="space-title">Sala Pleno &amp; Auditorium</h2>
+          <span class="space-code">SP-01</span>
+        </div>
+        <p class="space-summary">Volumi acusticamente trattati con palco modulare, pareti laterali a luce diffusa e cabina regia integrata.</p>
+        <div class="space-tags">
+          <span class="tag-chip">Conferenza</span>
+          <span class="tag-chip">Mostra</span>
+        </div>
+        <dl class="space-specs">
+          <div>
+            <dt>Capienza</dt>
+            <dd>40 – 320 ospiti</dd>
+          </div>
+          <div>
+            <dt>Allestimenti</dt>
+            <dd>Platea, Tavolo relatori, Expo</dd>
+          </div>
+          <div>
+            <dt>Dotazioni</dt>
+            <dd>Audio line-array, 4K laser, Fibra 10Gb</dd>
+          </div>
+        </dl>
+        <form class="avail-form" data-room="Sala Pleno & Auditorium">
+          <input type="date" aria-label="Data disponibilità per Sala Pleno & Auditorium" required>
+          <button type="submit" class="btn-check">Verifica data</button>
+          <p class="avail-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+    <article class="space-card" data-activities="shooting,mostra,conferenza" data-min-guests="10" data-max-guests="110" data-booked="2026-12-12">
+      <div class="space-media">
+        <img src="https://cdn.hoog.design/2025/09/25131750/MintInterieur_Modern-interieur-in-een-loft-appartement-05-1.jpg" alt="Loft luminoso con scala in legno, arredi design e ampie finestre">
+        <span class="space-zone">Ala Est · Soppalco</span>
+        <span class="space-rate">€ 1.250 / giorno</span>
+      </div>
+      <div class="space-body">
+        <div class="space-head">
+          <h2 class="space-title">Loft Luce &amp; Soppalco</h2>
+          <span class="space-code">SP-02</span>
+        </div>
+        <p class="space-summary">Doppio volume con esposizione a sud, oscuramento motorizzato, passerella superiore e area trucco/styling dedicata.</p>
+        <div class="space-tags">
+          <span class="tag-chip">Shooting</span>
+          <span class="tag-chip">Mostra</span>
+          <span class="tag-chip">Conferenza</span>
+        </div>
+        <dl class="space-specs">
+          <div>
+            <dt>Capienza</dt>
+            <dd>10 – 110 ospiti</dd>
+          </div>
+          <div>
+            <dt>Allestimenti</dt>
+            <dd>Set foto/video, Lounge, Talk</dd>
+          </div>
+          <div>
+            <dt>Dotazioni</dt>
+            <dd>Blackout totale, Dimmer DMX, Camper room</dd>
+          </div>
+        </dl>
+        <form class="avail-form" data-room="Loft Luce & Soppalco">
+          <input type="date" aria-label="Data disponibilità per Loft Luce & Soppalco" required>
+          <button type="submit" class="btn-check">Verifica data</button>
+          <p class="avail-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+    <article class="space-card" data-activities="mostra,shooting" data-min-guests="15" data-max-guests="180" data-booked="2026-12-22">
+      <div class="space-media">
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTBGEYt4pDi1XSpa-h-faJPRKvgzCcbRTAEI2X5yUEoKon1sRL3Yy_17FMeFCOePYziVo1s89iOPcyZLGY" alt="Galleria espositiva con opere d'arte, pavimento in seminato e binari luce">
+        <span class="space-zone">Ala Sud · Galleria</span>
+        <span class="space-rate">€ 1.500 / giorno</span>
+      </div>
+      <div class="space-body">
+        <div class="space-head">
+          <h2 class="space-title">Galleria Seminato</h2>
+          <span class="space-code">SP-03</span>
+        </div>
+        <p class="space-summary">Pareti portanti rinforzate per installazioni, pavimento in graniglia levigata e binari a proiezione mirata per opere e prodotti.</p>
+        <div class="space-tags">
+          <span class="tag-chip">Mostra</span>
+          <span class="tag-chip">Shooting</span>
+        </div>
+        <dl class="space-specs">
+          <div>
+            <dt>Capienza</dt>
+            <dd>15 – 180 ospiti</dd>
+          </div>
+          <div>
+            <dt>Allestimenti</dt>
+            <dd>Percorso espositivo, Pedane, Vernissage</dd>
+          </div>
+          <div>
+            <dt>Dotazioni</dt>
+            <dd>CRI 97+ faretti, Clima costante, Magazzino</dd>
+          </div>
+        </dl>
+        <form class="avail-form" data-room="Galleria Seminato">
+          <input type="date" aria-label="Data disponibilità per Galleria Seminato" required>
+          <button type="submit" class="btn-check">Verifica data</button>
+          <p class="avail-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+    <article class="space-card" data-activities="festa privata,shooting,mostra" data-min-guests="25" data-max-guests="220" data-booked="2026-12-19">
+      <div class="space-media">
+        <img src="https://www.festacompleannoroma.com/wp-content/uploads/2024/04/le-terrazze-al-colosseo-copertina-evidenza.jpg" alt="Terrazza esterna con piante, lanterne e sedute per ricevimenti serali">
+        <span class="space-zone">Corte Alta · Esterno</span>
+        <span class="space-rate">€ 1.690 / giorno</span>
+      </div>
+      <div class="space-body">
+        <div class="space-head">
+          <h2 class="space-title">Terrazza delle Lanterne</h2>
+          <span class="space-code">SP-04</span>
+        </div>
+        <p class="space-summary">Spazio all’aperto riparato con essenze mediterranee, illuminazione calda scenografica, zona cocktail e cucina d’appoggio.</p>
+        <div class="space-tags">
+          <span class="tag-chip">Festa privata</span>
+          <span class="tag-chip">Shooting</span>
+          <span class="tag-chip">Mostra</span>
+        </div>
+        <dl class="space-specs">
+          <div>
+            <dt>Capienza</dt>
+            <dd>25 – 220 ospiti</dd>
+          </div>
+          <div>
+            <dt>Allestimenti</dt>
+            <dd>Cocktail lounge, Tavoli imperiali, Dj set</dd>
+          </div>
+          <div>
+            <dt>Dotazioni</dt>
+            <dd>Office catering, Impianto caldo/freddo, Bar</dd>
+          </div>
+        </dl>
+        <form class="avail-form" data-room="Terrazza delle Lanterne">
+          <input type="date" aria-label="Data disponibilità per Terrazza delle Lanterne" required>
+          <button type="submit" class="btn-check">Verifica data</button>
+          <p class="avail-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+    <div class="empty-state" id="emptyState">
+      <h3>Nessuna sala corrisponde ai criteri</h3>
+      <p>Riduci il numero minimo di ospiti oppure cambia tipologia di attività per visualizzare altri spazi.</p>
+      <button type="button" class="btn-check" id="emptyResetBtn">Mostra tutte le sale</button>
+    </div>
+  </section>
+  <section class="info-strip" id="servizi-tecnici">
+    <div class="info-panel">
+      <h3>Allestimenti Modulari</h3>
+      <p>Arredi su ruote, pannelli fonoassorbenti e pedane componibili consentono di adattare ogni sala in tempi ridotti.</p>
+    </div>
+    <div class="info-panel">
+      <h3>Produzione &amp; Luce</h3>
+      <p>Supporto tecnico per conferenze ibride, set fotografici con luce mista o controllata e percorsi espositivi.</p>
+    </div>
+    <div class="info-panel">
+      <h3>Ospitalità &amp; Accessi</h3>
+      <p>Reception dedicata, aree backstage riservate e collegamenti rapidi per fornitori, catering e ospiti.</p>
+    </div>
+  </section>
+</main>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const ACTIVITY_META={
+  tutti:{
+    badge:"Selezione Completa · 4 Ambienti",
+    title:"Architetture pronte per <em>ogni formato</em> di evento.",
+    desc:"Seleziona il tipo di attività e il numero di ospiti per calibrare automaticamente spazi, acustica, allestimenti e tonalità della plancia.",
+    asideTag:"Nota Regia",
+    asideQuote:"“Ogni ambiente nasce per mutare carattere senza snaturare la luce naturale.”",
+    filterHeading:"Filtra per tipo di attività",
+    setup:"90 min",
+    checkLabel:"Verifica data"
+  },
+  conferenza:{
+    badge:"Focus Conferenza · Acustica & Regia",
+    title:"Spazi progettati per <em>conferenze</em> e keynote.",
+    desc:"Visibilità pulita sul palco, amplificazione uniforme, connessione simmetrica e aree per panel, accrediti e networking.",
+    asideTag:"Assetto Conferenza",
+    asideQuote:"“Chiarezza vocale, ritmi serrati e regia integrata per incontri ad alta partecipazione.”",
+    filterHeading:"Attività attiva: Conferenza",
+    setup:"45 min",
+    checkLabel:"Verifica sala conferenza"
+  },
+  shooting:{
+    badge:"Focus Shooting · Luce & Set",
+    title:"Ambienti versatili per <em>shooting</em> foto e video.",
+    desc:"Tagli di luce controllabili, superfici neutre o materiche, zone camerino e accesso diretto per attrezzature e troupe.",
+    asideTag:"Assetto Shooting",
+    asideQuote:"“Dalle prime luci del mattino al blackout totale: controllo preciso su ogni inquadratura.”",
+    filterHeading:"Attività attiva: Shooting",
+    setup:"30 min",
+    checkLabel:"Verifica disponibilità set"
+  },
+  "festa privata":{
+    badge:"Focus Festa Privata · Atmosfera & Convivio",
+    title:"Cornici suggestive per ogni <em>festa privata</em>.",
+    desc:"Illuminazione calda, flussi fluidi tra aperitivo, tavola e intrattenimento e supporto logistico discreto per ospiti e catering.",
+    asideTag:"Assetto Festa Privata",
+    asideQuote:"“Luci morbide, proporzioni accoglienti e spazi pensati per far vivere la serata con naturalezza.”",
+    filterHeading:"Attività attiva: Festa privata",
+    setup:"60 min",
+    checkLabel:"Verifica data evento"
+  },
+  mostra:{
+    badge:"Focus Mostra · Percorsi & Luce Museale",
+    title:"Sale espositive calibrate per ogni <em>mostra</em>.",
+    desc:"Pareti pronte per allestimenti, illuminazione ad alta fedeltà cromatica e percorsi fluidi per inaugurazioni e visite guidate.",
+    asideTag:"Assetto Mostra",
+    asideQuote:"“Ogni parete e ogni fascio luminoso dialoga con l’opera senza distogliere lo sguardo.”",
+    filterHeading:"Attività attiva: Mostra",
+    setup:"120 min",
+    checkLabel:"Verifica periodo mostra"
+  }
+};
+const htmlEl=document.documentElement;
+const themeToggle=document.getElementById("themeToggle");
+const themeLabel=document.getElementById("themeLabel");
+const openDrawer=document.getElementById("openDrawer");
+const closeDrawer=document.getElementById("closeDrawer");
+const sideDrawer=document.getElementById("sideDrawer");
+const drawerBackdrop=document.getElementById("drawerBackdrop");
+const activityPills=document.querySelectorAll(".pill-btn");
+const activitySelect=document.getElementById("activitySelect");
+const guestRange=document.getElementById("guestRange");
+const guestReadout=document.getElementById("guestReadout");
+const resetFilters=document.getElementById("resetFilters");
+const emptyResetBtn=document.getElementById("emptyResetBtn");
+const cards=Array.from(document.querySelectorAll(".space-card"));
+const emptyState=document.getElementById("emptyState");
+const scrollMeter=document.getElementById("scrollMeter");
+const railLinks=document.querySelectorAll(".rail-link");
+const applyTheme=(theme)=>{
+  htmlEl.setAttribute("data-theme",theme);
+  themeLabel.textContent=theme==="light"?"Chiaro":"Scuro";
+};
+themeToggle.addEventListener("click",()=>{
+  const next=htmlEl.getAttribute("data-theme")==="dark"?"light":"dark";
+  applyTheme(next);
+});
+const setDrawerState=(open)=>{
+  sideDrawer.classList.toggle("open",open);
+  drawerBackdrop.classList.toggle("open",open);
+};
+openDrawer.addEventListener("click",()=>setDrawerState(true));
+closeDrawer.addEventListener("click",()=>setDrawerState(false));
+drawerBackdrop.addEventListener("click",()=>setDrawerState(false));
+document.querySelectorAll(".drawer-link").forEach(link=>link.addEventListener("click",()=>setDrawerState(false)));
+let currentActivity="tutti";
+let minGuests=10;
+const syncActivityUI=(act)=>{
+  currentActivity=act;
+  htmlEl.setAttribute("data-activity",act);
+  activitySelect.value=act;
+  activityPills.forEach(btn=>btn.classList.toggle("active",btn.dataset.activity===act));
+  const meta=ACTIVITY_META[act]||ACTIVITY_META.tutti;
+  document.getElementById("activityBadge").textContent=meta.badge;
+  document.getElementById("heroTitle").innerHTML=meta.title;
+  document.getElementById("heroDesc").textContent=meta.desc;
+  document.getElementById("asideTag").textContent=meta.asideTag;
+  document.getElementById("asideQuote").textContent=meta.asideQuote;
+  document.getElementById("filterHeading").textContent=meta.filterHeading;
+  document.getElementById("metricSetup").textContent=meta.setup;
+  document.querySelectorAll(".btn-check").forEach(btn=>{
+    if(!btn.id)btn.textContent=meta.checkLabel;
+  });
+};
+const filterSpaces=()=>{
+  let visibleCount=0;
+  let maxCap=0;
+  cards.forEach(card=>{
+    const list=card.dataset.activities.split(",");
+    const maxG=parseInt(card.dataset.maxGuests,10);
+    const matchesActivity=currentActivity==="tutti"||list.includes(currentActivity);
+    const matchesGuests=maxG>=minGuests;
+    const show=matchesActivity&&matchesGuests;
+    card.classList.toggle("is-hidden",!show);
+    if(show){
+      visibleCount++;
+      if(maxG>maxCap)maxCap=maxG;
+      card.classList.add("is-visible");
+    }
+  });
+  emptyState.classList.toggle("show",visibleCount===0);
+  document.getElementById("metricSpaces").textContent=visibleCount+(visibleCount===1?" Sala":" Sale");
+  document.getElementById("metricMaxCap").textContent=(visibleCount?maxCap:0)+" Ospiti";
+};
+activityPills.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    syncActivityUI(btn.dataset.activity);
+    filterSpaces();
+  });
+});
+activitySelect.addEventListener("change",e=>{
+  syncActivityUI(e.target.value);
+  filterSpaces();
+});
+guestRange.addEventListener("input",e=>{
+  minGuests=parseInt(e.target.value,10);
+  guestReadout.textContent=minGuests+"+ ospiti";
+  filterSpaces();
+});
+const resetAll=()=>{
+  guestRange.value=10;
+  minGuests=10;
+  guestReadout.textContent="10+ ospiti";
+  syncActivityUI("tutti");
+  filterSpaces();
+};
+resetFilters.addEventListener("click",resetAll);
+emptyResetBtn.addEventListener("click",resetAll);
+document.querySelectorAll(".avail-form").forEach(form=>{
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const dateInput=form.querySelector('input[type="date"]');
+    const statusEl=form.querySelector(".avail-status");
+    const chosenDate=dateInput.value;
+    if(!chosenDate)return;
+    const card=form.closest(".space-card");
+    const bookedDate=card.dataset.booked;
+    const roomName=form.dataset.room;
+    if(chosenDate===bookedDate){
+      statusEl.textContent=roomName+": data "+chosenDate+" già opzionata. Prova un altro giorno.";
+    }else{
+      const actText=currentActivity==="tutti"?"qualsiasi attività":currentActivity;
+      statusEl.textContent=roomName+": disponibile il "+chosenDate+" per "+actText+" ("+minGuests+"+ ospiti).";
+    }
+  });
+});
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".space-card,.info-panel").forEach(el=>revealObserver.observe(el));
+const sections=Array.from(document.querySelectorAll("section[id]"));
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  const maxScroll=h.scrollHeight-h.clientHeight;
+  const pct=maxScroll>0?(h.scrollTop/maxScroll)*100:0;
+  scrollMeter.style.width=pct+"%";
+  const pos=window.scrollY+180;
+  let currentId="top-hero";
+  sections.forEach(sec=>{
+    if(sec.offsetTop<=pos)currentId=sec.id;
+  });
+  railLinks.forEach(a=>{
+    a.classList.toggle("active",a.getAttribute("href")==="#"+currentId);
+  });
+},{passive:true});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+filterSpaces();
+})();
+</script>
+</body>
+</html>

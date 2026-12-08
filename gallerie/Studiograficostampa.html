@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torchio &amp; Carta — Studio Grafico e Stampa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e6;--bg-elev:#fbf9f3;--surface:#ece6d8;--ink:#171614;--ink-soft:#4e4b45;--accent:#c83e2b;--accent-2:#1e4d3b;--rule:rgba(23,22,20,.14);--mark:rgba(200,62,43,.32);--shadow:0 18px 45px rgba(23,22,20,.08);--font-display:'Cormorant Garamond',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--radius:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="dark"]{--bg:#121210;--bg-elev:#1a1917;--surface:#22201d;--ink:#f2eee4;--ink-soft:#b4aea2;--accent:#e05642;--accent-2:#4da382;--rule:rgba(242,238,228,.14);--mark:rgba(224,86,66,.35);--shadow:0 20px 50px rgba(0,0,0,.45)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.55;overflow-x:hidden;transition:background .4s var(--ease),color .4s var(--ease)}
+.scroll-meter{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:2000;pointer-events:none}
+.reg-grid{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to bottom,var(--rule) 1px,transparent 1px);background-size:96px 96px}
+.orbit-nav{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:10px;padding:12px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--rule);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.orbit-nav a{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink-soft);text-decoration:none;font-family:var(--font-mono);font-size:11px;transition:.25s var(--ease)}
+.orbit-nav a::before{content:attr(data-tag);position:absolute;right:46px;padding:4px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(6px);transition:.25s var(--ease)}
+.orbit-nav a:hover::before,.orbit-nav a.is-active::before{opacity:1;transform:translateX(0)}
+.orbit-nav a:hover,.orbit-nav a.is-active{background:var(--accent);color:#fff}
+.topbar{position:sticky;top:0;z-index:800;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,5vw,64px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-family:var(--font-display);font-size:21px;font-weight:600;position:relative;animation:floatSlow 6s ease-in-out infinite}
+.brand-mark::after{content:"";position:absolute;inset:-4px;border:1px dashed var(--accent);border-radius:11px;opacity:.65}
+.brand-name{font-family:var(--font-display);font-size:1.35rem;font-weight:600;letter-spacing:.01em}
+.brand-sub{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);display:block}
+.top-actions{display:flex;align-items:center;gap:12px}
+.skew-menu{display:flex;align-items:center;gap:6px;list-style:none}
+.skew-menu a{display:inline-block;padding:7px 14px;font-size:.85rem;font-weight:500;color:var(--ink);text-decoration:none;border-radius:999px;border:1px solid transparent;transition:.25s var(--ease)}
+.skew-menu a:hover{border-color:var(--rule);background:var(--bg-elev);transform:translateY(-1px)}
+.theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--bg-elev);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.35s var(--ease);box-shadow:var(--shadow)}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:rotate(22deg)}
+.theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .icon-moon{display:none}
+[data-theme="dark"] .icon-sun{display:none}
+.wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+section{padding:88px 0;border-bottom:1px solid var(--rule)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--accent)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+.hero{padding:64px 0 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,6vw,5.1rem);margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-lead{font-size:1.05rem;color:var(--ink-soft);max-width:54ch;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-family:var(--font-sans);font-size:.9rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.3s var(--ease)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(200,62,43,.24)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-ghost{background:var(--bg-elev);color:var(--ink);border-color:var(--rule)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.crop-card{position:relative;background:var(--bg-elev);border:1px solid var(--rule);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transform:translateY(calc(var(--py,0)*-18px));transition:transform .2s linear}
+.crop-card::before,.crop-card::after{content:"";position:absolute;width:16px;height:16px;border-color:var(--accent);pointer-events:none}
+.crop-card::before{top:10px;left:10px;border-top:2px solid;border-left:2px solid}
+.crop-card::after{bottom:10px;right:10px;border-bottom:2px solid;border-right:2px solid}
+.spec-svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--surface)}
+.hero-meta{margin-top:16px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-soft)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+.sec-head p{max-width:44ch;color:var(--ink-soft);font-size:.95rem}
+.formats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:end}
+.fmt-box{background:var(--bg-elev);border:1px solid var(--rule);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.35s var(--ease)}
+.fmt-box:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:var(--shadow)}
+.fmt-frame{margin:0 auto 18px;border:1.5px solid var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),var(--surface));position:relative;display:grid;place-items:center;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft)}
+.fmt-frame::before{content:"";position:absolute;inset:5px;border:1px dashed var(--mark)}
+.fmt-a3{width:112px;aspect-ratio:1/1.414}
+.fmt-a4{width:92px;aspect-ratio:1/1.414}
+.fmt-a5{width:74px;aspect-ratio:1/1.414}
+.fmt-card{width:118px;aspect-ratio:85/55}
+.fmt-title{font-family:var(--font-display);font-size:1.55rem;margin-bottom:4px}
+.fmt-dim{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);margin-bottom:8px}
+.fmt-use{font-size:.86rem;color:var(--ink-soft)}
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pkg-card{background:var(--bg-elev);border:1px solid var(--rule);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.35s var(--ease)}
+.pkg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent-2)}
+.pkg-card.featured{border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,var(--bg-elev)),var(--bg-elev))}
+.pkg-card.featured::before{background:var(--accent)}
+.pkg-badge{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:6px;display:block}
+.pkg-title{font-size:1.85rem;margin-bottom:8px}
+.pkg-price{font-family:var(--font-mono);font-size:1.35rem;font-weight:500;color:var(--ink);margin-bottom:12px}
+.pkg-price span{font-size:.8rem;color:var(--ink-soft);font-weight:400}
+.pkg-desc{font-size:.9rem;color:var(--ink-soft);margin-bottom:14px}
+dl.pkg-specs{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding-top:14px;border-top:1px dashed var(--rule);font-size:.84rem}
+dl.pkg-specs dt{font-family:var(--font-mono);font-size:.73rem;text-transform:uppercase;color:var(--ink-soft)}
+dl.pkg-specs dd{color:var(--ink);font-weight:500}
+.calc-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}
+.panel{background:var(--bg-elev);border:1px solid var(--rule);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--font-mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:7px}
+.field select,.field input[type="number"],.field input[type="text"],.field input[type="email"],.field textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:.92rem;transition:.25s var(--ease)}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,62,43,.14)}
+.field input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.range-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-soft)}
+.check-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.chip-opt{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);font-size:.84rem;cursor:pointer;transition:.25s var(--ease)}
+.chip-opt input{accent-color:var(--accent)}
+.quote-box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px;margin-top:12px}
+.quote-total{font-family:var(--font-display);font-size:2.7rem;color:var(--accent);line-height:1.1;margin:8px 0}
+.quote-line{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft);margin-bottom:14px}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.status-msg{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:.88rem;display:none}
+.status-msg.ok{display:block;background:rgba(30,77,59,.14);border:1px solid var(--accent-2);color:var(--ink)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.brand-mark,.crop-card{animation:none;transform:none}}
+@media(max-width:980px){.hero,.calc-layout{grid-template-columns:1fr}.packages-grid,.formats-grid{grid-template-columns:repeat(2,1fr)}.orbit-nav{display:none}}
+@media(max-width:620px){.packages-grid,.formats-grid,.form-2col{grid-template-columns:1fr}.skew-menu{display:none}}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(23,22,20,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--bg-elev);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--rule);box-shadow:0 30px 90px rgba(0,0,0,.45);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--rule);border-radius:50%;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s;font-family:var(--font-sans);line-height:1}
+.dv-popup-close:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:54px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:var(--font-mono)}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(34px,5vw,46px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--ink-soft);font-weight:400;margin-bottom:18px;font-family:var(--font-sans)}
+.dv-popup-note{font-size:12.5px;line-height:1.65;color:var(--ink-soft);opacity:.8;font-family:var(--font-mono)}
+@media(max-width:600px){.dv-popup-content{padding:48px 22px 28px}.dv-popup-title{font-size:34px}.dv-popup-text{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="scroll-meter" id="scrollMeter"></div>
+<div class="reg-grid"></div>
+<nav class="orbit-nav" aria-label="Navigazione rapida">
+  <a href="#formati" data-tag="Formati" class="is-active">01</a>
+  <a href="#pacchetti" data-tag="Pacchetti">02</a>
+  <a href="#preventivo" data-tag="Preventivo">03</a>
+</nav>
+<header class="topbar">
+  <a href="#" class="brand">
+    <div class="brand-mark">TC</div>
+    <div>
+      <span class="brand-name">Torchio &amp; Carta</span>
+      <span class="brand-sub">Studio Grafico &amp; Stampa</span>
+    </div>
+  </a>
+  <div class="top-actions">
+    <ul class="skew-menu">
+      <li><a href="#formati">Formati</a></li>
+      <li><a href="#pacchetti">Pacchetti</a></li>
+      <li><a href="#preventivo">Preventivo</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambia tema chiaro o scuro">
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Impaginazione · Offset · Letterpress</div>
+      <h1>Dalla matrice digitale alla <em>carta viva</em></h1>
+      <p class="hero-lead">Progettiamo identità visive, cataloghi editoriali e tirature stampate con controllo cromatico rigoroso, carte naturali certificate e abbondanze calibrate al decimo di millimetro.</p>
+      <div class="hero-cta">
+        <a href="#preventivo" class="btn btn-primary">Calcola preventivo</a>
+        <a href="#pacchetti" class="btn btn-ghost">Esplora pacchetti</a>
+      </div>
+    </div>
+    <div class="crop-card" id="heroParallax">
+      <svg class="spec-svg" viewBox="0 0 440 310" role="img" aria-label="Schema tecnico di impaginazione con crocini di registro e gabbia editoriale">
+        <rect x="28" y="24" width="384" height="262" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="5 5"/>
+        <rect x="64" y="54" width="312" height="202" fill="none" stroke="#c83e2b" stroke-width="1.2"/>
+        <line x1="14" y1="54" x2="46" y2="54" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="64" y1="10" x2="64" y2="40" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="394" y1="54" x2="426" y2="54" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="376" y1="10" x2="376" y2="40" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="14" y1="256" x2="46" y2="256" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="64" y1="270" x2="64" y2="300" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="394" y1="256" x2="426" y2="256" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="376" y1="270" x2="376" y2="300" stroke="#c83e2b" stroke-width="1.5"/>
+        <rect x="86" y="76" width="136" height="158" rx="4" fill="#c83e2b" fill-opacity=".14" stroke="#c83e2b"/>
+        <line x1="244" y1="84" x2="354" y2="84" stroke="currentColor" stroke-width="3" stroke-opacity=".65"/>
+        <line x1="244" y1="104" x2="338" y2="104" stroke="currentColor" stroke-width="1.5" stroke-opacity=".4"/>
+        <line x1="244" y1="120" x2="348" y2="120" stroke="currentColor" stroke-width="1.5" stroke-opacity=".4"/>
+        <line x1="244" y1="136" x2="312" y2="136" stroke="currentColor" stroke-width="1.5" stroke-opacity=".4"/>
+        <rect x="244" y="162" width="110" height="72" rx="4" fill="#1e4d3b" fill-opacity=".18" stroke="#1e4d3b"/>
+        <circle cx="154" cy="155" r="32" fill="none" stroke="#c83e2b" stroke-width="1.5"/>
+        <line x1="112" y1="155" x2="196" y2="155" stroke="#c83e2b" stroke-opacity=".5"/>
+        <line x1="154" y1="113" x2="154" y2="197" stroke="#c83e2b" stroke-opacity=".5"/>
+      </svg>
+      <div class="hero-meta">
+        <span>ABBONDANZA 3.0 MM</span>
+        <span>PROFILO FOGRA39</span>
+        <span>300 DPI</span>
+      </div>
+    </div>
+  </section>
+  <section id="formati" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Proporzioni &amp; Gabbie</div>
+        <h2>Formati di riferimento</h2>
+      </div>
+      <p>Ogni formato mantiene rapporti geometrici calibrati per leggibilità editoriale, resa fotografica e ottimizzazione del foglio macchina.</p>
+    </div>
+    <div class="formats-grid">
+      <div class="fmt-box">
+        <div class="fmt-frame fmt-a3">A3</div>
+        <div>
+          <div class="fmt-title">Locandina A3</div>
+          <div class="fmt-dim">297 × 420 mm · 1:√2</div>
+          <p class="fmt-use">Affissioni da vetrina, mostre, poster culturali e mappe pieghevoli.</p>
+        </div>
+      </div>
+      <div class="fmt-box">
+        <div class="fmt-frame fmt-a4">A4</div>
+        <div>
+          <div class="fmt-title">Brochure A4</div>
+          <div class="fmt-dim">210 × 297 mm · 1:√2</div>
+          <p class="fmt-use">Company profile, cataloghi tecnici, lookbook e cartelle presentazione.</p>
+        </div>
+      </div>
+      <div class="fmt-box">
+        <div class="fmt-frame fmt-a5">A5</div>
+        <div>
+          <div class="fmt-title">Monografia A5</div>
+          <div class="fmt-dim">148 × 210 mm · 1:√2</div>
+          <p class="fmt-use">Quaderni d'arte, inviti d'autore, menu degustazione e libretti.</p>
+        </div>
+      </div>
+      <div class="fmt-box">
+        <div class="fmt-frame fmt-card">85×55</div>
+        <div>
+          <div class="fmt-title">Biglietto ISO</div>
+          <div class="fmt-dim">85 × 55 mm · ~1.55:1</div>
+          <p class="fmt-use">Biglietti da visita, cartellini prodotto, tag tessili e tessere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="pacchetti" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Servizi &amp; Tirature</div>
+        <h2>Pacchetti di studio e stampa</h2>
+      </div>
+      <p>Soluzioni chiavi in mano che uniscono direzione artistica, prestampa verificata e produzione su carta selezionata.</p>
+    </div>
+    <div class="packages-grid">
+      <article class="pkg-card">
+        <div>
+          <span class="pkg-badge">Essenziale</span>
+          <h3 class="pkg-title">Carta &amp; Identità</h3>
+          <div class="pkg-price">€ 240 <span>+ stampa a tiratura</span></div>
+          <p class="pkg-desc">Impaginazione coordinata per biglietti da visita, carta intestata e cartellini su cartoncino rigido.</p>
+          <dl class="pkg-specs">
+            <dt>Formati</dt><dd>85×55 mm, A4, tag fustellati</dd>
+            <dt>Carte</dt><dd>Cotone 350 g/m² o Riciclata 300 g/m²</dd>
+            <dt>Tempi</dt><dd>4–6 giorni lavorativi</dd>
+          </dl>
+        </div>
+        <a href="#preventivo" class="btn btn-ghost">Richiedi su misura</a>
+      </article>
+      <article class="pkg-card featured">
+        <div>
+          <span class="pkg-badge">Più richiesto</span>
+          <h3 class="pkg-title">Editoria &amp; Brochure</h3>
+          <div class="pkg-price">€ 590 <span>+ stampa a tiratura</span></div>
+          <p class="pkg-desc">Progetto tipografico multipagina con gabbia modulare, cianografica digitale e stampa offset o digitale.</p>
+          <dl class="pkg-specs">
+            <dt>Formati</dt><dd>A4 verticale/orizzontale, A5, square</dd>
+            <dt>Carte</dt><dd>Patina opaca 170 g/m² · Cop. 300 g/m²</dd>
+            <dt>Tempi</dt><dd>7–10 giorni lavorativi</dd>
+          </dl>
+        </div>
+        <a href="#preventivo" class="btn btn-primary">Configura tiratura</a>
+      </article>
+      <article class="pkg-card">
+        <div>
+          <span class="pkg-badge">Edizione limitata</span>
+          <h3 class="pkg-title">Poster &amp; Letterpress</h3>
+          <div class="pkg-price">€ 420 <span>+ stampa a tiratura</span></div>
+          <p class="pkg-desc">Locandine ad alta grammatica visiva e stampe a impressione tattile con tinte Pantone miscelate a mano.</p>
+          <dl class="pkg-specs">
+            <dt>Formati</dt><dd>A3, 50×70 cm, A5 da collezione</dd>
+            <dt>Carte</dt><dd>Acquerello 280 g/m² o Fedrigoni 320 g/m²</dd>
+            <dt>Tempi</dt><dd>6–9 giorni lavorativi</dd>
+          </dl>
+        </div>
+        <a href="#preventivo" class="btn btn-ghost">Calcola costi</a>
+      </article>
+    </div>
+  </section>
+  <section id="preventivo" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Stima Immediata &amp; Brief</div>
+        <h2>Calcolatore e invio specifiche</h2>
+      </div>
+      <p>Seleziona prodotto, formato e quantità per ottenere una stima orientativa, poi invia i dettagli del tuo progetto.</p>
+    </div>
+    <div class="calc-layout">
+      <div class="panel">
+        <h3 style="font-size:1.75rem;margin-bottom:16px">Calcolatore preventivo stampa</h3>
+        <div class="field">
+          <label for="prodType">Tipologia prodotto</label>
+          <select id="prodType">
+            <option value="biglietti" data-base="48">Biglietti da visita (fronte/retro)</option>
+            <option value="brochure" data-base="115">Brochure pieghevole / cataloghetto</option>
+            <option value="locandine" data-base="92">Locandine / poster</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prodFormat">Formato stampa</label>
+          <select id="prodFormat">
+            <option value="85x55" data-mult="0.85">85 × 55 mm (Standard card)</option>
+            <option value="A5" data-mult="1.05">A5 (148 × 210 mm)</option>
+            <option value="A4" data-mult="1.35" selected>A4 (210 × 297 mm)</option>
+            <option value="A3" data-mult="1.85">A3 (297 × 420 mm)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qtyRange">Quantità (copie)</label>
+          <input type="range" id="qtyRange" min="50" max="2000" step="50" value="250">
+          <div class="range-row">
+            <span>Min: 50</span>
+            <input type="number" id="qtyInput" min="25" max="10000" step="25" value="250" style="width:110px;padding:6px 10px">
+            <span>Max: 2000+</span>
+          </div>
+        </div>
+        <div class="check-row">
+          <label class="chip-opt"><input type="checkbox" id="optFinePaper" value="1.2"> Carta cotone / pregiata (+20%)</label>
+          <label class="chip-opt"><input type="checkbox" id="optExpress" value="1.25"> Consegna rapida 48h (+25%)</label>
+        </div>
+        <div class="quote-box">
+          <div style="font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)">Stima indicativa (IVA esclusa)</div>
+          <div class="quote-total" id="quoteTotal">€ 0,00</div>
+          <div class="quote-line" id="quoteBreakdown">Unitario stimato: € 0,00 / pz</div>
+          <button type="button" class="btn btn-primary" id="applyQuoteBtn" style="width:100%">Riporta stima nel modulo</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1.75rem;margin-bottom:16px">Invio specifiche e richiesta preventivo</h3>
+        <form id="briefForm" novalidate>
+          <div class="form-2col">
+            <div class="field">
+              <label for="clientName">Nome o Studio</label>
+              <input type="text" id="clientName" name="clientName" placeholder="Es. Officina Nord" required>
+            </div>
+            <div class="field">
+              <label for="clientEmail">Email di contatto</label>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="nome@azienda.it" required>
+            </div>
+          </div>
+          <div class="form-2col">
+            <div class="field">
+              <label for="paperSpec">Carta desiderata</label>
+              <select id="paperSpec" name="paperSpec">
+                <option value="Patina opaca 170g">Patina opaca 170 g/m²</option>
+                <option value="Cotone naturale 350g">Cotone naturale 350 g/m²</option>
+                <option value="Riciclata certificata 300g">Riciclata certificata 300 g/m²</option>
+                <option value="Cartoncino marcato a feltro">Cartoncino marcato a feltro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="turnaroundSpec">Tempistica prevista</label>
+              <select id="turnaroundSpec" name="turnaroundSpec">
+                <option value="Standard (6-8 gg)">Standard (6–8 giorni)</option>
+                <option value="Express (48-72h)">Express (48–72 ore)</option>
+                <option value="Flessibile">Flessibile / in definizione</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="specsNotes">Specifiche file, finiture e note</label>
+            <textarea id="specsNotes" name="specsNotes" rows="4" placeholder="Indica pagine, colori Pantone, fustelle, rilegatura o link al file PDF/AI..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Invia richiesta di preventivo</button>
+          <div class="status-msg" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("tc_theme");
+if(savedTheme==="dark"||savedTheme==="light"){root.setAttribute("data-theme",savedTheme)}
+themeBtn.addEventListener("click",()=>{
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+root.setAttribute("data-theme",next);
+localStorage.setItem("tc_theme",next);
+});
+const meter=document.getElementById("scrollMeter");
+const parallax=document.getElementById("heroParallax");
+const navLinks=document.querySelectorAll(".orbit-nav a");
+const sections=[...document.querySelectorAll("main section[id]")];
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const onScroll=()=>{
+const h=document.documentElement.scrollHeight-window.innerHeight;
+const pct=h>0?(window.scrollY/h)*100:0;
+meter.style.width=pct+"%";
+if(!reducedMotion&&parallax){
+const factor=Math.min(window.scrollY/600,1);
+parallax.style.setProperty("--py",factor.toFixed(3));
+}
+let activeId=sections[0]?.id||"";
+for(const sec of sections){
+if(window.scrollY+220>=sec.offsetTop){activeId=sec.id}
+}
+navLinks.forEach(a=>a.classList.toggle("is-active",a.getAttribute("href")==="#"+activeId));
+};
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver"in window&&!reducedMotion){
+const io=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}
+});
+},{threshold:0.12});
+reveals.forEach(el=>io.observe(el));
+}else{
+reveals.forEach(el=>el.classList.add("is-visible"));
+}
+const prodType=document.getElementById("prodType");
+const prodFormat=document.getElementById("prodFormat");
+const qtyRange=document.getElementById("qtyRange");
+const qtyInput=document.getElementById("qtyInput");
+const optFinePaper=document.getElementById("optFinePaper");
+const optExpress=document.getElementById("optExpress");
+const quoteTotal=document.getElementById("quoteTotal");
+const quoteBreakdown=document.getElementById("quoteBreakdown");
+const applyQuoteBtn=document.getElementById("applyQuoteBtn");
+const specsNotes=document.getElementById("specsNotes");
+let latestSummary="";
+const calcQuote=()=>{
+const qty=Math.max(25,Number(qtyInput.value)||50);
+const base=Number(prodType.selectedOptions[0].dataset.base)||80;
+const mult=Number(prodFormat.selectedOptions[0].dataset.mult)||1;
+const volFactor=qty<=100?1:qty<=250?.82:qty<=500?.68:qty<=1000?.54:.44;
+let subtotal=(base*mult)+(qty*0.42*mult*volFactor);
+if(optFinePaper.checked){subtotal*=Number(optFinePaper.value)}
+if(optExpress.checked){subtotal*=Number(optExpress.value)}
+const total=Math.round(subtotal*100)/100;
+const unit=total/qty;
+const fmtEur=(n)=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+quoteTotal.textContent=fmtEur(total);
+quoteBreakdown.textContent=`${qty} pz · Formato ${prodFormat.value} · Unitario ~${fmtEur(unit)}`;
+latestSummary=`Stima calcolata: ${prodType.selectedOptions[0].text}, formato ${prodFormat.value}, ${qty} copie -> ${fmtEur(total)} (${fmtEur(unit)}/pz).`;
+};
+qtyRange.addEventListener("input",()=>{qtyInput.value=qtyRange.value;calcQuote()});
+qtyInput.addEventListener("input",()=>{
+const v=Math.min(2000,Math.max(50,Number(qtyInput.value)||50));
+qtyRange.value=v;
+calcQuote();
+});
+[prodType,prodFormat,optFinePaper,optExpress].forEach(el=>el.addEventListener("change",calcQuote));
+calcQuote();
+applyQuoteBtn.addEventListener("click",()=>{
+const current=specsNotes.value.trim();
+specsNotes.value=current?`${current}\n${latestSummary}`:latestSummary;
+specsNotes.focus();
+});
+const briefForm=document.getElementById("briefForm");
+const formStatus=document.getElementById("formStatus");
+briefForm.addEventListener("submit",(e)=>{
+e.preventDefault();
+const name=document.getElementById("clientName").value.trim();
+const email=document.getElementById("clientEmail").value.trim();
+if(!name||!email||!email.includes("@")){
+formStatus.className="status-msg ok";
+formStatus.style.borderColor="var(--accent)";
+formStatus.style.background="rgba(200,62,43,.12)";
+formStatus.textContent="Inserisci un nome e un indirizzo email valido prima di inviare.";
+return;
+}
+formStatus.className="status-msg ok";
+formStatus.style.borderColor="var(--accent-2)";
+formStatus.style.background="rgba(30,77,59,.14)";
+formStatus.textContent=`Richiesta registrata per ${name}. ${latestSummary}`;
+briefForm.reset();
+calcQuote();
+});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

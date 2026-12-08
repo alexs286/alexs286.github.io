@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IL FORNO — Pizzeria Contemporanea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--surface:#fffdf8;--surface-alt:#ebe3d3;--ink:#191613;--ink-muted:#5c5348;--accent:#c83e2b;--accent-soft:rgba(200,62,43,.12);--border:#d6ccb8;--border-strong:#191613;--shadow:0 18px 45px rgba(25,22,19,.08);--radius:14px;--font-display:'Instrument Serif',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;--font-mono:'Space Mono',monospace}
+[data-theme="dark"]{--bg:#12100e;--surface:#1b1815;--surface-alt:#24201c;--ink:#f3ede2;--ink-muted:#a89e90;--accent:#e0533c;--accent-soft:rgba(224,83,60,.16);--border:#332d27;--border-strong:#f3ede2;--shadow:0 20px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.5;overflow-x:hidden;transition:background .35s,color .35s}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent);z-index:120;transition:width .1s linear}
+.rail-nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:10px;padding:12px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.rail-link{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink-muted);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:700;position:relative;transition:.25s}
+.rail-link:hover,.rail-link.active{background:var(--accent);color:#fff}
+.rail-link span{position:absolute;left:48px;background:var(--border-strong);color:var(--bg);padding:4px 10px;border-radius:6px;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(-6px);transition:.2s}
+.rail-link:hover span{opacity:1;transform:translateX(0)}
+.topbar{position:sticky;top:0;z-index:80;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:14px 24px 14px 76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:var(--font-display);font-size:30px;letter-spacing:-.01em;line-height:1}
+.brand-tag{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:11px;cursor:pointer;transition:.25s}
+.pill-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.3s}
+.theme-btn:hover{transform:rotate(18deg) scale(1.05);border-color:var(--accent);color:var(--accent)}
+.hero{max-width:1280px;margin:0 auto;padding:42px 24px 36px 76px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-kicker{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.45}}
+h1{font-family:var(--font-display);font-size:clamp(46px,6.2vw,84px);font-weight:400;line-height:.96;letter-spacing:-.02em;margin-bottom:18px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{color:var(--ink-muted);font-size:15px;max-width:54ch;margin-bottom:24px}
+.hero-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--border);padding-top:20px}
+.spec-box{background:var(--surface-alt);padding:12px 14px;border-radius:10px;border:1px solid var(--border)}
+.spec-val{font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--ink)}
+.spec-lbl{font-size:11px;color:var(--ink-muted)}
+.hero-visual{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);position:relative;min-height:360px;box-shadow:var(--shadow)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;animation:slowPan 18s ease-in-out infinite alternate}
+@keyframes slowPan{0%{transform:scale(1) translateY(0)}100%{transform:scale(1.08) translateY(-10px)}}
+.hero-badge-float{position:absolute;bottom:16px;left:16px;right:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px}
+.marquee-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface-alt);overflow:hidden;padding:11px 0;margin-left:58px}
+.marquee-track{display:flex;gap:36px;width:max-content;animation:marquee 26s linear infinite;font-family:var(--font-mono);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-muted)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.controls-bar{max-width:1280px;margin:28px auto 0;padding:0 24px 0 76px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;transition:.2s}
+.filter-btn:hover{border-color:var(--border-strong)}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.search-wrap{position:relative;flex:1;min-width:240px;max-width:360px}
+.search-wrap input{width:100%;padding:10px 38px 10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:13px;outline:none;transition:.2s}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.clear-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--ink-muted);font-family:var(--font-mono);font-size:12px;cursor:pointer;display:none}
+.clear-btn.visible{display:block}
+.menu-layout{max-width:1280px;margin:24px auto 80px;padding:0 24px 0 76px;display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start}
+.menu-sections{display:flex;flex-direction:column;gap:42px}
+.menu-section{scroll-margin-top:86px;opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.menu-section.in-view{opacity:1;transform:translateY(0)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--border-strong);padding-bottom:10px;margin-bottom:16px;gap:12px}
+.section-title{font-family:var(--font-display);font-size:36px;font-weight:400;line-height:1}
+.section-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-transform:uppercase}
+.pizza-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pizza-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pizza-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.pizza-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:9px}
+.pizza-name{font-weight:700;font-size:16px;line-height:1.25}
+.pizza-price{font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
+.pizza-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag-chip{font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;padding:2px 7px;border-radius:4px;background:var(--surface-alt);color:var(--ink-muted);border:1px solid var(--border)}
+.pizza-dl{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:12.5px}
+.pizza-dl dt{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--ink-muted);padding-top:2px}
+.pizza-dl dd{color:var(--ink)}
+.pizza-foot{display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.add-btn{background:var(--surface-alt);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:6px 11px;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.add-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty-state{background:var(--surface);border:1px dashed var(--border-strong);border-radius:12px;padding:36px 24px;text-align:center;color:var(--ink-muted);font-family:var(--font-mono);font-size:12px;display:none}
+.empty-state.visible{display:block}
+.side-panel{position:sticky;top:86px;display:flex;flex-direction:column;gap:18px}
+.panel-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.panel-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.gallery-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gallery-mini img{width:100%;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--border);transition:transform .3s}
+.gallery-mini img:hover{transform:scale(1.03)}
+.ticket-list{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;margin-bottom:12px}
+.ticket-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:7px 9px;border-radius:8px;background:var(--surface-alt)}
+.ticket-item button{border:none;background:none;color:var(--accent);font-family:var(--font-mono);font-size:12px;cursor:pointer}
+.ticket-total{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:13px;font-weight:700;padding-top:10px;border-top:1px solid var(--border)}
+.primary-cta{width:100%;margin-top:12px;padding:11px;border:none;border-radius:9px;background:var(--accent);color:#fff;font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:.25s}
+.primary-cta:hover{filter:brightness(1.08)}
+.footer{border-top:1px solid var(--border);background:var(--surface);padding:28px 24px 28px 76px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.dv-popup-overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 72%,rgba(0,0,0,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.45);transform:translateY(36px) scale(.94);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--border-strong))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:20px;cursor:pointer;transition:.3s;font-family:var(--font-mono);display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px;font-family:var(--font-mono)}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(34px,5vw,46px);font-weight:400;line-height:1.08;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15px;line-height:1.75;color:var(--ink-muted);margin-bottom:20px;font-family:var(--font-sans)}
+.dv-popup-note{font-size:12px;line-height:1.65;color:var(--ink-muted);font-family:var(--font-mono);background:var(--surface-alt);padding:12px 14px;border-radius:10px;border:1px solid var(--border)}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.menu-layout{grid-template-columns:1fr}.side-panel{position:static}}
+@media(max-width:720px){.rail-nav{display:none}.topbar-inner,.hero,.controls-bar,.menu-layout,.footer{padding-left:18px;padding-right:18px}.marquee-strip{margin-left:0}.pizza-grid{grid-template-columns:1fr}.hero-specs{grid-template-columns:1fr}.dv-popup-content{padding:48px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav class="rail-nav" aria-label="Navigazione sezioni menu">
+  <a class="rail-link active" href="#classiche" data-sec="classiche">01<span>Classiche</span></a>
+  <a class="rail-link" href="#contemporanee" data-sec="contemporanee">02<span>Contemporanee</span></a>
+  <a class="rail-link" href="#stagionali" data-sec="stagionali">03<span>Stagionali</span></a>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-name">Il Forno</span>
+      <span class="brand-tag">72h Maturazione</span>
+    </a>
+    <div class="top-actions">
+      <button class="pill-btn" id="openNoticeBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Nota
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+        <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-kicker"><span class="pulse-dot"></span> Cottura su pietra refrattaria · 465 °C</div>
+    <h1>Cornicione alto,<br>cuore <em>vivo</em>.</h1>
+    <p class="hero-sub">Impasto diretto ad alta idratazione con biga e lievito madre, macinato a pietra e steso a mano. Carta essenziale divisa per anime di forno, filtri rapidi e ricerca istantanea sugli ingredienti.</p>
+    <div class="hero-specs">
+      <div class="spec-box">
+        <div class="spec-val">78%</div>
+        <div class="spec-lbl">Idratazione impasto base</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val">72 h</div>
+        <div class="spec-lbl">Maturazione a 4 °C</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val">75 sec</div>
+        <div class="spec-lbl">Cottura a platea viva</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80" alt="Pizza contemporanea appena sfornata con cornicione alveolato e basilico fresco">
+    <div class="hero-badge-float">
+      <span><strong>Impasto GF</strong> disponibile su richiesta</span>
+      <span>Sala &amp; Asporto</span>
+    </div>
+  </div>
+</section>
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Farina Tipo 1 macinata a pietra</span>
+    <span>•</span>
+    <span>Fior di latte d'Agerola</span>
+    <span>•</span>
+    <span>Pomodoro San Marzano DOP</span>
+    <span>•</span>
+    <span>Olio EVO monocultivar</span>
+    <span>•</span>
+    <span>Impasto senza glutine certificato</span>
+    <span>•</span>
+    <span>Farina Tipo 1 macinata a pietra</span>
+    <span>•</span>
+    <span>Fior di latte d'Agerola</span>
+    <span>•</span>
+    <span>Pomodoro San Marzano DOP</span>
+    <span>•</span>
+    <span>Olio EVO monocultivar</span>
+    <span>•</span>
+    <span>Impasto senza glutine certificato</span>
+    <span>•</span>
+  </div>
+</div>
+<div class="controls-bar">
+  <div class="filter-group" role="group" aria-label="Filtra pizze per tipologia">
+    <button class="filter-btn active" data-filter="all">Tutte</button>
+    <button class="filter-btn" data-filter="rossa">Rossa</button>
+    <button class="filter-btn" data-filter="bianca">Bianca</button>
+    <button class="filter-btn" data-filter="vegetariana">Vegetariana</button>
+    <button class="filter-btn" data-filter="senza-glutine">Senza Glutine</button>
+  </div>
+  <div class="search-wrap">
+    <input type="search" id="ingredientSearch" placeholder="Cerca ingrediente (es. nduja, funghi, bufala...)" autocomplete="off">
+    <button class="clear-btn" id="clearSearch" type="button" aria-label="Pulisci ricerca">✕</button>
+  </div>
+</div>
+<main class="menu-layout">
+  <div class="menu-sections">
+    <section class="menu-section" id="classiche" data-section="classiche">
+      <div class="section-head">
+        <h2 class="section-title">Pizze Classiche</h2>
+        <span class="section-meta" data-count="classiche">4 proposte</span>
+      </div>
+      <div class="pizza-grid" id="grid-classiche"></div>
+    </section>
+    <section class="menu-section" id="contemporanee" data-section="contemporanee">
+      <div class="section-head">
+        <h2 class="section-title">Pizze Contemporanee</h2>
+        <span class="section-meta" data-count="contemporanee">4 proposte</span>
+      </div>
+      <div class="pizza-grid" id="grid-contemporanee"></div>
+    </section>
+    <section class="menu-section" id="stagionali" data-section="stagionali">
+      <div class="section-head">
+        <h2 class="section-title">Stagionali del Forno</h2>
+        <span class="section-meta" data-count="stagionali">4 proposte</span>
+      </div>
+      <div class="pizza-grid" id="grid-stagionali"></div>
+    </section>
+    <div class="empty-state" id="emptyState">
+      Nessuna pizza corrisponde al filtro o all'ingrediente selezionato. Prova a reimpostare i criteri.
+    </div>
+  </div>
+  <aside class="side-panel">
+    <div class="panel-box">
+      <div class="panel-title"><span>Dettagli dal Forno</span><span>02</span></div>
+      <div class="gallery-mini">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" alt="Pizza margherita con mozzarella fusa e foglie di basilico">
+        <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" alt="Taglio di pizza artigianale con condimento abbondante">
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-muted)">Ogni disco è steso a mano mantenendo una spalla alveolata e una base sottile ma sostenuta.</p>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title"><span>Bozza Comanda</span><span id="ticketCount">0</span></div>
+      <ul class="ticket-list" id="ticketList">
+        <li style="font-size:12px;color:var(--ink-muted);text-align:center;padding:12px 0">Clicca "+ Aggiungi" su una pizza per comporre la comanda.</li>
+      </ul>
+      <div class="ticket-total">
+        <span>Totale stimato</span>
+        <span id="ticketTotal">€ 0,00</span>
+      </div>
+      <button class="primary-cta" id="clearTicketBtn" type="button">Svuota comanda</button>
+    </div>
+  </aside>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <span>IL FORNO · Via della Platea 18 · Mar–Dom 18:30–23:30</span>
+    <span>Carta dimostrativa · Prezzi espressi in Euro</span>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+const PIZZAS = [
+  {
+    id: 1,
+    section: "classiche",
+    name: "Margherita Verace",
+    price: 9.50,
+    categories: ["rossa", "vegetariana", "senza-glutine"],
+    dough: "Tipo 1 + biga 72h (disp. GF)",
+    toppings: "Pomodoro pelato schiacciato a mano, fior di latte, basilico fresco, olio EVO"
+  },
+  {
+    id: 2,
+    section: "classiche",
+    name: "Marinara Antica",
+    price: 8.00,
+    categories: ["rossa", "vegetariana", "senza-glutine"],
+    dough: "Tipo 1 + lievito madre 72h (disp. GF)",
+    toppings: "Pomodoro rosso vivo, aglio rosso affettato sottile, origano di montagna, olio EVO"
+  },
+  {
+    id: 3,
+    section: "classiche",
+    name: "Romana con Capperi",
+    price: 11.00,
+    categories: ["rossa", "senza-glutine"],
+    dough: "Tipo 1 maturazione 48h (disp. GF)",
+    toppings: "Pomodoro, fior di latte, alici del Cantabrico, capperi di Salina dissalati, olive taggiasche"
+  },
+  {
+    id: 4,
+    section: "classiche",
+    name: "Quattro Formaggi",
+    price: 12.00,
+    categories: ["bianca", "vegetariana"],
+    dough: "Tipo 1 ad alta idratazione 72h",
+    toppings: "Fior di latte, gorgonzola dolce, provola affumicata, fonduta di stagionato 24 mesi, pepe nero"
+  },
+  {
+    id: 5,
+    section: "contemporanee",
+    name: "Nduja & Stracciatella",
+    price: 13.50,
+    categories: ["rossa"],
+    dough: "Farina macinata a pietra 78% idratazione",
+    toppings: "Passata cotta a bassa temperatura, nduja piccante artigianale, stracciatella fresca a crudo, taralli sbriciolati"
+  },
+  {
+    id: 6,
+    section: "contemporanee",
+    name: "Cacio, Pepe & Carciofi",
+    price: 13.00,
+    categories: ["bianca", "vegetariana", "senza-glutine"],
+    dough: "Biga e farro monococco 72h (disp. GF)",
+    toppings: "Crema di pecorino e pepe Sarawak, carciofi arrostiti, fior di latte, scorza di limone candita"
+  },
+  {
+    id: 7,
+    section: "contemporanee",
+    name: "Mortadella al Pistacchio",
+    price: 14.00,
+    categories: ["bianca"],
+    dough: "Impasto contemporaneo 72h a cornicione pronunciato",
+    toppings: "Fior di latte, mortadella a fette sottili in uscita, granella di pistacchio tostato, crema di ricotta salata"
+  },
+  {
+    id: 8,
+    section: "contemporanee",
+    name: "Melanzana Rossa & Provola",
+    price: 12.50,
+    categories: ["rossa", "vegetariana"],
+    dough: "Tipo 1 e semola rimacinata 72h",
+    toppings: "Pomodoro arrosto, melanzane grigliate, provola affumicata, cialda croccante di pane, menta"
+  },
+  {
+    id: 9,
+    section: "stagionali",
+    name: "Zucca Violina & Rosmarino",
+    price: 13.00,
+    categories: ["bianca", "vegetariana", "senza-glutine"],
+    dough: "Tipo 1 + castagno 72h (disp. GF)",
+    toppings: "Vellutata di zucca al forno, fior di latte, funghi cardoncelli trifolati, aghi di rosmarino"
+  },
+  {
+    id: 10,
+    section: "stagionali",
+    name: "Porcini d'Autunno",
+    price: 14.50,
+    categories: ["bianca", "vegetariana"],
+    dough: "Impasto a lunga maturazione 72h",
+    toppings: "Fior di latte, funghi porcini spadellati con aglio e prezzemolo, crema di castagne, olio al timo"
+  },
+  {
+    id: 11,
+    section: "stagionali",
+    name: "Cavolo Nero & Salsiccia",
+    price: 13.50,
+    categories: ["bianca"],
+    dough: "Tipo 1 ad alta idratazione 72h",
+    toppings: "Fior di latte, cavolo nero croccante in forno, salsiccia sgranata al finocchietto, peperoncino in fiocchi"
+  },
+  {
+    id: 12,
+    section: "stagionali",
+    name: "Friarielli & Pomodorino Giallo",
+    price: 13.50,
+    categories: ["rossa", "vegetariana", "senza-glutine"],
+    dough: "Tipo 1 maturazione 72h (disp. GF)",
+    toppings: "Pomodorino giallo confit, friarielli ripassati, provola, mandorle tostate a lamelle"
+  }
+];
+const LABELS = {
+  rossa: "Rossa",
+  bianca: "Bianca",
+  vegetariana: "Vegetariana",
+  "senza-glutine": "Senza Glutine"
+};
+let activeFilter = "all";
+let searchQuery = "";
+let ticket = [];
+const fmtEur = n => "€ " + n.toFixed(2).replace(".", ",");
+function renderMenu() {
+  const q = searchQuery.trim().toLowerCase();
+  const sections = ["classiche", "contemporanee", "stagionali"];
+  let totalVisible = 0;
+  sections.forEach(sec => {
+    const grid = document.getElementById("grid-" + sec);
+    const counter = document.querySelector(`[data-count="${sec}"]`);
+    const filtered = PIZZAS.filter(p => {
+      if (p.section !== sec) return false;
+      const matchCat = activeFilter === "all" || p.categories.includes(activeFilter);
+      const matchText = !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.toppings.toLowerCase().includes(q) ||
+        p.dough.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+    totalVisible += filtered.length;
+    counter.textContent = filtered.length === 1 ? "1 proposta" : `${filtered.length} proposte`;
+    grid.innerHTML = filtered.map(p => `
+      <article class="pizza-card">
+        <div>
+          <div class="pizza-top">
+            <div>
+              <div class="pizza-name">${p.name}</div>
+              <div class="pizza-tags">
+                ${p.categories.map(c => `<span class="tag-chip">${LABELS[c]}</span>`).join("")}
+              </div>
+            </div>
+            <div class="pizza-price">${fmtEur(p.price)}</div>
+          </div>
+          <dl class="pizza-dl" style="margin-top:10px">
+            <dt>Impasto</dt>
+            <dd>${p.dough}</dd>
+            <dt>Topping</dt>
+            <dd>${p.toppings}</dd>
+          </dl>
+        </div>
+        <div class="pizza-foot">
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted)">#${String(p.id).padStart(2,"0")}</span>
+          <button class="add-btn" type="button" data-add="${p.id}">+ Aggiungi</button>
+        </div>
+      </article>
+    `).join("");
+  });
+  document.getElementById("emptyState").classList.toggle("visible", totalVisible === 0);
+  document.querySelectorAll("[data-add]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pizza = PIZZAS.find(x => x.id === Number(btn.dataset.add));
+      if (pizza) {
+        ticket.push(pizza);
+        renderTicket();
+      }
+    });
+  });
+}
+function renderTicket() {
+  const list = document.getElementById("ticketList");
+  const countEl = document.getElementById("ticketCount");
+  const totalEl = document.getElementById("ticketTotal");
+  countEl.textContent = ticket.length;
+  if (!ticket.length) {
+    list.innerHTML = `<li style="font-size:12px;color:var(--ink-muted);text-align:center;padding:12px 0">Clicca "+ Aggiungi" su una pizza per comporre la comanda.</li>`;
+    totalEl.textContent = fmtEur(0);
+    return;
+  }
+  list.innerHTML = ticket.map((item, idx) => `
+    <li class="ticket-item">
+      <span>${item.name} <strong>(${fmtEur(item.price)})</strong></span>
+      <button type="button" data-rm="${idx}" aria-label="Rimuovi ${item.name}">✕</button>
+    </li>
+  `).join("");
+  const sum = ticket.reduce((acc, cur) => acc + cur.price, 0);
+  totalEl.textContent = fmtEur(sum);
+  list.querySelectorAll("[data-rm]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ticket.splice(Number(btn.dataset.rm), 1);
+      renderTicket();
+    });
+  });
+}
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderMenu();
+  });
+});
+const searchInput = document.getElementById("ingredientSearch");
+const clearSearch = document.getElementById("clearSearch");
+searchInput.addEventListener("input", e => {
+  searchQuery = e.target.value;
+  clearSearch.classList.toggle("visible", searchQuery.length > 0);
+  renderMenu();
+});
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  clearSearch.classList.remove("visible");
+  renderMenu();
+  searchInput.focus();
+});
+document.getElementById("clearTicketBtn").addEventListener("click", () => {
+  ticket = [];
+  renderTicket();
+});
+const themeBtn = document.getElementById("themeToggle");
+const sunIcon = document.getElementById("sunIcon");
+const moonIcon = document.getElementById("moonIcon");
+function applyTheme(dark) {
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  sunIcon.style.display = dark ? "block" : "none";
+  moonIcon.style.display = dark ? "none" : "block";
+}
+themeBtn.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  applyTheme(!isDark);
+});
+const progressBar = document.getElementById("scrollProgress");
+const railLinks = document.querySelectorAll(".rail-link");
+const secEls = document.querySelectorAll(".menu-section");
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  let currentId = "classiche";
+  secEls.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if (top < window.innerHeight * 0.45) {
+      currentId = sec.dataset.section;
+    }
+  });
+  railLinks.forEach(link => {
+    link.classList.toggle("active", link.dataset.sec === currentId);
+  });
+}, { passive: true });
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in-view");
+    }
+  });
+}, { threshold: 0.12 });
+secEls.forEach(sec => observer.observe(sec));
+(()=>{
+  const p = document.getElementById("dvPopup");
+  const b = document.getElementById("dvPopupClose");
+  const openBtn = document.getElementById("openNoticeBtn");
+  const show = () => {
+    p.classList.add("active");
+    document.body.style.overflow = "hidden";
+  };
+  const hide = () => {
+    p.classList.remove("active");
+    document.body.style.overflow = "";
+  };
+  setTimeout(show, 1800);
+  b.onclick = hide;
+  openBtn.onclick = show;
+  p.onclick = e => { if (e.target === p) hide(); };
+})();
+renderMenu();
+renderTicket();
+</script>
+</body>
+</html>

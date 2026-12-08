@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marechiaro Charter — Noleggio Barche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fa;--surface:#ffffff;--surface-alt:#e8f1f5;--text:#0c2330;--muted:#486878;--accent:#0b6e8a;--accent-2:#c88a4b;--border:rgba(12,35,48,.12);--glass:rgba(255,255,255,.72);--shadow:0 18px 45px rgba(12,35,48,.08);--bar-grad:linear-gradient(90deg,#0b6e8a,#c88a4b)}
+[data-theme="dark"]{--bg:#07151d;--surface:#0d212c;--surface-alt:#122b39;--text:#e8f2f6;--muted:#8fb0c2;--accent:#28b4d4;--accent-2:#e2a663;--border:rgba(232,242,246,.14);--glass:rgba(13,33,44,.72);--shadow:0 22px 55px rgba(0,0,0,.45);--bar-grad:linear-gradient(90deg,#28b4d4,#e2a663)}
+[data-activity="patente"]{--accent:#0f5c7a;--accent-2:#d4883a}
+[data-activity="senza-patente"]{--accent:#148278;--accent-2:#e09f5a}
+[data-activity="tramonto"]{--accent:#9e4f3b;--accent-2:#eab068}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden;transition:background .45s ease,color .45s ease}
+.topbar{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5%;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;letter-spacing:.04em;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent-2);display:inline-block;animation:pulseWave 2.8s ease-in-out infinite}
+@keyframes pulseWave{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.45);opacity:1}}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill-group{display:flex;background:var(--surface-alt);padding:4px;border-radius:999px;border:1px solid var(--border)}
+.pill-btn{border:none;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .25s ease;font-family:'Inter',sans-serif}
+.pill-btn.active,.pill-btn:hover{background:var(--accent);color:#fff}
+.theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:500;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease;font-family:'Inter',sans-serif}
+.theme-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.hero{position:relative;padding:72px 5% 60px;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent 48%),radial-gradient(circle at 12% 80%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 52%),var(--bg);border-bottom:1px solid var(--border);transition:background .45s ease}
+.hero-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:600;color:var(--accent);margin-bottom:14px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4.6vw,4rem);font-weight:600;line-height:1.08;margin-bottom:16px}
+.hero p{color:var(--muted);font-size:1rem;max-width:58ch;margin-bottom:24px}
+.ambient-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.ambient-item span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.ambient-item strong{font-size:1.05rem;color:var(--text);font-weight:600}
+.drift-badge{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:gentleFloat 6s ease-in-out infinite}
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.drift-badge .tag{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.drift-badge h2{font-family:'Cormorant Garamond',serif;font-size:1.85rem;margin:6px 0 10px}
+.drift-badge p{font-size:.9rem;color:var(--muted)}
+.fleet-section{max-width:1280px;margin:0 auto;padding:64px 5%}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.section-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:600}
+.section-head p{color:var(--muted);max-width:46ch;font-size:.94rem}
+.boat-list{display:flex;flex-direction:column;gap:34px}
+.boat-card{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow);opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),border-color .3s ease,background .35s ease}
+.boat-card.is-visible{opacity:1;transform:translateY(0)}
+.boat-card:hover{border-color:var(--accent)}
+.boat-card.is-selected{border-color:var(--accent-2);box-shadow:0 22px 55px color-mix(in srgb,var(--accent-2) 18%,transparent)}
+.boat-card.hidden-boat{display:none}
+.boat-figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16 / 9;background:var(--surface-alt)}
+.boat-figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.boat-card:hover .boat-figure img{transform:scale(1.03)}
+.boat-overlay-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);font-size:.82rem;font-weight:500}
+.boat-overlay-bar .price{color:var(--accent);font-weight:600;font-size:.95rem}
+.boat-content h3{font-family:'Cormorant Garamond',serif;font-size:1.95rem;margin-bottom:8px}
+.boat-desc{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.boat-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.boat-specs div{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.boat-specs dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.boat-specs dd{font-size:.92rem;font-weight:600;color:var(--text);margin-top:2px}
+.select-boat-btn{background:var(--accent);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-size:.88rem;font-weight:500;cursor:pointer;transition:transform .2s ease,opacity .2s ease,background .3s ease;font-family:'Inter',sans-serif}
+.select-boat-btn:hover{transform:translateY(-2px);opacity:.94}
+.booking-section{max-width:1280px;margin:0 auto 80px;padding:0 5%}
+.booking-box{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+.booking-box h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:8px}
+.booking-sub{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:.8rem;font-weight:500;color:var(--muted)}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;font-family:'Inter',sans-serif;transition:border-color .2s ease}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.submit-btn{margin-top:20px;width:100%;padding:14px 22px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .2s ease,background .3s ease;font-family:'Inter',sans-serif}
+.submit-btn:hover{transform:translateY(-2px)}
+.quote-panel{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.quote-panel h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem}
+.quote-rows{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0}
+.quote-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.quote-row strong{color:var(--text)}
+.quote-total{display:flex;justify-content:space-between;align-items:baseline}
+.quote-total span{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.quote-total strong{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--accent)}
+.quote-status{font-size:.82rem;color:var(--accent-2);min-height:1.2em}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(7,21,29,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:var(--bar-grad)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:var(--surface-alt);color:var(--accent);font-size:22px;cursor:pointer;transition:.35s;font-family:'Inter',sans-serif}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:56px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:var(--surface-alt);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-family:'Inter',sans-serif}
+.dv-popup-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,48px);font-weight:400;line-height:1.1;color:var(--text);margin-bottom:18px}
+.dv-popup-text{font-size:16px;line-height:1.8;color:var(--muted);font-weight:400;margin-bottom:22px;font-family:'Inter',sans-serif}
+.dv-popup-note{font-size:13px;line-height:1.7;color:var(--muted);opacity:.85;font-family:'Inter',sans-serif}
+@media(max-width:920px){.hero-inner,.boat-card,.booking-box{grid-template-columns:1fr}.ambient-strip{grid-template-columns:1fr}}
+@media(max-width:600px){.form-grid,.boat-specs{grid-template-columns:1fr}.dv-popup-content{padding:50px 24px 30px}.dv-popup-title{font-size:34px}.dv-popup-text{font-size:15px}.topbar{padding:12px 4%}}
+</style>
+</head>
+<body data-activity="all" data-theme="light">
+<header class="topbar">
+  <a href="#" class="brand"><span class="brand-dot"></span>Marechiaro</a>
+  <div class="controls">
+    <div class="pill-group" role="group" aria-label="Attività di navigazione">
+      <button type="button" class="pill-btn active" data-filter="all">Tutte</button>
+      <button type="button" class="pill-btn" data-filter="senza-patente">Senza patente</button>
+      <button type="button" class="pill-btn" data-filter="patente">Con patente</button>
+      <button type="button" class="pill-btn" data-filter="tramonto">Tramonto</button>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle">Modalità Scura</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow" id="heroEyebrow">Costa &amp; Calette · Noleggio Giornaliero</span>
+      <h1 id="heroTitle">La costa vista dal mare, con il ritmo che scegli tu.</h1>
+      <p id="heroDesc">Seleziona l'esperienza di navigazione per adattare flotta, atmosfera e consigli di rotta. Imbarcazioni igienizzate, dotazioni complete e preventivo trasparente.</p>
+      <div class="ambient-strip">
+        <div class="ambient-item"><span>Vento Medio</span><strong id="metaWind">9 nodi · Maestrale</strong></div>
+        <div class="ambient-item"><span>Mare</span><strong id="metaSea">Calmo · Onda 0,3 m</strong></div>
+        <div class="ambient-item"><span>Rotta Consigliata</span><strong id="metaRoute">Baia Azzurra &amp; Faraglioni</strong></div>
+      </div>
+    </div>
+    <div class="drift-badge">
+      <span class="tag" id="cardTag">Esperienza Selezionata</span>
+      <h2 id="cardTitle">Navigazione Libera</h2>
+      <p id="cardText">Ideale per esplorare calette riparate e soste bagno senza fretta. Filtra per patente o passeggeri e calcola subito il preventivo.</p>
+    </div>
+  </div>
+</section>
+<main class="fleet-section" id="flotta">
+  <div class="section-head">
+    <div>
+      <h2 id="fleetHeading">Flotta Costiera</h2>
+      <p id="fleetSub">Ogni imbarcazione è pronta all'ormeggio con tendalino, doccetta dolce e radio VHF.</p>
+    </div>
+  </div>
+  <div class="boat-list">
+    <article class="boat-card" data-license="senza-patente" data-sunset="no" data-max="5" data-rate="140" data-name="Zefiro 550 Open">
+      <figure class="boat-figure">
+        <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=80" alt="Motoscafo open bianco ancorato in acque turchesi" loading="lazy">
+        <figcaption class="boat-overlay-bar">
+          <span>Senza patente · Guida autonoma</span>
+          <span class="price">€140 / giorno</span>
+        </figcaption>
+      </figure>
+      <div class="boat-content">
+        <h3>Zefiro 550 Open</h3>
+        <p class="boat-desc">Agile e maneggevole per coppie o famiglie che desiderano raggiungere le cale più vicine in autonomia.</p>
+        <dl class="boat-specs">
+          <div><dt>Lunghezza</dt><dd>5,50 m</dd></div>
+          <div><dt>Posti</dt><dd>Fino a 5</dd></div>
+          <div><dt>Patente</dt><dd>Non richiesta (40 CV)</dd></div>
+        </dl>
+        <button type="button" class="select-boat-btn" data-select-boat="Zefiro 550 Open">Seleziona per preventivo</button>
+      </div>
+    </article>
+    <article class="boat-card" data-license="senza-patente" data-sunset="yes" data-max="6" data-rate="175" data-name="Scirocco 19 Sundeck">
+      <figure class="boat-figure">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="Imbarcazione sundeck con prendisole lungo la costa al tramonto" loading="lazy">
+        <figcaption class="boat-overlay-bar">
+          <span>Senza patente · Ottima al tramonto</span>
+          <span class="price">€175 / giorno</span>
+        </figcaption>
+      </figure>
+      <div class="boat-content">
+        <h3>Scirocco 19 Sundeck</h3>
+        <p class="boat-desc">Ampio prendisole a prua e cuscinerie chiare per godersi il sole di giorno o il rientro dorato del tardo pomeriggio.</p>
+        <dl class="boat-specs">
+          <div><dt>Lunghezza</dt><dd>5,90 m</dd></div>
+          <div><dt>Posti</dt><dd>Fino a 6</dd></div>
+          <div><dt>Patente</dt><dd>Non richiesta (40 CV)</dd></div>
+        </dl>
+        <button type="button" class="select-boat-btn" data-select-boat="Scirocco 19 Sundeck">Seleziona per preventivo</button>
+      </div>
+    </article>
+    <article class="boat-card" data-license="patente" data-sunset="yes" data-max="8" data-rate="290" data-name="Libeccio 24 Cruiser">
+      <figure class="boat-figure">
+        <img src="https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=1200&q=80" alt="Imbarcazione a motore in navigazione su mare aperto" loading="lazy">
+        <figcaption class="boat-overlay-bar">
+          <span>Con patente · Crociere costiere</span>
+          <span class="price">€290 / giorno</span>
+        </figcaption>
+      </figure>
+      <div class="boat-content">
+        <h3>Libeccio 24 Cruiser</h3>
+        <p class="boat-desc">Scafo stabile e potente per esplorare isole limitrofe, tratti di costa più esposti e uscite serali con equipaggio.</p>
+        <dl class="boat-specs">
+          <div><dt>Lunghezza</dt><dd>7,40 m</dd></div>
+          <div><dt>Posti</dt><dd>Fino a 8</dd></div>
+          <div><dt>Patente</dt><dd>Richiesta (150 CV)</dd></div>
+        </dl>
+        <button type="button" class="select-boat-btn" data-select-boat="Libeccio 24 Cruiser">Seleziona per preventivo</button>
+      </div>
+    </article>
+    <article class="boat-card" data-license="patente" data-sunset="no" data-max="10" data-rate="360" data-name="Grecale 28 Touring">
+      <figure class="boat-figure">
+        <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=80" alt="Barca da turismo moderna ormeggiata in porto costiero" loading="lazy">
+        <figcaption class="boat-overlay-bar">
+          <span>Con patente · Gruppi e giornate lunghe</span>
+          <span class="price">€360 / giorno</span>
+        </figcaption>
+      </figure>
+      <div class="boat-content">
+        <h3>Grecale 28 Touring</h3>
+        <p class="boat-desc">Spazi generosi, ghiacciaia integrata e plancetta poppa comoda per gruppi numerosi fino a dieci ospiti.</p>
+        <dl class="boat-specs">
+          <div><dt>Lunghezza</dt><dd>8,50 m</dd></div>
+          <div><dt>Posti</dt><dd>Fino a 10</dd></div>
+          <div><dt>Patente</dt><dd>Richiesta (225 CV)</dd></div>
+        </dl>
+        <button type="button" class="select-boat-btn" data-select-boat="Grecale 28 Touring">Seleziona per preventivo</button>
+      </div>
+    </article>
+  </div>
+</main>
+<section class="booking-section" id="preventivo">
+  <div class="booking-box">
+    <form id="quoteForm">
+      <h2 id="formTitle">Calcola il Preventivo</h2>
+      <p class="booking-sub" id="formSub">Imposta patente, numero di passeggeri e giorni di noleggio per aggiornare il totale in tempo reale.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="licenseFilter">Requisito patente</label>
+          <select id="licenseFilter">
+            <option value="all">Qualsiasi (con o senza patente)</option>
+            <option value="senza-patente">Senza patente</option>
+            <option value="patente">Con patente nautica</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="passengersInput">Numero passeggeri</label>
+          <input type="number" id="passengersInput" min="1" max="12" value="4" required>
+        </div>
+        <div class="field">
+          <label for="daysInput">Giorni di noleggio</label>
+          <input type="number" id="daysInput" min="1" max="30" value="1" required>
+        </div>
+        <div class="field">
+          <label for="boatSelect">Imbarcazione</label>
+          <select id="boatSelect"></select>
+        </div>
+        <div class="field">
+          <label for="guestName">Nome e cognome</label>
+          <input type="text" id="guestName" placeholder="Es. Elena Conti" required>
+        </div>
+        <div class="field">
+          <label for="guestEmail">Email</label>
+          <input type="email" id="guestEmail" placeholder="nome@esempio.it" required>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitQuote">Conferma Richiesta Preventivo</button>
+    </form>
+    <aside class="quote-panel" aria-live="polite">
+      <div>
+        <h3>Riepilogo Preventivo</h3>
+        <div class="quote-rows">
+          <div class="quote-row"><span>Imbarcazione</span><strong id="sumBoat">—</strong></div>
+          <div class="quote-row"><span>Tariffa giornaliera</span><strong id="sumRate">€0</strong></div>
+          <div class="quote-row"><span>Durata</span><strong id="sumDays">1 giorno</strong></div>
+          <div class="quote-row"><span>Passeggeri</span><strong id="sumPax">4 ospiti</strong></div>
+        </div>
+      </div>
+      <div>
+        <div class="quote-total">
+          <span>Totale Stimato</span>
+          <strong id="sumTotal">€0</strong>
+        </div>
+        <p class="quote-status" id="quoteStatus"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;p.onclick=e=>{if(e.target===p)c()};
+const activityConfig={
+  all:{
+    eyebrow:"Costa & Calette · Noleggio Giornaliero",
+    title:"La costa vista dal mare, con il ritmo che scegli tu.",
+    desc:"Seleziona l'esperienza di navigazione per adattare flotta, atmosfera e consigli di rotta. Imbarcazioni igienizzate, dotazioni complete e preventivo trasparente.",
+    wind:"9 nodi · Maestrale",
+    sea:"Calmo · Onda 0,3 m",
+    route:"Baia Azzurra & Faraglioni",
+    tag:"Esperienza Selezionata",
+    cardTitle:"Navigazione Libera",
+    cardText:"Ideale per esplorare calette riparate e soste bagno senza fretta. Filtra per patente o passeggeri e calcola subito il preventivo.",
+    fleetHeading:"Flotta Costiera",
+    fleetSub:"Ogni imbarcazione è pronta all'ormeggio con tendalino, doccetta dolce e radio VHF."
+  },
+  "senza-patente":{
+    eyebrow:"Guida Autonoma · Motori 40 CV",
+    title:"Prendi il timone senza patente e scopri le cale vicine.",
+    desc:"Motoscafo open e sundeck pensati per chi cerca semplicità, briefing iniziale incluso e massima libertà lungo la costa.",
+    wind:"7 nodi · Brezza leggera",
+    sea:"Piatti · Onda 0,2 m",
+    route:"Cala del Faro & Grotta Verde",
+    tag:"Zero Patente Richiesta",
+    cardTitle:"Briefing e Rotta Facile",
+    cardText:"Prima della partenza ti mostriamo ormeggio, ancoraggio e zone di balneazione sicure per una giornata serena."
+  },
+  patente:{
+    eyebrow:"Prestazioni & Raggio Ampio · Motori 150–225 CV",
+    title:"Più miglia, più spazio e rotte verso l'orizzonte.",
+    desc:"Imbarcazioni con patente nautica per raggiungere isole vicine, baie profonde e gruppi fino a dieci persone.",
+    wind:"12 nodi · Ponente teso",
+    sea:"Poco mosso · Onda 0,6 m",
+    route:"Arcipelago Est & Punta Bianca",
+    tag:"Patente Nautica",
+    cardTitle:"Autonomia e Crociere",
+    cardText:"Scafi progettati per mantenere andatura fluida anche su tratti più aperti con equipaggio numeroso."
+  },
+  tramonto:{
+    eyebrow:"Luce Dorata · Rientro al Crepuscolo",
+    title:"L'ora più calda della costa, quando il mare diventa rame.",
+    desc:"Uscite pensate per il tardo pomeriggio e il tramonto, con prendisole comodi, acque calme e rientro programmato in porto.",
+    wind:"6 nodi · Calma serale",
+    sea:"Specchio · Onda 0,2 m",
+    route:"Golfo d'Oro & Scogliera Sud",
+    tag:"Atmosfera Crepuscolare",
+    cardTitle:"Tramonto sul Mare",
+    cardText:"Soste fotografiche e bagno nella luce bassa prima del rientro in darsena al calare del sole."
+  }
+};
+const body=document.body;
+const themeBtn=document.getElementById("themeToggle");
+const filterBtns=document.querySelectorAll(".pill-btn");
+const boatCards=Array.from(document.querySelectorAll(".boat-card"));
+const licenseSelect=document.getElementById("licenseFilter");
+const paxInput=document.getElementById("passengersInput");
+const daysInput=document.getElementById("daysInput");
+const boatSelect=document.getElementById("boatSelect");
+const quoteForm=document.getElementById("quoteForm");
+const quoteStatus=document.getElementById("quoteStatus");
+let currentActivity="all";
+function applyActivityCopy(mode){
+  const cfg=activityConfig[mode]||activityConfig.all;
+  document.getElementById("heroEyebrow").textContent=cfg.eyebrow;
+  document.getElementById("heroTitle").textContent=cfg.title;
+  document.getElementById("heroDesc").textContent=cfg.desc;
+  document.getElementById("metaWind").textContent=cfg.wind;
+  document.getElementById("metaSea").textContent=cfg.sea;
+  document.getElementById("metaRoute").textContent=cfg.route;
+  document.getElementById("cardTag").textContent=cfg.tag;
+  document.getElementById("cardTitle").textContent=cfg.cardTitle;
+  document.getElementById("cardText").textContent=cfg.cardText;
+  if(cfg.fleetHeading)document.getElementById("fleetHeading").textContent=cfg.fleetHeading;
+  if(cfg.fleetSub)document.getElementById("fleetSub").textContent=cfg.fleetSub;
+}
+function updateQuote(){
+  const selectedName=boatSelect.value;
+  const card=boatCards.find(c=>c.dataset.name===selectedName)||boatCards.find(c=>!c.classList.contains("hidden-boat"))||boatCards[0];
+  const days=Math.max(1,parseInt(daysInput.value,10)||1);
+  const pax=Math.max(1,parseInt(paxInput.value,10)||1);
+  const rate=Number(card.dataset.rate)||0;
+  const maxPax=Number(card.dataset.max)||1;
+  const discount=days>=7?0.85:days>=3?0.92:1;
+  const total=Math.round(rate*days*discount);
+  boatCards.forEach(c=>c.classList.toggle("is-selected",c===card));
+  document.getElementById("sumBoat").textContent=card.dataset.name;
+  document.getElementById("sumRate").textContent="€"+rate+"/giorno";
+  document.getElementById("sumDays").textContent=days+(days===1?" giorno":" giorni")+(discount<1?" (sconto multi-giorno)":"");
+  document.getElementById("sumPax").textContent=pax+(pax===1?" ospite":" ospiti")+" (max "+maxPax+")";
+  document.getElementById("sumTotal").textContent="€"+total.toLocaleString("it-IT");
+  if(pax>maxPax){
+    quoteStatus.textContent="Attenzione: "+card.dataset.name+" ospita fino a "+maxPax+" persone.";
+  }else if(days>=7){
+    quoteStatus.textContent="Applicato sconto settimanale del 15%.";
+  }else if(days>=3){
+    quoteStatus.textContent="Applicato sconto 3+ giorni dell'8%.";
+  }else{
+    quoteStatus.textContent="";
+  }
+}
+function refreshFleet(){
+  const lic=licenseSelect.value;
+  const pax=Math.max(1,parseInt(paxInput.value,10)||1);
+  const visibleBoats=[];
+  boatCards.forEach(card=>{
+    const matchesActivity=
+      currentActivity==="all"||
+      (currentActivity==="senza-patente"&&card.dataset.license==="senza-patente")||
+      (currentActivity==="patente"&&card.dataset.license==="patente")||
+      (currentActivity==="tramonto"&&card.dataset.sunset==="yes");
+    const matchesLicense=lic==="all"||card.dataset.license===lic;
+    const matchesPax=pax<=Number(card.dataset.max);
+    const show=matchesActivity&&matchesLicense&&matchesPax;
+    card.classList.toggle("hidden-boat",!show);
+    if(show){
+      card.classList.add("is-visible");
+      visibleBoats.push(card);
+    }
+  });
+  const pool=visibleBoats.length?visibleBoats:boatCards;
+  const prevChoice=boatSelect.value;
+  boatSelect.innerHTML="";
+  pool.forEach(card=>{
+    const opt=document.createElement("option");
+    opt.value=card.dataset.name;
+    opt.textContent=card.dataset.name+" (€"+card.dataset.rate+"/g · max "+card.dataset.max+")";
+    boatSelect.appendChild(opt);
+  });
+  if(pool.some(c=>c.dataset.name===prevChoice)){
+    boatSelect.value=prevChoice;
+  }
+  updateQuote();
+}
+filterBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filterBtns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentActivity=btn.dataset.filter;
+    body.dataset.activity=currentActivity;
+    if(currentActivity==="senza-patente"||currentActivity==="patente"){
+      licenseSelect.value=currentActivity;
+    }else if(currentActivity==="all"){
+      licenseSelect.value="all";
+    }
+    applyActivityCopy(currentActivity);
+    refreshFleet();
+  });
+});
+themeBtn.addEventListener("click",()=>{
+  const isDark=body.dataset.theme==="dark";
+  body.dataset.theme=isDark?"light":"dark";
+  themeBtn.textContent=isDark?"Modalità Scura":"Modalità Chiara";
+});
+document.querySelectorAll("[data-select-boat]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const name=btn.dataset.selectBoat;
+    if(![...boatSelect.options].some(o=>o.value===name)){
+      licenseSelect.value="all";
+      currentActivity="all";
+      body.dataset.activity="all";
+      filterBtns.forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+      applyActivityCopy("all");
+      refreshFleet();
+    }
+    boatSelect.value=name;
+    updateQuote();
+    document.getElementById("preventivo").scrollIntoView({behavior:"smooth"});
+  });
+});
+[licenseSelect,paxInput,daysInput,boatSelect].forEach(el=>{
+  el.addEventListener("input",refreshFleet);
+  el.addEventListener("change",refreshFleet);
+});
+quoteForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  updateQuote();
+  const nome=document.getElementById("guestName").value.trim()||"Ospite";
+  quoteStatus.textContent="Richiesta preparata per "+nome+" · "+document.getElementById("sumBoat").textContent+" ("+document.getElementById("sumTotal").textContent+").";
+});
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("is-visible");
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:0.14});
+boatCards.forEach(card=>io.observe(card));
+refreshFleet();
+})();
+</script>
+</body>
+</html>

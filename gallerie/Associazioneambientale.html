@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rete Terra Viva — Associazione Ambientale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--surface-2:#e8e2d5;--ink:#132119;--ink-muted:#3a4d41;--accent:#1b5e3a;--accent-strong:#114228;--accent-soft:rgba(27,94,58,.12);--terra:#9e4727;--border:#132119;--border-subtle:rgba(19,33,25,.18);--shadow:0 18px 45px rgba(19,33,25,.08);--scroll-p:0}
+[data-theme="dark"]{--bg:#0d1510;--surface:#142119;--surface-2:#1c2d22;--ink:#f2efe6;--ink-muted:#b5c4ba;--accent:#58c486;--accent-strong:#7be0a6;--accent-soft:rgba(88,196,134,.15);--terra:#e07a52;--border:#f2efe6;--border-subtle:rgba(242,239,230,.2);--shadow:0 20px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden;transition:background .35s ease,color .35s ease}
+h1,h2,h3,h4,.serif{font-family:'Fraunces',serif;letter-spacing:-.02em}
+button,input,select,textarea{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.scroll-rail{position:fixed;top:0;left:0;height:3px;width:calc(var(--scroll-p) * 100%);background:linear-gradient(90deg,var(--accent),var(--terra));z-index:1200;pointer-events:none}
+.side-index{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:12px 8px;box-shadow:var(--shadow)}
+.side-index a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-muted);transition:.25s ease;position:relative}
+.side-index a:hover,.side-index a.active{background:var(--accent);color:var(--bg)}
+.top-bar{position:sticky;top:0;z-index:850;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:14px clamp(20px,5vw,64px) 14px clamp(72px,7vw,96px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--border-subtle)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:12px 4px 12px 4px;background:var(--accent);color:var(--bg);display:grid;place-items:center;border:1.5px solid var(--border)}
+.brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;line-height:1.05}
+.brand-sub{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-muted);font-weight:600}
+.skew-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.skew-nav a{padding:8px 16px;border:1.5px solid var(--border-subtle);border-radius:999px;font-size:.86rem;font-weight:600;background:var(--surface);transition:.25s ease}
+.skew-nav a:hover{border-color:var(--border);background:var(--accent-soft);transform:translateY(-2px)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:.25s ease}
+.icon-btn:hover{background:var(--accent);color:var(--bg);transform:rotate(12deg)}
+.menu-toggle{display:none}
+.drawer-nav{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);z-index:1100;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:40px clamp(24px,8vw,96px);opacity:0;visibility:hidden;transition:.3s ease}
+.drawer-nav.open{opacity:1;visibility:visible}
+.drawer-nav a{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.6rem);font-weight:600;border-bottom:1.5px solid var(--border-subtle);padding-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.drawer-nav a span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.drawer-close{position:fixed;top:22px;right:24px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:32px;padding:44px clamp(20px,5vw,64px) 64px clamp(72px,7vw,96px);align-items:stretch}
+.hero-main{background:var(--surface);border:2px solid var(--border);border-radius:28px;padding:clamp(28px,4vw,52px);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-strong);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;width:fit-content}
+[data-theme="dark"] .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.04;margin:20px 0 18px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.hero-lead{font-size:1.05rem;color:var(--ink-muted);max-width:58ch;margin-bottom:28px}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-primary{padding:14px 24px;border-radius:14px;border:2px solid var(--border);background:var(--accent);color:var(--bg);font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.25s ease}
+.btn-primary:hover{background:var(--accent-strong);transform:translateY(-2px)}
+.btn-ghost{padding:14px 22px;border-radius:14px;border:1.5px solid var(--border);background:transparent;font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.25s ease}
+.btn-ghost:hover{background:var(--surface-2)}
+.hero-side{display:grid;grid-template-rows:auto 1fr;gap:24px}
+.visual-card{background:var(--surface);border:2px solid var(--border);border-radius:28px;padding:20px;box-shadow:var(--shadow);display:grid;gap:14px}
+.visual-frame{border-radius:18px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface-2);aspect-ratio:16/10;display:grid;place-items:center}
+.visual-frame svg{width:100%;height:100%;display:block}
+.visual-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-muted);font-weight:600}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.metric-box{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px 16px;text-align:left}
+.metric-num{font-family:'Fraunces',serif;font-size:1.85rem;font-weight:700;color:var(--accent);line-height:1.1}
+.metric-label{font-size:.78rem;color:var(--ink-muted);font-weight:600;margin-top:4px}
+.section-wrap{padding:64px clamp(20px,5vw,64px) 64px clamp(72px,7vw,96px)}
+.section-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:32px;padding-bottom:18px;border-bottom:2px solid var(--border)}
+.section-head h2{font-size:clamp(1.85rem,3.6vw,2.9rem);line-height:1.1}
+.section-head p{max-width:46ch;color:var(--ink-muted);font-size:.96rem}
+.campaigns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.campaign-card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
+.campaign-card:hover{transform:translateY(-5px)}
+.campaign-tag{display:inline-block;padding:5px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-subtle);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.campaign-card h3{font-size:1.45rem;margin-top:10px;margin-bottom:8px}
+.campaign-card p{color:var(--ink-muted);font-size:.94rem}
+.progress-track{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-subtle);overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:var(--accent);border-radius:999px}
+.campaign-foot{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700;padding-top:12px;border-top:1px dashed var(--border-subtle)}
+.territory-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filter-btn{padding:10px 18px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);font-size:.86rem;font-weight:700;cursor:pointer;transition:.2s ease;display:inline-flex;align-items:center;gap:7px}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:var(--bg)}
+.initiatives-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.initiative-card{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:.25s ease}
+.initiative-card.is-selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.initiative-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge-area{padding:4px 11px;border-radius:999px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--accent-soft);color:var(--accent-strong)}
+[data-theme="dark"] .badge-area{color:var(--accent)}
+.initiative-date{font-size:.8rem;font-weight:700;color:var(--terra)}
+.initiative-card h3{font-size:1.25rem;margin-top:8px;margin-bottom:6px}
+.initiative-card p{font-size:.9rem;color:var(--ink-muted)}
+.initiative-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.8rem;color:var(--ink-muted);background:var(--surface-2);padding:10px 12px;border-radius:12px}
+.select-btn{width:100%;padding:11px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-weight:700;font-size:.88rem;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;transition:.2s ease}
+.select-btn:hover{background:var(--surface-2)}
+.initiative-card.is-selected .select-btn{background:var(--accent);color:var(--bg)}
+.selection-panel{position:sticky;top:88px;background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.selection-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1.5px solid var(--border-subtle)}
+.counter-pill{min-width:34px;height:34px;padding:0 10px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;font-size:.92rem;display:grid;place-items:center}
+.selected-list{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:10px;max-height:280px;overflow:auto}
+.selected-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface-2);padding:10px 12px;border-radius:12px;font-size:.85rem;font-weight:600}
+.remove-item{border:none;background:transparent;color:var(--terra);font-weight:700;cursor:pointer;padding:2px 6px}
+.panel-total{padding-top:14px;border-top:1.5px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-bottom:14px}
+.empty-note{font-size:.88rem;color:var(--ink-muted);padding:14px 0}
+.join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.join-aside{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.join-aside ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.join-aside li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:var(--ink-muted)}
+.join-aside li strong{color:var(--ink)}
+.join-form{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:700}
+.field input,.field select,.field textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--border-subtle);background:var(--bg);font-size:.92rem;transition:.2s ease}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form-status{grid-column:1/-1;padding:14px 16px;border-radius:14px;font-size:.9rem;font-weight:600;display:none}
+.form-status.ok{display:block;background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--ink)}
+.form-status.err{display:block;background:rgba(158,71,39,.14);border:1.5px solid var(--terra);color:var(--terra)}
+.site-footer{padding:36px clamp(20px,5vw,64px) 48px clamp(72px,7vw,96px);border-top:2px solid var(--border);background:var(--surface);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:.88rem;color:var(--ink-muted)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(13,21,16,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--border);box-shadow:var(--shadow);transform:translateY(36px) scale(.94);transition:.4s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--terra))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1.5px solid var(--border);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;transition:.3s ease;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:var(--bg);transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-strong);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px}
+[data-theme="dark"] .dv-popup-badge{color:var(--accent)}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(30px,4.6vw,44px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--ink-muted);font-weight:500;margin-bottom:18px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--ink-muted);opacity:.85}
+@media(max-width:1024px){.hero{grid-template-columns:1fr}.campaigns-grid{grid-template-columns:1fr}.territory-layout{grid-template-columns:1fr}.selection-panel{position:static}.join-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.side-index,.skew-nav{display:none}.menu-toggle{display:grid}.top-bar{padding:14px 20px;grid-template-columns:1fr auto}.hero,.section-wrap,.site-footer{padding-left:20px;padding-right:20px}.metrics-grid,.initiatives-grid,.join-form{grid-template-columns:1fr}.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="scroll-rail" id="scrollRail"></div>
+<nav class="side-index" aria-label="Indice rapido sezioni">
+  <a href="#top" class="active" title="Inizio">01</a>
+  <a href="#campagne" title="Campagne">02</a>
+  <a href="#territorio" title="Territorio">03</a>
+  <a href="#adesione" title="Adesione">04</a>
+</nav>
+<header class="top-bar" id="top">
+  <a href="#top" class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Rete Terra Viva</div>
+      <div class="brand-sub">Ecologia &amp; Territorio</div>
+    </div>
+  </a>
+  <nav class="skew-nav" aria-label="Navigazione principale">
+    <a href="#campagne">Campagne</a>
+    <a href="#territorio">Iniziative sul territorio</a>
+    <a href="#adesione">Volontariato e adesione</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro">
+      <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" id="menuOpen" type="button" aria-label="Apri menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer-nav" id="drawerNav">
+  <button class="drawer-close" id="menuClose" type="button" aria-label="Chiudi menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#campagne" class="drawer-link">Campagne attive <span>01</span></a>
+  <a href="#territorio" class="drawer-link">Iniziative sul territorio <span>02</span></a>
+  <a href="#adesione" class="drawer-link">Adesione e volontariato <span>03</span></a>
+</div>
+<main>
+  <section class="hero reveal">
+    <div class="hero-main">
+      <div>
+        <div class="eyebrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Presidio civico e tutela degli ecosistemi
+        </div>
+        <h1>Difendiamo acque, boschi e <em>comunità</em> con azioni concrete.</h1>
+        <p class="hero-lead">Rete Terra Viva coordina squadre civiche, monitoraggi ecologici e laboratori nelle scuole per rigenerare aree fluviali, corridoi verdi e spazi urbani condivisi.</p>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#territorio" class="btn-primary">
+          Scegli un'iniziativa
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#adesione" class="btn-ghost">Diventa socio o volontario</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="visual-card">
+        <div class="visual-frame">
+          <svg viewBox="0 0 480 280" role="img" aria-label="Illustrazione di un bacino fluviale rigenerato con alberi autoctoni e sentieri">
+            <rect width="480" height="280" fill="#d9e7dc"/>
+            <path d="M0 195 Q120 165 240 198 T480 182 L480 280 L0 280 Z" fill="#2c6e49"/>
+            <path d="M0 222 Q150 205 270 232 T480 216 L480 280 L0 280 Z" fill="#1b4332"/>
+            <path d="M55 280 Q135 225 225 245 T430 195" fill="none" stroke="#8ecae6" stroke-width="18" stroke-linecap="round" opacity=".88"/>
+            <circle cx="388" cy="68" r="32" fill="#e9c46a"/>
+            <path d="M40 185 L85 95 L130 185 Z" fill="#1b5e3a"/>
+            <rect x="81" y="185" width="8" height="24" fill="#5c3a21"/>
+            <path d="M115 188 L152 115 L189 188 Z" fill="#2d6a4f"/>
+            <rect x="148" y="188" width="8" height="22" fill="#5c3a21"/>
+            <path d="M315 178 L355 92 L395 178 Z" fill="#1b5e3a"/>
+            <rect x="351" y="178" width="8" height="25" fill="#5c3a21"/>
+          </svg>
+        </div>
+        <div class="visual-meta">
+          <span>Corridoio Fluviale Nord — Settore 04</span>
+          <span>Monitoraggio attivo</span>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-num">18,4 t</div>
+          <div class="metric-label">Rifiuti rimossi quest'anno</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">3.420</div>
+          <div class="metric-label">Alberi e arbusti messi a dimora</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">640</div>
+          <div class="metric-label">Volontari attivi sul territorio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-wrap reveal" id="campagne">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Progetti e campagne</div>
+        <h2>Programmi pluriennali di rigenerazione</h2>
+      </div>
+      <p>Ogni campagna unisce dati ambientali verificabili, tutela giuridica del suolo e partecipazione diretta dei quartieri.</p>
+    </div>
+    <div class="campaigns-grid">
+      <article class="campaign-card">
+        <div>
+          <span class="campaign-tag">Acque &amp; sponde</span>
+          <h3>Sponde Libere</h3>
+          <p>Riqualificazione di 14 km di argini, rimozione di discariche diffuse e censimento trimestrale della qualità dell'acqua.</p>
+        </div>
+        <div>
+          <div class="progress-track"><div class="progress-fill" style="width:76%"></div></div>
+          <div class="campaign-foot"><span>Avanzamento 2026</span><span>76% completato</span></div>
+        </div>
+      </article>
+      <article class="campaign-card">
+        <div>
+          <span class="campaign-tag">Ecosistemi &amp; fauna</span>
+          <h3>Boschi di Connessione</h3>
+          <p>Creazione di fasce arboree autoctone per collegare parchi periferici e favorire l'impollinazione e l'avifauna.</p>
+        </div>
+        <div>
+          <div class="progress-track"><div class="progress-fill" style="width:62%"></div></div>
+          <div class="campaign-foot"><span>Avanzamento 2026</span><span>62% completato</span></div>
+        </div>
+      </article>
+      <article class="campaign-card">
+        <div>
+          <span class="campaign-tag">Scuole &amp; cittadinanza</span>
+          <h3>Atlante Clima &amp; Suolo</h3>
+          <p>Percorsi pratici in istituti scolastici e biblioteche civiche su impermeabilizzazione del suolo, compostaggio e riuso.</p>
+        </div>
+        <div>
+          <div class="progress-track"><div class="progress-fill" style="width:88%"></div></div>
+          <div class="campaign-foot"><span>Avanzamento 2026</span><span>88% completato</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section-wrap reveal" id="territorio">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Appuntamenti locali</div>
+        <h2>Iniziative sul territorio</h2>
+      </div>
+      <p>Filtra le attività per ambito e seleziona quelle a cui vuoi partecipare per costruire il tuo piano d'azione.</p>
+    </div>
+    <div class="territory-layout">
+      <div>
+        <div class="filter-bar" role="tablist" aria-label="Filtra iniziative per ambito">
+          <button class="filter-btn active" data-filter="tutte" type="button">Tutte</button>
+          <button class="filter-btn" data-filter="pulizia aree" type="button">Pulizia aree</button>
+          <button class="filter-btn" data-filter="biodiversità" type="button">Biodiversità</button>
+          <button class="filter-btn" data-filter="educazione" type="button">Educazione</button>
+          <button class="filter-btn" data-filter="eventi" type="button">Eventi</button>
+        </div>
+        <div class="initiatives-grid" id="initiativesGrid">
+          <article class="initiative-card" data-id="init-1" data-category="pulizia aree" data-hours="4">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Pulizia aree</span>
+                <span class="initiative-date">Sab 19 Dic · 09:00</span>
+              </div>
+              <h3>Bonifica Golena del Fiume Chiaro</h3>
+              <p>Raccolta selettiva di plastiche e materiali abbandonati lungo il tratto golenale con guanti, pinze e sacchi forniti.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Parco Golena Est</span>
+                <span>Durata: 4 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+          <article class="initiative-card" data-id="init-2" data-category="biodiversità" data-hours="5">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Biodiversità</span>
+                <span class="initiative-date">Dom 20 Dic · 08:30</span>
+              </div>
+              <h3>Messa a dimora siepi autoctone</h3>
+              <p>Piantumazione di biancospino, corniolo e sanguinello con tutoraggio agronomico per rafforzare le siepi campestri.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Vallata dei Mulini</span>
+                <span>Durata: 5 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+          <article class="initiative-card" data-id="init-3" data-category="educazione" data-hours="3">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Educazione</span>
+                <span class="initiative-date">Mar 22 Dic · 15:30</span>
+              </div>
+              <h3>Laboratorio suolo vivo e acque urbane</h3>
+              <p>Incontro aperto a studenti, famiglie e docenti con prove sul campo di permeabilità del terreno e gestione piogge.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Centro Civico Sud</span>
+                <span>Durata: 3 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+          <article class="initiative-card" data-id="init-4" data-category="eventi" data-hours="3">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Eventi</span>
+                <span class="initiative-date">Sab 27 Dic · 10:00</span>
+              </div>
+              <h3>Camminata naturalistica d'inverno</h3>
+              <p>Escursione guidata tra zone umide e boschi cedui per osservare tracce faunistiche e discutere i piani locali del verde.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Riserva Bosco Alto</span>
+                <span>Durata: 3 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+          <article class="initiative-card" data-id="init-5" data-category="biodiversità" data-hours="4">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Biodiversità</span>
+                <span class="initiative-date">Sab 10 Gen · 09:30</span>
+              </div>
+              <h3>Censimento nidi artificiali e chirotteri</h3>
+              <p>Controllo stagionale delle cassette nido e aggiornamento della mappa ecologica dei rifugi nel parco urbano.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Parco delle Querce</span>
+                <span>Durata: 4 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+          <article class="initiative-card" data-id="init-6" data-category="pulizia aree" data-hours="3">
+            <div>
+              <div class="initiative-top">
+                <span class="badge-area">Pulizia aree</span>
+                <span class="initiative-date">Dom 18 Gen · 09:00</span>
+              </div>
+              <h3>Presidio sentieri e aree costiere</h3>
+              <p>Ripristino della segnaletica naturalistica e rimozione di residui lungo il sentiero costiero e le dune.</p>
+            </div>
+            <div>
+              <div class="initiative-meta">
+                <span>Luogo: Costa delle Ginestre</span>
+                <span>Durata: 3 ore</span>
+              </div>
+              <button class="select-btn" type="button">Seleziona iniziativa</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="selection-panel" aria-live="polite">
+        <div class="selection-header">
+          <h3>Attività scelte</h3>
+          <span class="counter-pill" id="selectedCount">0</span>
+        </div>
+        <div id="selectedContainer">
+          <p class="empty-note">Nessuna iniziativa selezionata. Clicca su "Seleziona iniziativa" nelle schede per preparare la tua adesione.</p>
+        </div>
+        <div class="panel-total">
+          <span>Impegno stimato</span>
+          <span id="totalHours">0 ore</span>
+        </div>
+        <a href="#adesione" class="btn-primary" style="width:100%;justify-content:center">Conferma nel modulo</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section-wrap reveal" id="adesione">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Partecipa</div>
+        <h2>Adesione e volontariato</h2>
+      </div>
+      <p>Compila la richiesta per unirti alle squadre sul campo o sostenere i progetti come socio ordinario.</p>
+    </div>
+    <div class="join-grid">
+      <div class="join-aside">
+        <h3>Come funziona la partecipazione</h3>
+        <p style="color:var(--ink-muted);margin-top:8px;font-size:.94rem">Non serve esperienza pregressa: ogni uscita prevede un briefing iniziale di sicurezza e coordinamento.</p>
+        <ul>
+          <li>
+            <strong>1. Scegli gli ambiti:</strong>
+            <span>puoi affiancarti alle squadre operative o supportare laboratori, logistica e mappatura.</span>
+          </li>
+          <li>
+            <strong>2. Attrezzatura condivisa:</strong>
+            <span>l'associazione mette a disposizione DPI, attrezzi base e schede di rilevamento.</span>
+          </li>
+          <li>
+            <strong>3. Riepilogo sincronizzato:</strong>
+            <span>le iniziative selezionate sopra vengono allegate automaticamente alla tua richiesta.</span>
+          </li>
+        </ul>
+      </div>
+      <form class="join-form" id="joinForm" novalidate>
+        <div class="field">
+          <label for="fullName">Nome e cognome *</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Es. Chiara Ferretti" required>
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" placeholder="chiara.ferretti@esempio.it" required>
+        </div>
+        <div class="field">
+          <label for="roleType">Modalità di adesione</label>
+          <select id="roleType" name="roleType">
+            <option value="Volontario sul campo">Volontario sul campo</option>
+            <option value="Socio ordinario">Socio ordinario</option>
+            <option value="Educazione e laboratori">Educazione e laboratori</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="availability">Disponibilità prevalente</label>
+          <select id="availability" name="availability">
+            <option value="Fine settimana">Fine settimana</option>
+            <option value="Pomeriggi feriali">Pomeriggi feriali</option>
+            <option value="Saltuaria / su chiamata">Saltuaria / su chiamata</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="pickedSummary">Iniziative selezionate</label>
+          <input id="pickedSummary" name="pickedSummary" type="text" readonly placeholder="Nessuna iniziativa selezionata">
+        </div>
+        <div class="field full">
+          <label for="notes">Note o competenze utili</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Segnala eventuali esigenze, zone di interesse o competenze..."></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-primary">Invia domanda di adesione</button>
+        </div>
+        <div class="form-status" id="formStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div><strong>Rete Terra Viva</strong> · Associazione di promozione ambientale e civica</div>
+  <div>Via delle Acque 18, Quartiere Verde · info@reteterraviva.org</div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeToggle=document.getElementById("themeToggle");
+const iconSun=document.getElementById("iconSun");
+const iconMoon=document.getElementById("iconMoon");
+const applyTheme=t=>{root.setAttribute("data-theme",t);iconSun.style.display=t==="dark"?"block":"none";iconMoon.style.display=t==="dark"?"none":"block";localStorage.setItem("rtv-theme",t)};
+applyTheme(localStorage.getItem("rtv-theme")||"light");
+themeToggle.addEventListener("click",()=>{applyTheme(root.getAttribute("data-theme")==="dark"?"light":"dark")});
+const drawerNav=document.getElementById("drawerNav");
+document.getElementById("menuOpen").addEventListener("click",()=>drawerNav.classList.add("open"));
+document.getElementById("menuClose").addEventListener("click",()=>drawerNav.classList.remove("open"));
+document.querySelectorAll(".drawer-link").forEach(a=>a.addEventListener("click",()=>drawerNav.classList.remove("open")));
+const scrollRail=document.getElementById("scrollRail");
+const sideLinks=[...document.querySelectorAll(".side-index a")];
+const sections=[...document.querySelectorAll("section[id], header[id]")];
+window.addEventListener("scroll",()=>{
+const max=document.documentElement.scrollHeight-window.innerHeight;
+const p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+root.style.setProperty("--scroll-p",p.toFixed(4));
+let currentId="top";
+for(const s of sections){if(window.scrollY>=s.offsetTop-180)currentId=s.id}
+sideLinks.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+currentId));
+},{passive:true});
+const revealObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObs.unobserve(e.target)}});
+},{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
+const filterBtns=[...document.querySelectorAll(".filter-btn")];
+const cards=[...document.querySelectorAll(".initiative-card")];
+filterBtns.forEach(btn=>{
+btn.addEventListener("click",()=>{
+const cat=btn.dataset.filter;
+filterBtns.forEach(b=>b.classList.toggle("active",b===btn));
+cards.forEach(c=>{c.style.display=(cat==="tutte"||c.dataset.category===cat)?"flex":"none"});
+});
+});
+const selectedIds=new Set();
+const selectedCountEl=document.getElementById("selectedCount");
+const selectedContainer=document.getElementById("selectedContainer");
+const totalHoursEl=document.getElementById("totalHours");
+const pickedSummaryInput=document.getElementById("pickedSummary");
+const syncSelection=()=>{
+const chosen=cards.filter(c=>selectedIds.has(c.dataset.id));
+selectedCountEl.textContent=String(chosen.length);
+let hrs=0;
+chosen.forEach(c=>hrs+=Number(c.dataset.hours||0));
+totalHoursEl.textContent=hrs+" ore";
+cards.forEach(c=>{
+const active=selectedIds.has(c.dataset.id);
+c.classList.toggle("is-selected",active);
+c.querySelector(".select-btn").textContent=active?"Selezionata ✓":"Seleziona iniziativa";
+});
+if(!chosen.length){
+selectedContainer.innerHTML='<p class="empty-note">Nessuna iniziativa selezionata. Clicca su "Seleziona iniziativa" nelle schede per preparare la tua adesione.</p>';
+pickedSummaryInput.value="";
+pickedSummaryInput.placeholder="Nessuna iniziativa selezionata";
+return;
+}
+const ul=document.createElement("ul");
+ul.className="selected-list";
+const titles=[];
+chosen.forEach(c=>{
+const title=c.querySelector("h3").textContent;
+titles.push(title);
+const li=document.createElement("li");
+li.className="selected-item";
+const span=document.createElement("span");
+span.textContent=title;
+const rm=document.createElement("button");
+rm.type="button";
+rm.className="remove-item";
+rm.textContent="✕";
+rm.setAttribute("aria-label","Rimuovi "+title);
+rm.addEventListener("click",()=>{selectedIds.delete(c.dataset.id);syncSelection()});
+li.append(span,rm);
+ul.appendChild(li);
+});
+selectedContainer.innerHTML="";
+selectedContainer.appendChild(ul);
+pickedSummaryInput.value=titles.join(" · ");
+};
+cards.forEach(c=>{
+c.querySelector(".select-btn").addEventListener("click",()=>{
+const id=c.dataset.id;
+if(selectedIds.has(id))selectedIds.delete(id);else selectedIds.add(id);
+syncSelection();
+});
+});
+const joinForm=document.getElementById("joinForm");
+const formStatus=document.getElementById("formStatus");
+joinForm.addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("fullName").value.trim();
+const email=document.getElementById("email").value.trim();
+const role=document.getElementById("roleType").value;
+if(!name||!email||!email.includes("@")){
+formStatus.className="form-status err";
+formStatus.textContent="Inserisci nome, cognome e un indirizzo email valido per completare la richiesta.";
+return;
+}
+const extra=pickedSummaryInput.value?` Iniziative allegate: ${pickedSummaryInput.value}.`:"";
+formStatus.className="form-status ok";
+formStatus.textContent=`Richiesta registrata per ${name} (${role}).${extra}`;
+});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

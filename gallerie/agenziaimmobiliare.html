@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fondazione Abitare — Agenzia Immobiliare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f2efe9;
+--surface:#fbfaf7;
+--surface-2:#e9e4da;
+--ink:#191c1a;
+--ink-soft:#575d59;
+--accent:#244738;
+--accent-2:#9e5a36;
+--accent-soft:rgba(36,71,56,.1);
+--border:rgba(25,28,26,.13);
+--serif:'Cormorant Garamond',Georgia,serif;
+--sans:'Plus Jakarta Sans',-apple-system,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.55}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,select,input{font-family:inherit;color:inherit}
+
+@keyframes cardReveal{
+from{opacity:0;transform:translateY(14px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes ambientShift{
+0%,100%{transform:translate(0,0) scale(1)}
+50%{transform:translate(16px,-12px) scale(1.04)}
+}
+
+.topbar{
+height:68px;
+padding:0 clamp(18px,3vw,36px);
+background:var(--surface);
+border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;gap:16px;
+position:sticky;top:0;z-index:40;
+}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand-name{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:.02em;color:var(--accent)}
+.brand-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.topbar-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--ink-soft)}
+.compare-trigger{
+padding:9px 16px;border-radius:999px;
+border:1px solid var(--accent);background:var(--accent);color:#fff;
+font-size:12px;font-weight:500;letter-spacing:.04em;cursor:pointer;
+display:inline-flex;align-items:center;gap:8px;
+transition:background .28s var(--ease),transform .28s var(--ease);
+}
+.compare-trigger:hover{background:#183227;transform:translateY(-1px)}
+.compare-badge{
+background:#fff;color:var(--accent);
+font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;
+}
+
+.split-workspace{
+height:calc(100vh - 68px);
+display:grid;
+grid-template-columns:1fr 1.2fr;
+overflow:hidden;
+}
+
+.listings-pane{
+overflow-y:auto;
+padding:24px clamp(18px,2.5vw,32px) 96px;
+border-right:1px solid var(--border);
+background:var(--bg);
+}
+
+.filters-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:16px;
+padding:18px;
+margin-bottom:20px;
+}
+.filters-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.filters-title{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.reset-btn{border:none;background:none;font-size:12px;color:var(--accent-2);text-decoration:underline;cursor:pointer}
+.filters-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;color:var(--ink-soft);font-weight:500}
+.field select,.field input{
+padding:9px 11px;border-radius:10px;
+border:1px solid var(--border);background:var(--bg);font-size:13px;
+transition:border-color .25s var(--ease),background .25s var(--ease);
+}
+.field select:focus,.field input:focus{outline:none;border-color:var(--accent);background:#fff}
+
+.toolbar{
+display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+margin-bottom:16px;padding:0 2px;
+}
+.results-count{font-size:13px;color:var(--ink-soft)}
+.results-count strong{color:var(--ink)}
+.sort-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft)}
+.sort-wrap select{padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:12px}
+
+.listings-stack{display:flex;flex-direction:column;gap:14px}
+.prop-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:16px;
+padding:14px;
+display:grid;grid-template-columns:132px 1fr;gap:16px;
+cursor:pointer;
+transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+animation:cardReveal .45s var(--ease) both;
+}
+.prop-card:hover{border-color:rgba(36,71,56,.42);transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,28,26,.06)}
+.prop-card.active{border-color:var(--accent);background:#fff;box-shadow:0 14px 32px rgba(36,71,56,.11)}
+.prop-thumb{border-radius:11px;overflow:hidden;aspect-ratio:4/3;background:var(--surface-2)}
+.prop-body{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.prop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.prop-type{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.prop-price{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);white-space:nowrap}
+.prop-title{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop-zone{font-size:12.5px;color:var(--ink-soft)}
+.prop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-soft)}
+.compare-check{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:500;color:var(--accent)}
+.compare-check input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+
+.detail-pane{
+overflow-y:auto;
+padding:24px clamp(20px,3vw,40px) 96px;
+background:var(--surface);
+}
+.detail-tabs{
+display:flex;gap:8px;margin-bottom:22px;
+border-bottom:1px solid var(--border);padding-bottom:12px;
+}
+.tab-btn{
+padding:8px 16px;border-radius:999px;border:1px solid transparent;
+background:transparent;font-size:12px;font-weight:500;color:var(--ink-soft);cursor:pointer;
+transition:all .25s var(--ease);
+}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-btn:not(.active):hover{background:var(--accent-soft);color:var(--accent)}
+
+.detail-hero{border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin-bottom:22px;background:var(--surface-2)}
+.detail-kicker{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px}
+.detail-title{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.06;font-weight:600;margin-bottom:8px}
+.detail-addr{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.detail-price-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:14px;background:var(--bg);margin-bottom:22px}
+.detail-price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--accent)}
+.detail-sqm-price{font-size:13px;color:var(--ink-soft)}
+.specs-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.spec-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.spec-val{font-size:16px;font-weight:600;color:var(--ink)}
+.spec-lbl{font-size:11px;color:var(--ink-soft);margin-top:2px}
+.detail-desc{font-size:14.5px;line-height:1.7;color:var(--ink-soft);margin-bottom:24px}
+
+.visual-panel{display:none}
+.visual-panel.active{display:block;animation:cardReveal .35s var(--ease)}
+
+.map-canvas{
+position:relative;height:360px;border-radius:18px;overflow:hidden;
+background:linear-gradient(135deg,#e4ece6 0%,#d7e2da 55%,#cddad1 100%);
+border:1px solid var(--border);margin-bottom:18px;
+}
+.map-glow{
+position:absolute;width:240px;height:240px;border-radius:50%;
+background:radial-gradient(circle,rgba(36,71,56,.22) 0%,rgba(36,71,56,0) 70%);
+top:20%;left:25%;pointer-events:none;
+animation:ambientShift 9s ease-in-out infinite;
+}
+.map-street-h{position:absolute;left:0;right:0;height:8px;background:rgba(255,255,255,.72);top:46%}
+.map-street-v{position:absolute;top:0;bottom:0;width:8px;background:rgba(255,255,255,.72);left:54%}
+.map-park{position:absolute;right:10%;top:14%;width:24%;height:24%;border-radius:12px;background:rgba(93,142,110,.26);border:1px dashed rgba(36,71,56,.35)}
+.map-pin{
+position:absolute;transform:translate(-50%,-100%);
+padding:7px 12px;border-radius:999px;
+background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;
+cursor:pointer;border:2px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.22);
+transition:transform .25s var(--ease),background .25s var(--ease);
+}
+.map-pin:hover,.map-pin.selected{background:var(--accent-2);transform:translate(-50%,-108%) scale(1.06);z-index:5}
+
+.floorplan-card{
+background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px;
+}
+.floorplan-svg{width:100%;height:290px;background:#fff;border-radius:12px;border:1px solid var(--border)}
+.plan-caption{margin-top:12px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft)}
+
+.compare-bar{
+position:fixed;bottom:18px;left:50%;transform:translate(-50%,130%);
+z-index:45;background:var(--ink);color:#fff;
+padding:12px 20px;border-radius:999px;
+box-shadow:0 20px 44px rgba(0,0,0,.25);
+display:flex;align-items:center;gap:16px;font-size:13px;
+transition:transform .38s var(--ease);
+}
+.compare-bar.visible{transform:translate(-50%,0)}
+.compare-bar button{
+padding:7px 14px;border-radius:999px;border:none;
+background:#fff;color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;
+}
+
+.modal-backdrop{
+position:fixed;inset:0;background:rgba(25,28,26,.65);backdrop-filter:blur(6px);
+display:none;align-items:center;justify-content:center;z-index:60;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+width:100%;max-width:860px;max-height:86vh;overflow-y:auto;
+background:var(--surface);border-radius:20px;padding:28px;border:1px solid var(--border);
+box-shadow:0 28px 70px rgba(0,0,0,.3);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-family:var(--serif);font-size:30px;font-weight:600}
+.modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:18px}
+.compare-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.compare-table th,.compare-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.compare-table th{color:var(--ink-soft);font-weight:500;width:160px}
+
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(25,28,26,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(25,28,26,.42);transform:translateY(36px) scale(.94);transition:transform .45s var(--ease)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:var(--accent-soft);border:1px solid rgba(36,71,56,.25);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.dv-popup-title{font-family:var(--serif);font-size:clamp(34px,5vw,48px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--ink-soft);margin-bottom:20px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:#747a76}
+
+@media(max-width:960px){
+html,body{height:auto}
+.split-workspace{height:auto;grid-template-columns:1fr;overflow:visible}
+.listings-pane,.detail-pane{height:auto;overflow:visible;border-right:none}
+.specs-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.brand-sub{display:none}
+.filters-grid{grid-template-columns:1fr}
+.prop-card{grid-template-columns:1fr}
+.prop-thumb{aspect-ratio:16/10}
+.dv-popup-content{padding:48px 24px 30px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">Fondazione Abitare</span>
+    <span class="brand-sub">Residenze &amp; Architettura</span>
+  </div>
+  <div class="topbar-meta">
+    <button type="button" class="compare-trigger" id="openCompareTop">
+      <span>Confronta</span>
+      <span class="compare-badge" id="topCompareCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="split-workspace">
+  <aside class="listings-pane">
+    <div class="filters-card">
+      <div class="filters-top">
+        <span class="filters-title">Filtri di ricerca</span>
+        <button type="button" class="reset-btn" id="resetFilters">Azzera filtri</button>
+      </div>
+      <div class="filters-grid">
+        <div class="field">
+          <label for="filterType">Tipologia</label>
+          <select id="filterType">
+            <option value="all">Tutte le tipologie</option>
+            <option value="Appartamento">Appartamento</option>
+            <option value="Attico">Attico</option>
+            <option value="Villa">Villa</option>
+            <option value="Loft">Loft</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterMaxPrice">Prezzo massimo (€)</label>
+          <select id="filterMaxPrice">
+            <option value="99999999">Nessun limite</option>
+            <option value="450000">Fino a € 450.000</option>
+            <option value="750000">Fino a € 750.000</option>
+            <option value="1200000">Fino a € 1.200.000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterMinSqm">Metratura minima (mq)</label>
+          <input type="number" id="filterMinSqm" min="0" max="600" step="10" value="0" placeholder="es. 90">
+        </div>
+        <div class="field">
+          <label for="filterMaxSqm">Metratura massima (mq)</label>
+          <input type="number" id="filterMaxSqm" min="0" max="800" step="10" value="800" placeholder="es. 250">
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <p class="results-count" id="resultsCount"></p>
+      <div class="sort-wrap">
+        <label for="sortSelect">Ordina:</label>
+        <select id="sortSelect">
+          <option value="price-asc">Prezzo crescente</option>
+          <option value="price-desc">Prezzo decrescente</option>
+          <option value="sqm-desc">Metratura decrescente</option>
+          <option value="sqm-asc">Metratura crescente</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="listings-stack" id="listingsStack"></div>
+  </aside>
+
+  <section class="detail-pane" id="detailSection">
+    <div class="detail-tabs">
+      <button type="button" class="tab-btn active" data-tab="scheda">Scheda immobile</button>
+      <button type="button" class="tab-btn" data-tab="mappa">Mappa quartiere</button>
+      <button type="button" class="tab-btn" data-tab="planimetria">Galleria planimetrie</button>
+    </div>
+
+    <div class="visual-panel active" id="panel-scheda"></div>
+
+    <div class="visual-panel" id="panel-mappa">
+      <div class="map-canvas" id="mapCanvas">
+        <div class="map-glow"></div>
+        <div class="map-street-h"></div>
+        <div class="map-street-v"></div>
+        <div class="map-park"></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft)" id="mapCaption">Seleziona un segnaposto per passare rapidamente all'immobile corrispondente.</p>
+    </div>
+
+    <div class="visual-panel" id="panel-planimetria">
+      <div class="floorplan-card">
+        <svg class="floorplan-svg" id="floorplanSvg" viewBox="0 0 600 320" role="img" aria-label="Planimetria schematica dell'immobile"></svg>
+        <div class="plan-caption" id="planCaption"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="compare-bar" id="compareBar">
+  <span id="compareBarText">0 immobili selezionati</span>
+  <button type="button" id="openCompareModal">Apri confronto</button>
+</div>
+
+<div class="modal-backdrop" id="compareModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="modal-title">Confronto immobili</h2>
+      <button type="button" class="modal-close" id="closeCompareModal" aria-label="Chiudi">×</button>
+    </div>
+    <div id="compareContent"></div>
+  </div>
+</div>
+
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const properties=[
+  {
+    id:1,
+    title:"Residenza del Parco",
+    type:"Appartamento",
+    zone:"Porta Nuova · Nord",
+    price:640000,
+    sqm:118,
+    rooms:4,
+    baths:2,
+    floor:"4° piano con ascensore",
+    energy:"Classe A2",
+    pinX:28,
+    pinY:36,
+    img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    desc:"Luminoso appartamento angolare con loggia affacciata sul verde, parquet in rovere naturale, cucina a vista su misura e doppia esposizione.",
+    planZones:["Soggiorno 38 mq","Camera padronale 22 mq","Seconda camera 16 mq","Cucina & Loggia 24 mq"]
+  },
+  {
+    id:2,
+    title:"Attico sulle Tegole",
+    type:"Attico",
+    zone:"Brera · Centro Storico",
+    price:1150000,
+    sqm:185,
+    rooms:5,
+    baths:3,
+    floor:"6° piano · Terrazza 55 mq",
+    energy:"Classe A1",
+    pinX:58,
+    pinY:28,
+    img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    desc:"Attico di rappresentanza con ampie vetrate scorrevoli, terrazza perimetrale piantumata, zona notte riservata e cantina vini climatizzata.",
+    planZones:["Salone & Terrazza 72 mq","Suite master 28 mq","Due camere ospiti 36 mq","Studio & Servizi 49 mq"]
+  },
+  {
+    id:3,
+    title:"Corte del Gelso",
+    type:"Villa",
+    zone:"Navigli Sud · Giardino Privato",
+    price:980000,
+    sqm:240,
+    rooms:6,
+    baths:3,
+    floor:"Terra + Primo + Mansarda",
+    energy:"Classe A3",
+    pinX:42,
+    pinY:72,
+    img:"https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+    desc:"Villa indipendente con patio interno, giardino privato di 190 mq, pompa di calore geotermica e due posti auto coperti con wallbox.",
+    planZones:["Zona giorno & Patio 85 mq","Piano notte 74 mq","Mansarda studio 48 mq","Giardino & Box 33 mq"]
+  },
+  {
+    id:4,
+    title:"Ex Fonderia 14",
+    type:"Loft",
+    zone:"Tortona · Distretto Creativo",
+    price:420000,
+    sqm:96,
+    rooms:3,
+    baths:2,
+    floor:"Piano terra con soppalco",
+    energy:"Classe B",
+    pinX:74,
+    pinY:64,
+    img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+    desc:"Spazio open-space con soffitti alti 4,6 metri, serramenti in acciaio brunitio, soppalco notte e corte condominiale silenziosa.",
+    planZones:["Open space 46 mq","Soppalco notte 22 mq","Cucina & Pranzo 18 mq","Bagni & Ripostiglio 10 mq"]
+  },
+  {
+    id:5,
+    title:"Chiaroscuro in Via Solferino",
+    type:"Appartamento",
+    zone:"Moscova · Isolato Storico",
+    price:520000,
+    sqm:88,
+    rooms:3,
+    baths:1,
+    floor:"2° piano con balcone",
+    energy:"Classe B",
+    pinX:64,
+    pinY:45,
+    img:"https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
+    desc:"Bilocale ampio o trilocale compatto in stabile d'epoca restaurato, infissi acustici ad alte prestazioni e affaccio su corte alberata.",
+    planZones:["Living & Balcone 32 mq","Camera matrimoniale 20 mq","Studio / Singola 14 mq","Ingresso & Bagno 22 mq"]
+  }
+];
+
+let selectedId=properties[0].id;
+let compareIds=[1,2];
+
+const els={
+  type:document.getElementById("filterType"),
+  maxPrice:document.getElementById("filterMaxPrice"),
+  minSqm:document.getElementById("filterMinSqm"),
+  maxSqm:document.getElementById("filterMaxSqm"),
+  sort:document.getElementById("sortSelect"),
+  reset:document.getElementById("resetFilters"),
+  stack:document.getElementById("listingsStack"),
+  count:document.getElementById("resultsCount"),
+  panelScheda:document.getElementById("panel-scheda"),
+  mapCanvas:document.getElementById("mapCanvas"),
+  mapCaption:document.getElementById("mapCaption"),
+  floorplanSvg:document.getElementById("floorplanSvg"),
+  planCaption:document.getElementById("planCaption"),
+  tabs:document.querySelectorAll(".tab-btn"),
+  panels:document.querySelectorAll(".visual-panel"),
+  compareBar:document.getElementById("compareBar"),
+  compareBarText:document.getElementById("compareBarText"),
+  topCompareCount:document.getElementById("topCompareCount"),
+  openCompareTop:document.getElementById("openCompareTop"),
+  openCompareModal:document.getElementById("openCompareModal"),
+  compareModal:document.getElementById("compareModal"),
+  closeCompareModal:document.getElementById("closeCompareModal"),
+  compareContent:document.getElementById("compareContent")
+};
+
+const fmtEur=(n)=>"€ "+n.toLocaleString("it-IT");
+
+function getFiltered(){
+  const t=els.type.value;
+  const maxP=Number(els.maxPrice.value)||99999999;
+  const minS=Number(els.minSqm.value)||0;
+  const maxS=Number(els.maxSqm.value)||9999;
+  const sortVal=els.sort.value;
+
+  const list=properties.filter(p=>{
+    if(t!=="all" && p.type!==t)return false;
+    if(p.price>maxP)return false;
+    if(p.sqm<minS || p.sqm>maxS)return false;
+    return true;
+  });
+
+  list.sort((a,b)=>{
+    if(sortVal==="price-asc")return a.price-b.price;
+    if(sortVal==="price-desc")return b.price-a.price;
+    if(sortVal==="sqm-desc")return b.sqm-a.sqm;
+    if(sortVal==="sqm-asc")return a.sqm-b.sqm;
+    return 0;
+  });
+
+  return list;
+}
+
+function renderList(){
+  const list=getFiltered();
+  els.count.innerHTML=`<strong>${list.length}</strong> ${list.length===1?"immobile trovato":"immobili trovati"}`;
+  els.stack.innerHTML="";
+
+  if(list.length===0){
+    els.stack.innerHTML=`<div class="filters-card" style="text-align:center;color:var(--ink-soft)">Nessun immobile corrisponde ai filtri selezionati.</div>`;
+    return;
+  }
+
+  if(!list.some(item=>item.id===selectedId)){
+    selectedId=list[0].id;
+  }
+
+  list.forEach((p,idx)=>{
+    const checked=compareIds.includes(p.id)?"checked":"";
+    const activeClass=p.id===selectedId?"active":"";
+    const card=document.createElement("article");
+    card.className=`prop-card ${activeClass}`;
+    card.style.animationDelay=`${idx*45}ms`;
+    card.innerHTML=`
+      <div class="prop-thumb"><img src="${p.img}" alt="${p.title}"></div>
+      <div class="prop-body">
+        <div>
+          <div class="prop-head">
+            <span class="prop-type">${p.type}</span>
+            <span class="prop-price">${fmtEur(p.price)}</span>
+          </div>
+          <h3 class="prop-title">${p.title}</h3>
+          <div class="prop-zone">${p.zone} · ${p.sqm} mq</div>
+        </div>
+        <div class="prop-foot">
+          <span>${p.rooms} locali · ${p.energy}</span>
+          <label class="compare-check" onclick="event.stopPropagation()">
+            <input type="checkbox" data-cmp="${p.id}" ${checked}>
+            <span>Confronta</span>
+          </label>
+        </div>
+      </div>
+    `;
+    card.addEventListener("click",()=>{
+      selectedId=p.id;
+      renderList();
+      renderDetail();
+      renderMap();
+      renderFloorplan();
+    });
+    card.querySelector(`[data-cmp="${p.id}"]`).addEventListener("change",(e)=>{
+      toggleCompare(p.id,e.target.checked);
+    });
+    els.stack.appendChild(card);
+  });
+}
+
+function renderDetail(){
+  const p=properties.find(item=>item.id===selectedId)||properties[0];
+  const perSqm=Math.round(p.price/p.sqm);
+  els.panelScheda.innerHTML=`
+    <div class="detail-hero"><img src="${p.img}" alt="${p.title}"></div>
+    <p class="detail-kicker">${p.type} · ${p.energy}</p>
+    <h1 class="detail-title">${p.title}</h1>
+    <p class="detail-addr">${p.zone} — ${p.floor}</p>
+    <div class="detail-price-row">
+      <span class="detail-price">${fmtEur(p.price)}</span>
+      <span class="detail-sqm-price">${fmtEur(perSqm)} / mq</span>
+    </div>
+    <div class="specs-strip">
+      <div class="spec-box"><div class="spec-val">${p.sqm} mq</div><div class="spec-lbl">Superficie</div></div>
+      <div class="spec-box"><div class="spec-val">${p.rooms}</div><div class="spec-lbl">Locali</div></div>
+      <div class="spec-box"><div class="spec-val">${p.baths}</div><div class="spec-lbl">Bagni</div></div>
+      <div class="spec-box"><div class="spec-val">${p.energy.replace("Classe ","")}</div><div class="spec-lbl">Classe energ.</div></div>
+    </div>
+    <p class="detail-desc">${p.desc}</p>
+  `;
+}
+
+function renderMap(){
+  const p=properties.find(item=>item.id===selectedId)||properties[0];
+  els.mapCanvas.querySelectorAll(".map-pin").forEach(n=>n.remove());
+  properties.forEach(item=>{
+    const pin=document.createElement("button");
+    pin.type="button";
+    pin.className=`map-pin ${item.id===selectedId?"selected":""}`;
+    pin.style.left=`${item.pinX}%`;
+    pin.style.top=`${item.pinY}%`;
+    pin.textContent=fmtEur(item.price);
+    pin.addEventListener("click",()=>{
+      selectedId=item.id;
+      renderList();
+      renderDetail();
+      renderMap();
+      renderFloorplan();
+    });
+    els.mapCanvas.appendChild(pin);
+  });
+  els.mapCaption.textContent=`Posizione selezionata: ${p.title} (${p.zone}).`;
+}
+
+function renderFloorplan(){
+  const p=properties.find(item=>item.id===selectedId)||properties[0];
+  const z=p.planZones;
+  els.floorplanSvg.innerHTML=`
+    <rect x="24" y="24" width="552" height="272" rx="10" fill="#f7f5f0" stroke="#244738" stroke-width="2.5"/>
+    <rect x="24" y="24" width="320" height="156" fill="#e9efe9" stroke="#244738" stroke-width="1.5"/>
+    <rect x="344" y="24" width="232" height="156" fill="#f2ece4" stroke="#244738" stroke-width="1.5"/>
+    <rect x="24" y="180" width="210" height="116" fill="#f2ece4" stroke="#244738" stroke-width="1.5"/>
+    <rect x="234" y="180" width="342" height="116" fill="#e9efe9" stroke="#244738" stroke-width="1.5"/>
+    <text x="44" y="60" font-size="14" font-weight="600" fill="#191c1a">${z[0]||"Zona Giorno"}</text>
+    <text x="364" y="60" font-size="14" font-weight="600" fill="#191c1a">${z[1]||"Camera Principale"}</text>
+    <text x="44" y="216" font-size="13" font-weight="600" fill="#191c1a">${z[2]||"Seconda Camera"}</text>
+    <text x="254" y="216" font-size="13" font-weight="600" fill="#191c1a">${z[3]||"Servizi & Esterni"}</text>
+    <text x="44" y="274" font-size="12" fill="#575d59">Scala indicativa · Superficie commerciale ${p.sqm} mq</text>
+  `;
+  els.planCaption.innerHTML=`<span><strong>${p.title}</strong> — Schema distributivo</span><span>${p.rooms} locali · ${p.baths} bagni</span>`;
+}
+
+function toggleCompare(id,add){
+  if(add){
+    if(!compareIds.includes(id)){
+      if(compareIds.length>=3)compareIds.shift();
+      compareIds.push(id);
+    }
+  }else{
+    compareIds=compareIds.filter(x=>x!==id);
+  }
+  updateCompareUI();
+  renderList();
+}
+
+function updateCompareUI(){
+  const n=compareIds.length;
+  els.topCompareCount.textContent=n;
+  els.compareBarText.textContent=`${n} ${n===1?"immobile selezionato":"immobili selezionati"} per il confronto`;
+  if(n>=2)els.compareBar.classList.add("visible");
+  else els.compareBar.classList.remove("visible");
+}
+
+function openCompare(){
+  const items=properties.filter(p=>compareIds.includes(p.id));
+  if(items.length===0){
+    els.compareContent.innerHTML=`<p style="color:var(--ink-soft)">Seleziona almeno due immobili tramite la spunta "Confronta" per affiancare i dati.</p>`;
+  }else{
+    const cols=items.map(i=>`<th>${i.title}</th>`).join("");
+    const row=(label,fn)=>`<tr><th>${label}</th>${items.map(i=>`<td>${fn(i)}</td>`).join("")}</tr>`;
+    els.compareContent.innerHTML=`
+      <table class="compare-table">
+        <thead><tr><th>Caratteristica</th>${cols}</tr></thead>
+        <tbody>
+          ${row("Tipologia",i=>i.type)}
+          ${row("Prezzo",i=>`<strong>${fmtEur(i.price)}</strong>`)}
+          ${row("Superficie",i=>`${i.sqm} mq`)}
+          ${row("Prezzo / mq",i=>fmtEur(Math.round(i.price/i.sqm)))}
+          ${row("Locali / Bagni",i=>`${i.rooms} locali / ${i.baths} bagni`)}
+          ${row("Classe energetica",i=>i.energy)}
+          ${row("Zona",i=>i.zone)}
+        </tbody>
+      </table>
+    `;
+  }
+  els.compareModal.classList.add("open");
+}
+
+els.tabs.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target=btn.dataset.tab;
+    els.tabs.forEach(b=>b.classList.toggle("active",b===btn));
+    els.panels.forEach(p=>p.classList.toggle("active",p.id===`panel-${target}`));
+  });
+});
+
+[els.type,els.maxPrice,els.minSqm,els.maxSqm,els.sort].forEach(el=>{
+  el.addEventListener("input",renderList);
+  el.addEventListener("change",renderList);
+});
+
+els.reset.addEventListener("click",()=>{
+  els.type.value="all";
+  els.maxPrice.value="99999999";
+  els.minSqm.value="0";
+  els.maxSqm.value="800";
+  els.sort.value="price-asc";
+  renderList();
+  renderDetail();
+  renderMap();
+  renderFloorplan();
+});
+
+els.openCompareTop.addEventListener("click",openCompare);
+els.openCompareModal.addEventListener("click",openCompare);
+els.closeCompareModal.addEventListener("click",()=>els.compareModal.classList.remove("open"));
+els.compareModal.addEventListener("click",(e)=>{if(e.target===els.compareModal)els.compareModal.classList.remove("open")});
+
+updateCompareUI();
+renderList();
+renderDetail();
+renderMap();
+renderFloorplan();
+
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cremeria Brina — Gelateria Artigianale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf7f0;--surface:#ffffff;--surface-alt:#f6ece1;--ink:#241916;--ink-soft:#66534c;--accent:#d95d7c;--accent-2:#3b9c8c;--accent-3:#e69b2d;--border:rgba(36,25,22,.11);--shadow:0 16px 38px rgba(68,36,24,.08);--radius-lg:28px;--radius-md:20px;--radius-pill:999px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="dark"]{--bg:#161110;--surface:#221a18;--surface-alt:#2c211e;--ink:#f8efe9;--ink-soft:#b9a59d;--accent:#f07895;--accent-2:#4fc4b0;--accent-3:#f5b349;--border:rgba(248,239,233,.12);--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;transition:background .45s var(--ease),color .45s var(--ease)}
+h1,h2,h3,.brand-name{font-family:'Fraunces',serif;letter-spacing:-.02em}
+button,input,select,textarea{font-family:inherit;color:inherit}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes pulseBlob{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}50%{border-radius:58% 42% 39% 61%/55% 36% 64% 45%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.topbar{position:sticky;top:14px;z-index:900;max-width:1240px;margin:14px auto 0;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius-pill);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 40deg,var(--accent),var(--accent-3),var(--accent-2),var(--accent));display:grid;place-items:center;animation:spinSlow 26s linear infinite}
+.brand-mark-inner{width:32px;height:32px;border-radius:50%;background:var(--surface);display:grid;place-items:center;animation:spinSlow 26s linear infinite reverse}
+.brand-name{font-weight:700;font-size:1.15rem}
+.nav-rail{display:flex;align-items:center;gap:6px;background:var(--surface-alt);padding:5px;border-radius:var(--radius-pill);border:1px solid var(--border)}
+.nav-rail a{text-decoration:none;font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:var(--radius-pill);color:var(--ink-soft);transition:.25s var(--ease)}
+.nav-rail a:hover{color:var(--ink);background:var(--surface)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:.25s var(--ease)}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.menu-toggle{display:none}
+.orbit-drawer{position:fixed;top:76px;right:20px;width:270px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow);z-index:950;display:none;flex-direction:column;gap:8px;transform-origin:top right;animation:popMenu .28s var(--ease)}
+.orbit-drawer.open{display:flex}
+@keyframes popMenu{from{opacity:0;transform:scale(.9) translateY(-8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.orbit-drawer a{text-decoration:none;padding:11px 14px;border-radius:14px;font-weight:600;color:var(--ink);background:var(--surface-alt);display:flex;justify-content:space-between;align-items:center}
+.hero{max-width:1240px;margin:24px auto 0;padding:24px 20px 10px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:42px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.8rem);line-height:1.06;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--ink-soft);font-size:1.03rem;max-width:54ch;margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:13px 22px;border-radius:var(--radius-pill);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.28s var(--ease)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-ghost{background:var(--surface-alt);color:var(--ink);border:1px solid var(--border);padding:13px 20px;border-radius:var(--radius-pill);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.25s var(--ease)}
+.btn-ghost:hover{border-color:var(--accent-2)}
+.hero-visual{position:relative;min-height:410px;display:grid;place-items:center}
+.blob-frame{width:100%;height:390px;overflow:hidden;border:2px solid var(--border);box-shadow:var(--shadow);animation:pulseBlob 11s ease-in-out infinite,floatSlow 7s ease-in-out infinite;position:relative}
+.blob-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.floating-stat{position:absolute;bottom:14px;left:12px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;animation:floatSlow 5.5s ease-in-out infinite}
+.floating-stat strong{font-size:1.25rem;font-family:'Fraunces',serif;display:block;color:var(--accent-2)}
+.floating-stat span{font-size:.8rem;color:var(--ink-soft)}
+.workspace{max-width:1240px;margin:34px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.section-head p{color:var(--ink-soft);font-size:.94rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filter-pill{border:1px solid var(--border);background:var(--surface);padding:9px 16px;border-radius:var(--radius-pill);font-size:.86rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.24s var(--ease)}
+.filter-pill.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gelato-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.vaschetta{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s var(--ease);position:relative}
+.vaschetta:hover{transform:translateY(-6px);border-color:var(--flavor-color,var(--accent))}
+.vaschetta.hidden-flavor{display:none}
+.vaschetta-top{height:152px;position:relative;overflow:hidden;background:var(--surface-alt)}
+.vaschetta-top img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.vaschetta:hover .vaschetta-top img{transform:scale(1.06)}
+.vaschetta-swirl{position:absolute;bottom:0;left:0;right:0;height:14px;background:var(--flavor-color,var(--accent))}
+.vaschetta-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.vaschetta-title-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vaschetta h3{font-size:1.22rem}
+.vaschetta-temp{font-size:.75rem;font-weight:700;color:var(--accent-2);background:color-mix(in srgb,var(--accent-2) 13%,transparent);padding:3px 9px;border-radius:var(--radius-pill);white-space:nowrap}
+.vaschetta p{font-size:.88rem;color:var(--ink-soft);flex:1}
+.allergens{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-alt)}
+.tag.vegano{background:color-mix(in srgb,var(--accent-2) 15%,transparent);border-color:color-mix(in srgb,var(--accent-2) 35%,transparent);color:var(--accent-2)}
+.tag.latte{background:color-mix(in srgb,var(--accent-3) 16%,transparent);border-color:color-mix(in srgb,var(--accent-3) 35%,transparent);color:var(--accent-3)}
+.tag.guscio{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+.add-scoop-btn{margin-top:4px;width:100%;padding:10px 14px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-alt);font-weight:700;font-size:.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.25s var(--ease)}
+.add-scoop-btn:hover,.add-scoop-btn.selected{background:var(--flavor-color,var(--accent));color:#fff;border-color:transparent}
+.daily-aside{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);position:sticky;top:88px}
+.aside-badge{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-3);margin-bottom:8px}
+.daily-aside h2{font-size:1.5rem;margin-bottom:14px}
+.daily-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.daily-item{padding:12px;border-radius:16px;background:var(--surface-alt);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daily-item strong{display:block;font-size:.94rem}
+.daily-item small{color:var(--ink-soft);font-size:.78rem}
+.mini-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.composer-box{border-top:1px dashed var(--border);padding-top:18px}
+.composer-slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.slot-chip{padding:6px 12px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.slot-empty{padding:7px 12px;border-radius:var(--radius-pill);border:1px dashed var(--border);font-size:.8rem;color:var(--ink-soft)}
+.order-section{max-width:1240px;margin:46px auto 70px;padding:0 20px}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+.field input,.field select,.field textarea{background:var(--surface-alt);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font-size:.92rem;outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.summary-panel{background:var(--surface-alt);border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:16px}
+.summary-panel h3{font-size:1.15rem;margin-bottom:8px}
+.summary-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.summary-pill{background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600}
+.order-feedback{margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent-2) 15%,transparent);border:1px solid color-mix(in srgb,var(--accent-2) 40%,transparent);color:var(--ink);font-weight:600;display:none}
+.order-feedback.show{display:block}
+.site-footer{max-width:1240px;margin:0 auto 40px;padding:24px 28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;color:var(--ink-soft);font-size:.88rem}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(22,17,16,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s var(--ease);padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:28px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 32px 90px rgba(0,0,0,.45);transform:translateY(36px) scale(.93);transition:.45s var(--ease)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-3),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.3s var(--ease)}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:52px 36px 36px;text-align:center}
+.dv-popup-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;background:color-mix(in srgb,var(--accent-2) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);color:var(--accent-2);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,2.7rem);font-weight:700;line-height:1.12;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:1rem;line-height:1.7;color:var(--ink-soft);margin-bottom:18px}
+.dv-popup-note{font-size:.82rem;line-height:1.6;color:var(--ink-soft);background:var(--surface-alt);padding:12px 16px;border-radius:16px;border:1px solid var(--border)}
+@media(max-width:980px){.hero,.workspace,.order-card{grid-template-columns:1fr}.daily-aside{position:static}}
+@media(max-width:760px){.nav-rail{display:none}.menu-toggle{display:grid}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.hero-card,.order-card{padding:24px 20px}.dv-popup-content{padding:46px 22px 28px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark"><span class="brand-mark-inner"><i data-lucide="ice-cream-cone" style="width:17px;height:17px;color:var(--accent)"></i></span></span>
+    <span class="brand-name">Cremeria Brina</span>
+  </a>
+  <nav class="nav-rail" aria-label="Navigazione principale">
+    <a href="#vaschette">Vaschette</a>
+    <a href="#ordinazione">Ordina</a>
+    <a href="#compositore">Compositore</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro">
+      <i data-lucide="moon" id="themeIcon" style="width:18px;height:18px"></i>
+    </button>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Apri menu" title="Menu">
+      <i data-lucide="sparkles" style="width:18px;height:18px;color:var(--accent)"></i>
+    </button>
+  </div>
+</header>
+<aside class="orbit-drawer" id="orbitDrawer" aria-label="Menu rapido">
+  <a href="#vaschette"><span>Banco Vaschette</span><i data-lucide="arrow-up-right" style="width:16px;height:16px"></i></a>
+  <a href="#gusti-giorno"><span>Gusti del Giorno</span><i data-lucide="flame" style="width:16px;height:16px;color:var(--accent-3)"></i></a>
+  <a href="#ordinazione"><span>Vaschetta & Torte</span><i data-lucide="shopping-bag" style="width:16px;height:16px;color:var(--accent)"></i></a>
+</aside>
+<main id="top">
+  <section class="hero">
+    <div class="hero-card reveal">
+      <div class="hero-chip"><i data-lucide="snowflake" style="width:14px;height:14px"></i> Mantecato all'alba · −12 °C</div>
+      <h1>Gelato vivo, <span>vaschetta</span> su misura.</h1>
+      <p>Latte d'alpeggio, frutta matura e paste tostate in laboratorio ogni mattina. Filtra i gusti per esigenze alimentari, componi la tua vaschetta fino a 4 gusti e prenota il ritiro.</p>
+      <div class="hero-cta">
+        <a href="#vaschette" class="btn-primary"><i data-lucide="ice-cream" style="width:18px;height:18px"></i> Esplora le vaschette</a>
+        <a href="#ordinazione" class="btn-ghost"><i data-lucide="cake" style="width:18px;height:18px;color:var(--accent-2)"></i> Prenota torta o vaschetta</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="blob-frame">
+        <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=1000&q=80" alt="Coppette e vaschette di gelato artigianale colorato">
+      </div>
+      <div class="floating-stat">
+        <i data-lucide="leaf" style="width:26px;height:26px;color:var(--accent-2)"></i>
+        <div>
+          <strong>100% Naturale</strong>
+          <span>Zero aromi artificiali o idrogenati</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="workspace" id="vaschette">
+    <div>
+      <div class="section-head reveal">
+        <div>
+          <h2>Banco delle Vaschette</h2>
+          <p>Seleziona fino a 4 gusti per comporre la tua vaschetta artigianale.</p>
+        </div>
+      </div>
+      <div class="filter-bar reveal" role="group" aria-label="Filtra gusti">
+        <button class="filter-pill active" data-filter="all"><i data-lucide="layout-grid" style="width:15px;height:15px"></i> Tutti i gusti</button>
+        <button class="filter-pill" data-filter="vegano"><i data-lucide="sprout" style="width:15px;height:15px"></i> Vegano</button>
+        <button class="filter-pill" data-filter="senza-lattosio"><i data-lucide="droplet-off" style="width:15px;height:15px"></i> Senza lattosio</button>
+      </div>
+      <div class="gelato-grid" id="gelatoGrid">
+        <article class="vaschetta reveal" data-tags="latte guscio" data-flavor="Pistacchio Tostato" style="--flavor-color:#6ca35b">
+          <div class="vaschetta-top">
+            <img src="https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/9A7B23B2-1A22-47A1-BA29-F0B1C9798DBF/Derivates/9417E79F-B037-4EF2-A32D-41908BE9C0F4.jpg" alt="Gelato al pistacchio verde in vaschetta">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Pistacchio Tostato</h3>
+              <span class="vaschetta-temp">−12 °C</span>
+            </div>
+            <p>Pasta pura di pistacchio leggermente salata, cremosa e profumata di tostatura fresca.</p>
+            <div class="allergens">
+              <span class="tag latte">Latte</span>
+              <span class="tag guscio">Frutta a guscio</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Pistacchio Tostato"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+        <article class="vaschetta reveal" data-tags="vegano senza-lattosio" data-flavor="Lampone & Rosa" style="--flavor-color:#d95d7c">
+          <div class="vaschetta-top">
+            <img src="https://ricetta.it/Uploads/Imgs/gelato-ai-lamponi.jpg.webp" alt="Gelato ai lamponi freschi">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Lampone & Rosa</h3>
+              <span class="vaschetta-temp">−13 °C</span>
+            </div>
+            <p>Sorbetto vellutato ai lamponi freschi con una nota delicata di acqua di rose.</p>
+            <div class="allergens">
+              <span class="tag vegano">Vegano</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Lampone & Rosa"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+        <article class="vaschetta reveal" data-tags="vegano senza-lattosio" data-flavor="Fondente 72% & Zenzero" style="--flavor-color:#5b3729">
+          <div class="vaschetta-top">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="Gelato al cioccolato fondente">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Fondente 72%</h3>
+              <span class="vaschetta-temp">−12 °C</span>
+            </div>
+            <p>Cioccolato monorigine lavorato ad acqua con un pizzico sottile di zenzero fresco.</p>
+            <div class="allergens">
+              <span class="tag vegano">Vegano</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Fondente 72%"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+        <article class="vaschetta reveal" data-tags="latte guscio" data-flavor="Nocciola Piemonte" style="--flavor-color:#b67b4c">
+          <div class="vaschetta-top">
+            <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=800&q=80" alt="Gelato alla nocciola cremoso">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Nocciola Piemonte</h3>
+              <span class="vaschetta-temp">−12 °C</span>
+            </div>
+            <p>Macinata a pietra con latte fresco intero: rotonda, avvolgente e persistente.</p>
+            <div class="allergens">
+              <span class="tag latte">Latte</span>
+              <span class="tag guscio">Frutta a guscio</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Nocciola Piemonte"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+        <article class="vaschetta reveal" data-tags="vegano senza-lattosio" data-flavor="Limone di Costa & Menta" style="--flavor-color:#e6b82e">
+          <div class="vaschetta-top">
+            <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=800&q=80" alt="Gelato fresco agli agrumi e menta">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Limone & Menta</h3>
+              <span class="vaschetta-temp">−13 °C</span>
+            </div>
+            <p>Scorza agrumata, succo spremuto al momento e foglie di menta piperita tritate.</p>
+            <div class="allergens">
+              <span class="tag vegano">Vegano</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Limone & Menta"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+        <article class="vaschetta reveal" data-tags="latte" data-flavor="Fior di Latte & Miele" style="--flavor-color:#e69b2d">
+          <div class="vaschetta-top">
+            <img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=800&q=80" alt="Gelato bianco fior di latte con miele">
+            <div class="vaschetta-swirl"></div>
+          </div>
+          <div class="vaschetta-body">
+            <div class="vaschetta-title-row">
+              <h3>Fior di Latte</h3>
+              <span class="vaschetta-temp">−12 °C</span>
+            </div>
+            <p>Il classico essenziale della casa, variegato con miele millefiori di montagna.</p>
+            <div class="allergens">
+              <span class="tag latte">Latte</span>
+            </div>
+            <button type="button" class="add-scoop-btn" data-name="Fior di Latte"><i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <aside class="daily-aside reveal" id="gusti-giorno">
+      <div class="aside-badge"><i data-lucide="flame" style="width:14px;height:14px"></i> Edizione Limitata</div>
+      <h2>Gusti del Giorno</h2>
+      <ul class="daily-list">
+        <li class="daily-item">
+          <div>
+            <strong>Ricotta, Fichi & Noce</strong>
+            <small>Latte, Frutta a guscio · Solo oggi</small>
+          </div>
+          <span class="mini-dot" style="background:#a86b8d"></span>
+        </li>
+        <li class="daily-item">
+          <div>
+            <strong>Mandarino Tardivo</strong>
+            <small>Vegano · Sorbetto di stagione</small>
+          </div>
+          <span class="mini-dot" style="background:#f28c28"></span>
+        </li>
+        <li class="daily-item">
+          <div>
+            <strong>Caffè Estratto a Freddo</strong>
+            <small>Latte · Torrefazione chiara</small>
+          </div>
+          <span class="mini-dot" style="background:#6d4c3d"></span>
+        </li>
+      </ul>
+      <div class="composer-box" id="compositore">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>La tua vaschetta</strong>
+          <span id="scoopCount" style="font-size:.82rem;font-weight:700;color:var(--accent)">0 / 4 gusti</span>
+        </div>
+        <div class="composer-slots" id="composerSlots">
+          <span class="slot-empty">Scegli fino a 4 gusti dalle vaschette</span>
+        </div>
+        <button type="button" class="btn-ghost" id="clearScoopsBtn" style="width:100%;justify-content:center;padding:10px 14px;font-size:.85rem"><i data-lucide="rotate-ccw" style="width:15px;height:15px"></i> Svuota selezione</button>
+      </div>
+    </aside>
+  </section>
+  <section class="order-section" id="ordinazione">
+    <div class="order-card reveal">
+      <div>
+        <div class="hero-chip" style="margin-bottom:12px"><i data-lucide="shopping-bag" style="width:14px;height:14px"></i> Ritiro in Cremeria</div>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.35rem);margin-bottom:12px">Ordina Vaschetta o Torta Gelato</h2>
+        <p style="color:var(--ink-soft);margin-bottom:18px">Prepara la tua vaschetta da 500 g o 1000 g con i gusti selezionati oppure prenota una torta gelato artigianale con base biscotto o pan di Spagna.</p>
+        <div class="summary-panel">
+          <h3>Riepilogo Gusti Selezionati</h3>
+          <p id="summarySubtitle" style="font-size:.86rem;color:var(--ink-soft)">Nessun gusto selezionato dal banco: puoi aggiungerne fino a 4.</p>
+          <ul class="summary-list" id="summaryList"></ul>
+        </div>
+      </div>
+      <form class="form-grid" id="orderForm">
+        <div class="field">
+          <label for="orderType">Formato ordine</label>
+          <select id="orderType" name="orderType">
+            <option value="Vaschetta 500 g">Vaschetta 500 g (fino a 3–4 gusti)</option>
+            <option value="Vaschetta 1000 g">Vaschetta 1000 g (fino a 4 gusti)</option>
+            <option value="Torta Gelato 6 porzioni">Torta Gelato · 6 porzioni</option>
+            <option value="Torta Gelato 12 porzioni">Torta Gelato · 12 porzioni</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pickupTime">Orario ritiro</label>
+          <select id="pickupTime" name="pickupTime">
+            <option>Oggi · 16:30</option>
+            <option>Oggi · 18:00</option>
+            <option>Oggi · 19:30</option>
+            <option>Domani · 12:30</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="customerName">Nome</label>
+          <input type="text" id="customerName" name="customerName" placeholder="Giulia Conti" required>
+        </div>
+        <div class="field">
+          <label for="customerPhone">Telefono</label>
+          <input type="tel" id="customerPhone" name="customerPhone" placeholder="+39 02 0000 000" required>
+        </div>
+        <div class="field full">
+          <label for="orderNotes">Note su allergeni, cialde o decorazione torta</label>
+          <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="Es. cialde croccanti a parte, dedica sulla torta..."></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-primary" style="justify-content:center;width:100%"><i data-lucide="check-circle-2" style="width:18px;height:18px"></i> Invia richiesta di prenotazione</button>
+        </div>
+        <div class="field full">
+          <div class="order-feedback" id="orderFeedback" role="status"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div><strong>Cremeria Brina</strong> · Via della Panna 18, Laboratorio Artigianale</div>
+  <div>Aperto Mar–Dom · 11:30 – 22:30</div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge"><i data-lucide="info" style="width:13px;height:13px"></i> Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+lucide.createIcons();
+const htmlEl = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+themeToggle.addEventListener("click", () => {
+  const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  htmlEl.setAttribute("data-theme", next);
+  themeIcon.setAttribute("data-lucide", next === "dark" ? "sun" : "moon");
+  lucide.createIcons();
+});
+const menuToggle = document.getElementById("menuToggle");
+const orbitDrawer = document.getElementById("orbitDrawer");
+menuToggle.addEventListener("click", () => orbitDrawer.classList.toggle("open"));
+document.addEventListener("click", (e) => {
+  if (!orbitDrawer.contains(e.target) && !menuToggle.contains(e.target)) orbitDrawer.classList.remove("open");
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+const filterPills = document.querySelectorAll(".filter-pill");
+const cards = document.querySelectorAll(".vaschetta");
+filterPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    filterPills.forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    const filter = pill.dataset.filter;
+    cards.forEach((card) => {
+      const tags = (card.dataset.tags || "").split(" ");
+      const match = filter === "all" || tags.includes(filter);
+      card.classList.toggle("hidden-flavor", !match);
+    });
+  });
+});
+const MAX_SCOOPS = 4;
+let selectedFlavors = [];
+const scoopCountEl = document.getElementById("scoopCount");
+const composerSlotsEl = document.getElementById("composerSlots");
+const summaryListEl = document.getElementById("summaryList");
+const summarySubtitleEl = document.getElementById("summarySubtitle");
+const addButtons = document.querySelectorAll(".add-scoop-btn");
+function renderComposer() {
+  scoopCountEl.textContent = `${selectedFlavors.length} / ${MAX_SCOOPS} gusti`;
+  addButtons.forEach((btn) => {
+    const active = selectedFlavors.includes(btn.dataset.name);
+    btn.classList.toggle("selected", active);
+    btn.innerHTML = active
+      ? `<i data-lucide="check" style="width:16px;height:16px"></i> Nella vaschetta`
+      : `<i data-lucide="plus-circle" style="width:16px;height:16px"></i> Aggiungi alla vaschetta`;
+  });
+  if (selectedFlavors.length === 0) {
+    composerSlotsEl.innerHTML = `<span class="slot-empty">Scegli fino a 4 gusti dalle vaschette</span>`;
+    summarySubtitleEl.textContent = "Nessun gusto selezionato dal banco: puoi aggiungerne fino a 4.";
+    summaryListEl.innerHTML = "";
+  } else {
+    composerSlotsEl.innerHTML = selectedFlavors.map((name) =>
+      `<button type="button" class="slot-chip" data-remove="${name}" title="Rimuovi gusto">${name} <span>×</span></button>`
+    ).join("");
+    summarySubtitleEl.textContent = `Vaschetta impostata con ${selectedFlavors.length} ${selectedFlavors.length === 1 ? "gusto" : "gusti"}:`;
+    summaryListEl.innerHTML = selectedFlavors.map((name) => `<li class="summary-pill">${name}</li>`).join("");
+  }
+  lucide.createIcons();
+}
+function toggleFlavor(name) {
+  if (selectedFlavors.includes(name)) {
+    selectedFlavors = selectedFlavors.filter((f) => f !== name);
+  } else {
+    if (selectedFlavors.length >= MAX_SCOOPS) {
+      selectedFlavors.shift();
+    }
+    selectedFlavors.push(name);
+  }
+  renderComposer();
+}
+addButtons.forEach((btn) => btn.addEventListener("click", () => toggleFlavor(btn.dataset.name)));
+composerSlotsEl.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-remove]");
+  if (chip) toggleFlavor(chip.dataset.remove);
+});
+document.getElementById("clearScoopsBtn").addEventListener("click", () => {
+  selectedFlavors = [];
+  renderComposer();
+});
+const orderForm = document.getElementById("orderForm");
+const orderFeedback = document.getElementById("orderFeedback");
+orderForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nome = document.getElementById("customerName").value.trim();
+  const tipo = document.getElementById("orderType").value;
+  const orario = document.getElementById("pickupTime").value;
+  const gustiText = selectedFlavors.length ? selectedFlavors.join(", ") : "selezione classica del banco";
+  orderFeedback.textContent = `Prenotazione registrata per ${nome}: ${tipo} (${gustiText}) — ritiro previsto: ${orario}.`;
+  orderFeedback.classList.add("show");
+});
+renderComposer();
+(()=>{const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);b.onclick=c;p.onclick=e=>{if(e.target===p)c()}})();
+</script>
+</body>
+</html>

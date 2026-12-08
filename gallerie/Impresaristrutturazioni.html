@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALTA &amp; TRAVE — Impresa di Ristrutturazioni Civili e Commerciali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f1ea;
+--surface:#fcfbf8;
+--surface-2:#eae5da;
+--ink:#171715;
+--ink-soft:#4d4c46;
+--line:#171715;
+--line-soft:rgba(23,23,21,.16);
+--accent:#c84b20;
+--accent-ink:#ffffff;
+--accent-soft:rgba(200,75,32,.12);
+--slate:#29465b;
+--overlay:rgba(23,23,21,.76);
+--shadow:6px 6px 0 var(--ink);
+--shadow-sm:3px 3px 0 var(--ink);
+--radius:4px;
+--font-display:'Archivo Narrow',sans-serif;
+--font-body:'Plus Jakarta Sans',sans-serif;
+--font-mono:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+--bg:#141412;
+--surface:#1d1d1a;
+--surface-2:#262622;
+--ink:#f2efe9;
+--ink-soft:#b4b0a5;
+--line:#f2efe9;
+--line-soft:rgba(242,239,233,.18);
+--accent:#e56334;
+--accent-ink:#141412;
+--accent-soft:rgba(229,99,52,.16);
+--slate:#5f8ca8;
+--overlay:rgba(10,10,9,.84);
+--shadow:6px 6px 0 rgba(229,99,52,.45);
+--shadow-sm:3px 3px 0 rgba(229,99,52,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+background:var(--bg);
+color:var(--ink);
+font-family:var(--font-body);
+line-height:1.55;
+overflow-x:hidden;
+transition:background .3s ease,color .3s ease;
+background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);
+background-size:48px 48px;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site-header{
+position:sticky;top:0;z-index:120;
+background:var(--surface);
+border-bottom:2px solid var(--line);
+display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;
+}
+.brand-block{
+display:flex;align-items:center;gap:12px;padding:12px 20px;
+border-right:2px solid var(--line);
+font-family:var(--font-display);text-transform:uppercase;
+}
+.brand-mark{
+width:34px;height:34px;display:grid;place-items:center;
+background:var(--accent);color:var(--accent-ink);
+border:2px solid var(--line);border-radius:var(--radius);
+font-weight:700;font-size:17px;letter-spacing:-.02em;
+animation:pulsePlumb 6s ease-in-out infinite;
+}
+@keyframes pulsePlumb{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.brand-title{font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1}
+.brand-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);margin-top:2px;display:block}
+.rail-nav{
+display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;
+overflow-x:auto;scrollbar-width:none;
+}
+.rail-nav::-webkit-scrollbar{display:none}
+.rail-link{
+font-family:var(--font-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+padding:7px 12px;border:1px solid transparent;border-radius:var(--radius);
+white-space:nowrap;transition:all .2s ease;
+}
+.rail-link:hover,.rail-link.active{
+border-color:var(--line);background:var(--surface-2);box-shadow:2px 2px 0 var(--line);
+}
+.header-tools{display:flex;align-items:stretch;border-left:2px solid var(--line)}
+.icon-btn{
+display:grid;place-items:center;width:54px;background:transparent;border:0;
+border-left:1px solid var(--line-soft);cursor:pointer;position:relative;
+transition:background .2s ease,color .2s ease;
+}
+.icon-btn:first-child{border-left:0}
+.icon-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-sun{display:none}
+[data-theme="dark"] .theme-moon{display:none}
+[data-theme="dark"] .theme-sun{display:block}
+.drawer-badge{
+position:absolute;top:8px;right:8px;min-width:17px;height:17px;padding:0 4px;
+border-radius:99px;background:var(--accent);color:var(--accent-ink);
+font-family:var(--font-mono);font-size:10px;font-weight:600;
+display:grid;place-items:center;border:1px solid var(--line);
+}
+.drawer-backdrop{
+position:fixed;inset:0;background:var(--overlay);z-index:200;
+opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;
+}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.side-drawer{
+position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);
+background:var(--surface);border-left:2px solid var(--line);z-index:210;
+transform:translateX(100%);transition:transform .34s cubic-bezier(.22,1,.36,1);
+display:flex;flex-direction:column;
+}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{
+display:flex;align-items:center;justify-content:space-between;
+padding:18px 20px;border-bottom:2px solid var(--line);background:var(--surface-2);
+}
+.drawer-head h2{font-family:var(--font-display);font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.drawer-close{
+width:36px;height:36px;border:2px solid var(--line);background:var(--surface);
+border-radius:var(--radius);font-size:20px;cursor:pointer;display:grid;place-items:center;
+}
+.drawer-close:hover{background:var(--accent);color:var(--accent-ink)}
+.drawer-body{padding:20px;overflow-y:auto;flex:1;display:grid;gap:18px}
+.drawer-note{font-size:13px;color:var(--ink-soft)}
+.drawer-list{list-style:none;display:grid;gap:10px}
+.drawer-item{
+border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.drawer-item strong{display:block;font-size:14px}
+.drawer-item span{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.drawer-del{
+background:transparent;border:1px solid var(--line);border-radius:var(--radius);
+padding:4px 8px;font-family:var(--font-mono);font-size:11px;cursor:pointer;
+}
+.drawer-del:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.hero{
+display:grid;grid-template-columns:1.25fr .95fr;gap:0;
+border:2px solid var(--line);background:var(--surface);
+margin:28px auto 0;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;
+}
+.hero-main{padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid var(--line)}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip-tag{
+font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;
+padding:5px 10px;border:1.5px solid var(--line);border-radius:var(--radius);
+background:var(--surface-2);font-weight:500;
+}
+.chip-tag.live{background:var(--accent);color:var(--accent-ink);border-color:var(--line)}
+.hero h1{
+font-family:var(--font-display);font-size:clamp(42px,6.2vw,76px);
+line-height:.96;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--accent);display:block}
+.hero-lead{font-size:16px;color:var(--ink-soft);max-width:56ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+padding:12px 20px;border:2px solid var(--line);border-radius:var(--radius);
+font-family:var(--font-mono);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+cursor:pointer;transition:transform .16s ease,background .2s ease,color .2s ease,box-shadow .16s ease;
+box-shadow:var(--shadow-sm);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink)}
+.hero-side{display:grid;grid-template-rows:1fr auto;background:var(--surface-2)}
+.hero-visual{position:relative;overflow:hidden;min-height:280px;border-bottom:2px solid var(--line)}
+.hero-visual img{
+width:100%;height:100%;object-fit:cover;
+animation:slowDrift 18s ease-in-out infinite alternate;
+}
+@keyframes slowDrift{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+.hero-caption{
+position:absolute;left:12px;bottom:12px;
+background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+padding:6px 10px;font-family:var(--font-mono);font-size:11px;
+}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+.metric-cell{padding:14px 16px;border-right:1.5px solid var(--line)}
+.metric-cell:last-child{border-right:0}
+.metric-val{font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1}
+.metric-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;display:block}
+.ticker-strip{
+margin:24px auto 0;border:2px solid var(--line);background:var(--ink);color:var(--bg);
+border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;
+}
+[data-theme="dark"] .ticker-strip{background:var(--surface-2);color:var(--ink)}
+.ticker-track{
+display:flex;gap:36px;padding:10px 0;white-space:nowrap;
+font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+animation:marqueeRun 28s linear infinite;
+}
+@keyframes marqueeRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.section-block{margin-top:56px}
+.section-head{
+display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:24px;
+}
+.section-kicker{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600}
+.section-head h2{font-family:var(--font-display);font-size:clamp(30px,4vw,46px);text-transform:uppercase;line-height:1}
+.section-desc{max-width:46ch;font-size:14px;color:var(--ink-soft)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.interventi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.intervento-card{
+background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
+transition:transform .25s ease,box-shadow .25s ease;
+}
+.intervento-card:hover{transform:translateY(-4px)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--line)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.intervento-card:hover .card-media img{transform:scale(1.04)}
+.card-code{
+position:absolute;top:12px;left:12px;
+background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+padding:4px 8px;font-family:var(--font-mono);font-size:11px;font-weight:600;
+}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:12px}
+.card-title{font-family:var(--font-display);font-size:28px;text-transform:uppercase;line-height:1.05}
+.card-text{font-size:14px;color:var(--ink-soft);flex:1}
+.card-specs{
+list-style:none;border-top:1px solid var(--line-soft);padding-top:12px;
+display:grid;grid-template-columns:1fr 1fr;gap:8px;
+font-family:var(--font-mono);font-size:11px;
+}
+.card-specs li strong{display:block;color:var(--ink-soft);font-weight:400;text-transform:uppercase;font-size:10px}
+.card-foot{display:flex;gap:10px;padding-top:6px}
+.btn-sm{padding:9px 12px;font-size:11px;flex:1}
+.fasi-ol{
+list-style:none;counter-reset:cantiere;
+display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+}
+.fase-step{
+counter-increment:cantiere;
+background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+padding:20px 22px 22px 76px;position:relative;box-shadow:var(--shadow-sm);
+}
+.fase-step::before{
+content:counter(cantiere,decimal-leading-zero);
+position:absolute;left:18px;top:20px;
+width:42px;height:42px;display:grid;place-items:center;
+background:var(--accent);color:var(--accent-ink);
+border:2px solid var(--line);border-radius:var(--radius);
+font-family:var(--font-mono);font-size:15px;font-weight:600;
+}
+.fase-step h3{font-family:var(--font-display);font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.fase-step p{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+.fase-meta{
+display:inline-block;font-family:var(--font-mono);font-size:11px;
+padding:4px 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+}
+.studio-grid{
+display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;
+}
+.config-panel,.quote-panel{
+background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+padding:26px;box-shadow:var(--shadow);
+}
+.panel-top{
+display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding-bottom:14px;margin-bottom:20px;border-bottom:2px solid var(--line);
+}
+.panel-top h3{font-family:var(--font-display);font-size:26px;text-transform:uppercase}
+.mono-badge{
+font-family:var(--font-mono);font-size:11px;padding:4px 9px;
+border:1.5px solid var(--line);border-radius:var(--radius);background:var(--accent-soft);font-weight:600;
+}
+.field-group{margin-bottom:18px}
+.field-label{
+display:flex;justify-content:space-between;align-items:center;
+font-family:var(--font-mono);font-size:12px;text-transform:uppercase;font-weight:600;margin-bottom:8px;
+}
+.seg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg-btn{
+padding:10px;border:1.5px solid var(--line);border-radius:var(--radius);
+background:var(--bg);font-family:var(--font-mono);font-size:12px;font-weight:500;
+cursor:pointer;transition:all .18s ease;
+}
+.seg-btn[aria-pressed="true"]{
+background:var(--ink);color:var(--bg);box-shadow:2px 2px 0 var(--accent);
+}
+[data-theme="dark"] .seg-btn[aria-pressed="true"]{
+background:var(--accent);color:var(--accent-ink);box-shadow:2px 2px 0 var(--ink);
+}
+input[type="range"]{
+width:100%;accent-color:var(--accent);height:6px;cursor:pointer;
+}
+.range-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);margin-top:4px}
+.stima-box{
+margin-top:20px;border:2px solid var(--line);border-radius:var(--radius);
+background:var(--surface-2);padding:18px;
+}
+.stima-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.stima-cell{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px}
+.stima-cell span{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--ink-soft);display:block}
+.stima-cell strong{font-family:var(--font-display);font-size:26px;line-height:1.1;display:block;margin-top:4px}
+.fasi-preview{list-style:none;display:grid;gap:6px;font-family:var(--font-mono);font-size:12px}
+.fasi-preview li{
+display:flex;justify-content:space-between;gap:12px;
+padding:6px 10px;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-field label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;font-weight:600}
+.form-field input,.form-field select,.form-field textarea{
+padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius);
+background:var(--bg);font-size:14px;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+outline:none;border-color:var(--accent);box-shadow:3px 3px 0 var(--accent);
+}
+.form-check{
+display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--ink-soft);margin-bottom:16px;
+}
+.form-check input{margin-top:3px;accent-color:var(--accent)}
+.form-feedback{
+margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius);
+background:var(--surface-2);font-family:var(--font-mono);font-size:12px;display:none;
+}
+.form-feedback.ok{display:block;border-color:var(--slate);background:rgba(41,70,91,.12)}
+.site-footer{
+margin-top:64px;border-top:2px solid var(--line);background:var(--surface);
+padding:28px 0;font-family:var(--font-mono);font-size:12px;
+}
+.footer-inner{
+display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+color:var(--ink-soft);
+}
+.dv-popup-overlay{
+position:fixed;inset:0;background:var(--overlay);
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+display:flex;align-items:center;justify-content:center;z-index:99999;
+opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;padding:24px;
+}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{
+width:100%;max-width:560px;background:var(--surface);color:var(--ink);
+border-radius:18px;overflow:hidden;position:relative;
+border:2px solid var(--line);box-shadow:var(--shadow);
+transform:translateY(36px) scale(.94);transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--slate),var(--accent))}
+.dv-popup-close{
+position:absolute;top:16px;right:16px;width:40px;height:40px;
+border:2px solid var(--line);border-radius:50%;
+background:var(--surface-2);color:var(--ink);font-size:22px;line-height:1;
+cursor:pointer;transition:transform .35s ease,background .25s ease,color .25s ease;
+font-family:var(--font-mono);display:grid;place-items:center;
+}
+.dv-popup-close:hover{background:var(--accent);color:var(--accent-ink);transform:rotate(90deg)}
+.dv-popup-content{padding:52px 36px 34px;text-align:center}
+.dv-popup-badge{
+display:inline-block;padding:7px 14px;border-radius:40px;
+background:var(--accent-soft);border:1.5px solid var(--line);
+color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;margin-bottom:20px;font-family:var(--font-mono);
+}
+.dv-popup-title{
+font-family:var(--font-display);font-size:clamp(34px,5vw,48px);
+font-weight:700;line-height:1.05;text-transform:uppercase;color:var(--ink);margin-bottom:14px;
+}
+.dv-popup-text{font-size:15px;line-height:1.7;color:var(--ink-soft);margin-bottom:18px;font-family:var(--font-body)}
+.dv-popup-note{font-size:12px;line-height:1.65;color:var(--ink-soft);opacity:.85;font-family:var(--font-mono)}
+@media(max-width:1020px){
+.hero{grid-template-columns:1fr}
+.hero-main{border-right:0;border-bottom:2px solid var(--line)}
+.interventi-grid{grid-template-columns:1fr}
+.studio-grid{grid-template-columns:1fr}
+.fasi-ol{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+.site-header{grid-template-columns:1fr auto}
+.rail-nav{grid-column:1/-1;order:3;justify-content:flex-start;border-top:1px solid var(--line-soft)}
+.brand-block{border-right:0;padding:10px 14px}
+.hero-main{padding:24px 20px}
+.seg-row,.stima-grid,.form-row{grid-template-columns:1fr}
+.dv-popup-content{padding:46px 22px 28px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="#top" class="brand-block">
+    <span class="brand-mark">MT</span>
+    <span>
+      <span class="brand-title">Malta &amp; Trave</span>
+      <span class="brand-sub">Cantiere Civile · Albo Edile 409-B</span>
+    </span>
+  </a>
+  <nav class="rail-nav" aria-label="Navigazione cantiere">
+    <a href="#interventi" class="rail-link active">01 / Interventi</a>
+    <a href="#fasi" class="rail-link">02 / Fasi Cantiere</a>
+    <a href="#configuratore" class="rail-link">03 / Configuratore</a>
+    <a href="#preventivo" class="rail-link">04 / Preventivo</a>
+  </nav>
+  <div class="header-tools">
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">
+      <svg class="theme-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="openSpecDrawer" aria-label="Apri capitolato salvato">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span class="drawer-badge" id="drawerCount">0</span>
+    </button>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="specDrawer" aria-label="Capitolato voci selezionate">
+  <div class="drawer-head">
+    <h2>Capitolato Rapido</h2>
+    <button type="button" class="drawer-close" id="closeSpecDrawer" aria-label="Chiudi pannello">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <p class="drawer-note">Voci salvate per il computo metrico preliminare. Puoi inviarle direttamente nel modulo preventivo.</p>
+    <ul class="drawer-list" id="drawerList"></ul>
+    <button type="button" class="btn btn-primary" id="transferToForm">Invia voci al preventivo</button>
+  </div>
+</aside>
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="hero-main">
+      <div>
+        <div class="tag-row">
+          <span class="chip-tag live">Cantieri Aperti · Q1/Q2</span>
+          <span class="chip-tag">Direzione Lavori</span>
+          <span class="chip-tag">Impianti Certificati</span>
+        </div>
+        <h1>Ristrutturazioni<em>senza sorprese</em>di cantiere</h1>
+        <p class="hero-lead">Pianificazione a fasi sequenziali, squadre interne coordinate e cronoprogramma trasparente per bagni, cucine e interi appartamenti.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#configuratore" class="btn btn-primary">Calcola fasi e tempi</a>
+        <a href="#interventi" class="btn btn-ghost">Esplora interventi</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" alt="Disegni tecnici e planimetrie su tavolo da cantiere">
+        <span class="hero-caption">FIG. 01 · RILIEVO &amp; CRONOPROGRAMMA</span>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-cell">
+          <div class="metric-val">180+</div>
+          <span class="metric-lbl">Unità consegnate</span>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">96%</div>
+          <span class="metric-lbl">Rispetto tempi</span>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">10 aa</div>
+          <span class="metric-lbl">Garanzia opere</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="ticker-strip" aria-hidden="true">
+    <div class="ticker-track">
+      <span>// DEMOLIZIONI CONTROLLATE &amp; SMALTIMENTO CER</span>
+      <span>// RIFACIMENTO IDRICO-SANITARIO CON PROVA IN PRESSIONE</span>
+      <span>// MASSETTI AUTOLIVELLANTI &amp; IMPERMEABILIZZAZIONI</span>
+      <span>// CERTIFICAZIONE IMPIANTI ELETTRICI DM 37/08</span>
+      <span>// DEMOLIZIONI CONTROLLATE &amp; SMALTIMENTO CER</span>
+      <span>// RIFACIMENTO IDRICO-SANITARIO CON PROVA IN PRESSIONE</span>
+      <span>// MASSETTI AUTOLIVELLANTI &amp; IMPERMEABILIZZAZIONI</span>
+      <span>// CERTIFICAZIONE IMPIANTI ELETTRICI DM 37/08</span>
+    </div>
+  </div>
+  <section id="interventi" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Ambiti Operativi</div>
+        <h2>Interventi Chiavi in Mano</h2>
+      </div>
+      <p class="section-desc">Ogni pacchetto prevede rilievo laser, protezione ambienti esistenti, collaudo impianti e pulizia finale di cantiere.</p>
+    </div>
+    <div class="interventi-grid">
+      <article class="intervento-card" data-code="BAG-01" data-title="Ristrutturazione Bagno" data-base="8500" data-days="14">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&q=80" alt="Bagno ristrutturato con rivestimenti in gres e doccia filo pavimento">
+          <span class="card-code">COD. BAG-01</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ristrutturazione Bagno</h3>
+          <p class="card-text">Demolizione vecchi rivestimenti, colonna scarico e adduzione in multistrato, guaina elastica a pavimento e posa gres porcellanato.</p>
+          <ul class="card-specs">
+            <li><strong>Durata media</strong>12–16 gg lavorativi</li>
+            <li><strong>Base indicativa</strong>da € 8.500</li>
+            <li><strong>Impianti</strong>Idrico + scarichi</li>
+            <li><strong>Finitura</strong>Gres &amp; sanitari</li>
+          </ul>
+          <div class="card-foot">
+            <button type="button" class="btn btn-ghost btn-sm add-capitolato">+ Capitolato</button>
+            <button type="button" class="btn btn-primary btn-sm select-preset" data-preset="bagno">Configura</button>
+          </div>
+        </div>
+      </article>
+      <article class="intervento-card" data-code="CUC-02" data-title="Ristrutturazione Cucina" data-base="11500" data-days="18">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Cucina moderna con piano di lavoro in quarzo e illuminazione a incasso">
+          <span class="card-code">COD. CUC-02</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ristrutturazione Cucina</h3>
+          <p class="card-text">Predisposizione linee dedicate per induzione e forni, adattamento attacchi acqua/gas, rasatura pareti e posa pavimenti resistenti.</p>
+          <ul class="card-specs">
+            <li><strong>Durata media</strong>15–20 gg lavorativi</li>
+            <li><strong>Base indicativa</strong>da € 11.500</li>
+            <li><strong>Impianti</strong>Elettrico + idrico</li>
+            <li><strong>Finitura</strong>Quarzo / gres</li>
+          </ul>
+          <div class="card-foot">
+            <button type="button" class="btn btn-ghost btn-sm add-capitolato">+ Capitolato</button>
+            <button type="button" class="btn btn-primary btn-sm select-preset" data-preset="cucina">Configura</button>
+          </div>
+        </div>
+      </article>
+      <article class="intervento-card" data-code="APT-03" data-title="Appartamento Completo" data-base="34000" data-days="45">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Interno appartamento ristrutturato con zona giorno luminosa e parquet">
+          <span class="card-code">COD. APT-03</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Appartamento Completo</h3>
+          <p class="card-text">Ridistribuzione tramezzi, rifacimento integrale impianti elettrico e termoidraulico, massetti, tinteggiature e serramenti interni.</p>
+          <ul class="card-specs">
+            <li><strong>Durata media</strong>40–55 gg lavorativi</li>
+            <li><strong>Base indicativa</strong>da € 34.000</li>
+            <li><strong>Impianti</strong>Full DM 37/08</li>
+            <li><strong>Finitura</strong>Chiavi in mano</li>
+          </ul>
+          <div class="card-foot">
+            <button type="button" class="btn btn-ghost btn-sm add-capitolato">+ Capitolato</button>
+            <button type="button" class="btn btn-primary btn-sm select-preset" data-preset="appartamento">Configura</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="fasi" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Sequenza Operativa</div>
+        <h2>Fasi di Cantiere</h2>
+      </div>
+      <p class="section-desc">Cinque tappe ordinate in sequenza tecnica per evitare sovrapposizioni tra muratori, impiantisti e posatori.</p>
+    </div>
+    <ol class="fasi-ol">
+      <li class="fase-step">
+        <h3>Rilievo, Pratiche &amp; Allestimento</h3>
+        <p>Verifica geometrica, protezione ascensore e parti comuni, posa teli antipolvere e predisposizione deposito attrezzature.</p>
+        <span class="fase-meta">FASE 01 · AVVIO CANTIERE</span>
+      </li>
+      <li class="fase-step">
+        <h3>Demolizioni &amp; Smaltimento</h3>
+        <p>Rimozione controllata di massetti, tramezzi e impianti obsoleti con trasporto in discarica autorizzata e formulario rifiuti.</p>
+        <span class="fase-meta">FASE 02 · OPERE STRUTTURALI LEGGERE</span>
+      </li>
+      <li class="fase-step">
+        <h3>Impianti Idrici &amp; Elettrici</h3>
+        <p>Tracce, posa tubazioni, quadri di sezionamento, cavi antifiamma e collaudo in pressione prima della chiusura muraria.</p>
+        <span class="fase-meta">FASE 03 · RETI SOTTO TRACCIA</span>
+      </li>
+      <li class="fase-step">
+        <h3>Intonaci, Massetti &amp; Posa</h3>
+        <p>Chiusura tracce, formazione massetti livellati, impermeabilizzazione zone umide, posa pavimenti, rivestimenti e porte.</p>
+        <span class="fase-meta">FASE 04 · INVOLUCRO &amp; FINITURE</span>
+      </li>
+      <li class="fase-step">
+        <h3>Tinteggiatura, Collaudo &amp; Consegna</h3>
+        <p>Ciclo pitture traspiranti o lavabili, montaggio placche e sanitari, rilascio dichiarazioni di conformità e consegna chiavi.</p>
+        <span class="fase-meta">FASE 05 · COLLAUDO FINALE</span>
+      </li>
+    </ol>
+  </section>
+  <section id="configuratore" class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Simulazione Tecnica</div>
+        <h2>Configuratore &amp; Richiesta Preventivo</h2>
+      </div>
+      <p class="section-desc">Seleziona intervento, metratura e livello finiture per ottenere una stima orientativa di durata e fasi.</p>
+    </div>
+    <div class="studio-grid">
+      <div class="config-panel">
+        <div class="panel-top">
+          <h3>Stima Fasi &amp; Tempi</h3>
+          <span class="mono-badge" id="calcTag">APPARTAMENTO · MEDIO</span>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>Tipologia Intervento</span></div>
+          <div class="seg-row" id="tipoGroup">
+            <button type="button" class="seg-btn" data-tipo="bagno" aria-pressed="false">Bagno</button>
+            <button type="button" class="seg-btn" data-tipo="cucina" aria-pressed="false">Cucina</button>
+            <button type="button" class="seg-btn" data-tipo="appartamento" aria-pressed="true">Appartamento</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">
+            <span>Metratura interessata</span>
+            <strong id="mqValue">75 mq</strong>
+          </div>
+          <input type="range" id="mqRange" min="6" max="180" step="1" value="75">
+          <div class="range-scale"><span>6 mq</span><span>90 mq</span><span>180 mq</span></div>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>Livello Finiture</span></div>
+          <div class="seg-row" id="finituraGroup">
+            <button type="button" class="seg-btn" data-fin="base" aria-pressed="false">Base</button>
+            <button type="button" class="seg-btn" data-fin="medio" aria-pressed="true">Medio</button>
+            <button type="button" class="seg-btn" data-fin="alto" aria-pressed="false">Alto</button>
+          </div>
+        </div>
+        <div class="stima-box">
+          <div class="stima-grid">
+            <div class="stima-cell">
+              <span>Tempo medio</span>
+              <strong id="stimaGiorni">44 gg</strong>
+            </div>
+            <div class="stima-cell">
+              <span>Stima indicativa</span>
+              <strong id="stimaCosto">€ 42.900</strong>
+            </div>
+            <div class="stima-cell">
+              <span>Fasi attive</span>
+              <strong id="stimaFasiCount">5 fasi</strong>
+            </div>
+          </div>
+          <ul class="fasi-preview" id="fasiBreakdown"></ul>
+        </div>
+      </div>
+      <form id="preventivo" class="quote-panel" novalidate>
+        <div class="panel-top">
+          <h3>Richiesta Preventivo</h3>
+          <span class="mono-badge">SOPRALLUOGO GRATUITO</span>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nomeCliente">Nome e Cognome *</label>
+            <input type="text" id="nomeCliente" name="nome" placeholder="Es. Marco Bellini" required>
+          </div>
+          <div class="form-field">
+            <label for="telefonoCliente">Telefono *</label>
+            <input type="tel" id="telefonoCliente" name="telefono" placeholder="+39 333 000 0000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="emailCliente">Email *</label>
+            <input type="email" id="emailCliente" name="email" placeholder="nome@dominio.it" required>
+          </div>
+          <div class="form-field">
+            <label for="comuneCantiere">Comune / Zona *</label>
+            <input type="text" id="comuneCantiere" name="comune" placeholder="Es. Milano / Zona Navigli" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="noteCantiere">Dettagli intervento o voci capitolato</label>
+          <textarea id="noteCantiere" name="note" rows="3" placeholder="Indica piano, presenza ascensore, eventuale tempistica desiderata..."></textarea>
+        </div>
+        <label class="form-check">
+          <input type="checkbox" id="privacyCheck" required>
+          <span>Confermo la lettura dell'informativa dimostrativa per la simulazione di richiesta sopralluogo e preventivo.</span>
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%">Invia richiesta di preventivo</button>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>MALTA &amp; TRAVE S.R.L. · VIA DELL'OFFICINA 18 · P.IVA 09482710963</span>
+    <span>CRONOPROGRAMMA &amp; COMPUTO INDICATIVO · VALORI ILLUSTRATIVI</span>
+  </div>
+</footer>
+<style>
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(26,26,25,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:#1a1a19;border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(212,206,184,.18);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,#d4ceb8,#ffffff33)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:rgba(212,206,184,.12);color:#d4ceb8;font-size:22px;cursor:pointer;transition:.35s;font-family:'Inter',sans-serif}
+.dv-popup-close:hover{background:#d4ceb8;color:#1a1a19;transform:rotate(90deg)}
+.dv-popup-content{padding:56px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 16px;border-radius:40px;background:rgba(212,206,184,.12);border:1px solid rgba(212,206,184,.22);color:#d4ceb8;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-family:'Inter',sans-serif}
+.dv-popup-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,48px);font-weight:400;line-height:1.1;color:#fff;margin-bottom:18px}
+.dv-popup-text{font-size:16px;line-height:1.8;color:#d6d6d6;font-weight:300;margin-bottom:22px;font-family:'Inter',sans-serif}
+.dv-popup-note{font-size:13px;line-height:1.7;color:#9a9a9a;font-family:var(--font-mono)}
+@media(max-width:600px){.dv-popup-content{padding:50px 24px 30px}.dv-popup-title{font-size:34px}.dv-popup-text{font-size:15px}}
+</style>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);b.onclick=c;p.onclick=e=>{if(e.target===p)c()}})();
+</script>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("mt_theme");
+if(savedTheme==="dark"||savedTheme==="light")root.setAttribute("data-theme",savedTheme);
+themeBtn.addEventListener("click",()=>{
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+root.setAttribute("data-theme",next);
+localStorage.setItem("mt_theme",next);
+});
+const reveals=document.querySelectorAll(".reveal");
+const io=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add("in");io.unobserve(entry.target);}
+});
+},{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+reveals.forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll(".rail-link")];
+const sections=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+window.addEventListener("scroll",()=>{
+const pos=window.scrollY+150;
+let currentId="";
+sections.forEach(sec=>{if(sec.offsetTop<=pos)currentId="#"+sec.id;});
+navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===currentId));
+},{passive:true});
+const drawer=document.getElementById("specDrawer");
+const backdrop=document.getElementById("drawerBackdrop");
+const openDrawerBtn=document.getElementById("openSpecDrawer");
+const closeDrawerBtn=document.getElementById("closeSpecDrawer");
+const drawerList=document.getElementById("drawerList");
+const drawerCount=document.getElementById("drawerCount");
+const transferBtn=document.getElementById("transferToForm");
+const noteInput=document.getElementById("noteCantiere");
+let voci=[];
+const setDrawer=(open)=>{
+drawer.classList.toggle("open",open);
+backdrop.classList.toggle("open",open);
+};
+openDrawerBtn.addEventListener("click",()=>setDrawer(true));
+closeDrawerBtn.addEventListener("click",()=>setDrawer(false));
+backdrop.addEventListener("click",()=>setDrawer(false));
+const renderDrawer=()=>{
+drawerCount.textContent=String(voci.length);
+if(!voci.length){
+drawerList.innerHTML='<li class="drawer-note">Nessuna voce aggiunta al capitolato rapido.</li>';
+return;
+}
+drawerList.innerHTML=voci.map((v,i)=>`<li class="drawer-item"><div><strong>${v.title}</strong><span>${v.code} · ~${v.days} gg</span></div><button type="button" class="drawer-del" data-idx="${i}">Rimuovi</button></li>`).join("");
+drawerList.querySelectorAll(".drawer-del").forEach(btn=>{
+btn.addEventListener("click",()=>{
+voci.splice(Number(btn.dataset.idx),1);
+renderDrawer();
+});
+});
+};
+renderDrawer();
+document.querySelectorAll(".add-capitolato").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const card=btn.closest(".intervento-card");
+const item={code:card.dataset.code,title:card.dataset.title,days:card.dataset.days};
+if(!voci.some(x=>x.code===item.code))voci.push(item);
+renderDrawer();
+setDrawer(true);
+});
+});
+transferBtn.addEventListener("click",()=>{
+if(voci.length){
+const summary="Voci capitolato: "+voci.map(v=>`${v.code} (${v.title})`).join(", ");
+noteInput.value=noteInput.value?`${noteInput.value}\n${summary}`:summary;
+}
+setDrawer(false);
+document.getElementById("preventivo").scrollIntoView({behavior:"smooth"});
+});
+const cfg={tipo:"appartamento",mq:75,fin:"medio"};
+const profiles={
+bagno:{label:"BAGNO",min:6,max:22,defMq:8,baseRate:950,baseDays:12,weights:[0.12,0.16,0.28,0.28,0.16]},
+cucina:{label:"CUCINA",min:8,max:35,defMq:14,baseRate:820,baseDays:15,weights:[0.10,0.16,0.30,0.28,0.16]},
+appartamento:{label:"APPARTAMENTO",min:28,max:180,defMq:75,baseRate:520,baseDays:34,weights:[0.10,0.18,0.26,0.28,0.18]}
+};
+const finMult={
+base:{label:"BASE",cost:0.84,days:0.9,finDays:0.85},
+medio:{label:"MEDIO",cost:1.0,days:1.0,finDays:1.0},
+alto:{label:"ALTO",cost:1.28,days:1.16,finDays:1.25}
+};
+const phaseNames=[
+"01. Rilievo e allestimento",
+"02. Demolizioni e smaltimento",
+"03. Impianti idrici ed elettrici",
+"04. Massetti, posa e serramenti",
+"05. Tinteggiatura e collaudo"
+];
+const mqRange=document.getElementById("mqRange");
+const mqValue=document.getElementById("mqValue");
+const calcTag=document.getElementById("calcTag");
+const stimaGiorni=document.getElementById("stimaGiorni");
+const stimaCosto=document.getElementById("stimaCosto");
+const stimaFasiCount=document.getElementById("stimaFasiCount");
+const fasiBreakdown=document.getElementById("fasiBreakdown");
+const updateConfig=()=>{
+const p=profiles[cfg.tipo];
+const f=finMult[cfg.fin];
+mqRange.min=p.min;
+mqRange.max=p.max;
+if(cfg.mq<p.min)cfg.mq=p.min;
+if(cfg.mq>p.max)cfg.mq=p.max;
+mqRange.value=cfg.mq;
+mqValue.textContent=`${cfg.mq} mq`;
+calcTag.textContent=`${p.label} · ${f.label}`;
+const totalDays=Math.max(7,Math.round((p.baseDays+cfg.mq*(cfg.tipo==="appartamento"?0.18:0.25))*f.days));
+const rawCost=p.baseRate*cfg.mq*f.cost;
+const roundedCost=Math.round(rawCost/500)*500;
+stimaGiorni.textContent=`${totalDays} gg`;
+stimaCosto.textContent=`€ ${roundedCost.toLocaleString("it-IT")}`;
+stimaFasiCount.textContent="5 fasi";
+let dayAcc=0;
+fasiBreakdown.innerHTML=phaseNames.map((name,idx)=>{
+const w=idx===3?p.weights[idx]*f.finDays:p.weights[idx];
+const d=Math.max(1,Math.round(totalDays*w));
+const start=dayAcc+1;
+const end=dayAcc+d;
+dayAcc=end;
+return `<li><span>${name}</span><strong>gg ${start}–${end} (${d} gg)</strong></li>`;
+}).join("");
+};
+document.querySelectorAll("#tipoGroup .seg-btn").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll("#tipoGroup .seg-btn").forEach(b=>b.setAttribute("aria-pressed","false"));
+btn.setAttribute("aria-pressed","true");
+cfg.tipo=btn.dataset.tipo;
+cfg.mq=profiles[cfg.tipo].defMq;
+updateConfig();
+});
+});
+document.querySelectorAll("#finituraGroup .seg-btn").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll("#finituraGroup .seg-btn").forEach(b=>b.setAttribute("aria-pressed","false"));
+btn.setAttribute("aria-pressed","true");
+cfg.fin=btn.dataset.fin;
+updateConfig();
+});
+});
+mqRange.addEventListener("input",()=>{
+cfg.mq=Number(mqRange.value);
+updateConfig();
+});
+document.querySelectorAll(".select-preset").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const preset=btn.dataset.preset;
+cfg.tipo=preset;
+cfg.mq=profiles[preset].defMq;
+document.querySelectorAll("#tipoGroup .seg-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tipo===preset)));
+updateConfig();
+document.getElementById("configuratore").scrollIntoView({behavior:"smooth"});
+});
+});
+updateConfig();
+const form=document.getElementById("preventivo");
+const feedback=document.getElementById("formFeedback");
+form.addEventListener("submit",(e)=>{
+e.preventDefault();
+const nome=document.getElementById("nomeCliente").value.trim();
+const tel=document.getElementById("telefonoCliente").value.trim();
+const email=document.getElementById("emailCliente").value.trim();
+const comune=document.getElementById("comuneCantiere").value.trim();
+const priv=document.getElementById("privacyCheck").checked;
+feedback.classList.remove("ok");
+feedback.style.display="block";
+if(!nome||!tel||!email||!comune||!priv){
+feedback.textContent="Compila tutti i campi obbligatori e accetta l'informativa dimostrativa per proseguire.";
+return;
+}
+feedback.classList.add("ok");
+feedback.textContent=`Richiesta registrata per ${nome} (${comune}) · Configurazione: ${profiles[cfg.tipo].label}, ${cfg.mq} mq, finiture ${finMult[cfg.fin].label} (${stimaGiorni.textContent} / ${stimaCosto.textContent} indicativi).`;
+});
+})();
+</script>
+</body>
+</html>

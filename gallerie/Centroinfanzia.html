@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa dei Girasoli — Centro Infanzia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf9f2;--bg-soft:#f5efe4;--surface:#ffffff;--surface-alt:#faf5ec;--ink:#232826;--ink-muted:#57625d;--accent:#2d7a6d;--accent-soft:#e2f1ed;--accent-2:#d97742;--accent-2-soft:#fcebe2;--accent-3:#5a67b8;--border:#e6ddd0;--shadow:0 12px 30px rgba(35,40,38,.06);--shadow-lg:0 24px 60px rgba(35,40,38,.12);--radius-lg:28px;--radius-md:20px;--radius-sm:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="dark"]{--bg:#141918;--bg-soft:#1b2220;--surface:#202826;--surface-alt:#181f1d;--ink:#eef3f0;--ink-muted:#a3b1ab;--accent:#4ec4ae;--accent-soft:rgba(78,196,174,.14);--accent-2:#f0935c;--accent-2-soft:rgba(240,147,92,.15);--accent-3:#8c98f0;--border:#2d3835;--shadow:0 14px 32px rgba(0,0,0,.35);--shadow-lg:0 28px 64px rgba(0,0,0,.5)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background-color .35s var(--ease),color .35s var(--ease)}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes driftBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-14px) scale(1.05)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.ambient-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:driftBlob 12s ease-in-out infinite}
+[data-theme="dark"] .blob{opacity:.22}
+.blob-1{width:380px;height:380px;top:-90px;left:-80px;background:var(--accent-soft)}
+.blob-2{width:340px;height:340px;top:38%;right:-110px;background:var(--accent-2-soft);animation-delay:-4s}
+.blob-3{width:300px;height:300px;bottom:-80px;left:22%;background:rgba(90,103,184,.14);animation-delay:-8s}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+.dock-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.dock-link{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-muted);transition:.25s var(--ease);white-space:nowrap}
+.dock-link:hover,.dock-link.active{background:var(--accent);color:#fff}
+[data-theme="dark"] .dock-link:hover,[data-theme="dark"] .dock-link.active{color:#101614}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface-alt);display:grid;place-items:center;cursor:pointer;transition:.3s var(--ease);flex-shrink:0}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.06);border-color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}
+.topbar{position:relative;z-index:2;padding:24px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:46px;height:46px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border);display:grid;place-items:center;animation:floatSlow 6s ease-in-out infinite}
+.brand-mark svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2.2}
+.brand-name{font-family:'Fraunces',serif;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.brand-tag{font-size:12px;color:var(--ink-muted);font-weight:500}
+.pill-info{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--accent)}
+.hero{padding:28px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--accent-2-soft);color:var(--accent-2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,58px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin-bottom:18px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-lead{font-size:17px;color:var(--ink-muted);max-width:54ch;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:16px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:.28s var(--ease)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-theme="dark"] .btn-primary{color:#0f1614}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+.age-switcher{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;box-shadow:var(--shadow)}
+.age-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-muted);margin-bottom:10px;display:block}
+.age-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.age-tab{padding:12px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface-alt);cursor:pointer;text-align:left;transition:.25s var(--ease)}
+.age-tab strong{display:block;font-size:14px;margin-bottom:2px}
+.age-tab span{font-size:12px;color:var(--ink-muted)}
+.age-tab.is-active{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-theme="dark"] .age-tab.is-active{color:#0f1614}
+.age-tab.is-active span{color:color-mix(in srgb,#fff 85%,transparent)}
+[data-theme="dark"] .age-tab.is-active span{color:color-mix(in srgb,#0f1614 82%,transparent)}
+.hero-visual{position:relative;display:grid;gap:16px}
+.hero-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-lg)}
+.hero-card img{width:100%;height:340px;object-fit:cover;transition:transform .6s var(--ease)}
+.hero-card:hover img{transform:scale(1.03)}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;box-shadow:var(--shadow)}
+.metric-box strong{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--accent)}
+.metric-box span{font-size:12px;color:var(--ink-muted)}
+.section-block{padding:52px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.section-head h2{font-family:'Fraunces',serif;font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:600}
+.section-head p{max-width:48ch;color:var(--ink-muted);font-size:15px}
+.section-focus-banner{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.focus-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+.focus-copy h3{font-family:'Fraunces',serif;font-size:21px;margin:4px 0}
+.focus-copy p{font-size:14px;color:var(--ink-muted);max-width:60ch}
+.focus-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);font-size:12px;font-weight:600}
+.routine-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.routine-dl{display:grid;gap:12px}
+.routine-row{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow);transition:transform .28s var(--ease),border-color .28s var(--ease)}
+.routine-row:hover{transform:translateX(4px);border-color:var(--accent)}
+.routine-row dt{font-weight:700;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:10px;text-align:center}
+.routine-row dd strong{display:block;font-size:15px;margin-bottom:3px}
+.routine-row dd span{font-size:13px;color:var(--ink-muted)}
+.aside-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);position:sticky;top:24px}
+.aside-panel h3{font-family:'Fraunces',serif;font-size:22px;margin-bottom:10px}
+.aside-panel p{font-size:14px;color:var(--ink-muted);margin-bottom:16px}
+.care-list{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.care-list li{padding:10px 14px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.care-list li span:last-child{font-weight:700;color:var(--accent-2)}
+.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.space-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.space-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.space-card img{width:100%;height:205px;object-fit:cover}
+.space-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.space-tag{align-self:flex-start;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--accent-2-soft);color:var(--accent-2)}
+.space-card:nth-child(2) .space-tag{background:var(--accent-soft);color:var(--accent)}
+.space-card:nth-child(3) .space-tag{background:rgba(90,103,184,.14);color:var(--accent-3)}
+.space-body h3{font-family:'Fraunces',serif;font-size:21px}
+.space-body p{font-size:14px;color:var(--ink-muted)}
+.space-meta{margin-top:auto;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;font-weight:600;color:var(--ink)}
+.enroll-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}
+.enroll-perks{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow)}
+.enroll-perks h3{font-family:'Fraunces',serif;font-size:24px;margin-bottom:12px}
+.enroll-perks p{font-size:14px;color:var(--ink-muted);margin-bottom:18px}
+.step-item{display:flex;gap:14px;margin-bottom:16px}
+.step-num{width:30px;height:30px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+[data-theme="dark"] .step-num{color:#0f1614}
+.step-item strong{display:block;font-size:14px}
+.step-item span{font-size:13px;color:var(--ink-muted)}
+.enroll-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-alt);font-size:14px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form-feedback{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600;display:none}
+.form-feedback.show{display:block}
+.site-footer{padding:36px 0 96px;border-top:1px solid var(--border);margin-top:24px;color:var(--ink-muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(20,25,24,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s var(--ease);padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--surface);border-radius:26px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:var(--shadow-lg);transform:translateY(36px) scale(.94);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:21px;line-height:1;cursor:pointer;transition:.3s var(--ease);display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(90deg)}
+[data-theme="dark"] .dv-popup-close:hover{color:#0f1614}
+.dv-popup-content{padding:46px 36px 34px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(30px,4.5vw,42px);font-weight:600;line-height:1.12;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:15px;line-height:1.7;color:var(--ink-muted);margin-bottom:16px}
+.dv-popup-note{font-size:12px;line-height:1.6;color:var(--ink-muted);opacity:.85}
+@media(max-width:920px){
+  .hero,.routine-grid,.enroll-layout{grid-template-columns:1fr}
+  .spaces-grid{grid-template-columns:1fr}
+  .aside-panel{position:static}
+}
+@media(max-width:640px){
+  .age-tabs,.form-grid,.hero-metrics{grid-template-columns:1fr}
+  .routine-row{grid-template-columns:1fr}
+  .dock-link{padding:7px 10px;font-size:12px}
+  .dv-popup-content{padding:42px 22px 28px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient-layer" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<nav class="dock-nav" aria-label="Navigazione rapida">
+  <a href="#giornata" class="dock-link active">Giornata</a>
+  <a href="#spazi" class="dock-link">Spazi</a>
+  <a href="#iscrizioni" class="dock-link">Iscrizioni</a>
+  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </button>
+</nav>
+<div class="wrap">
+  <header class="topbar">
+    <a href="#" class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Casa dei Girasoli</div>
+        <div class="brand-tag">Nido &amp; Sezione Primavera · 3–36 mesi</div>
+      </div>
+    </a>
+    <div class="pill-info">Aperto lun–ven · 07:30–18:00</div>
+  </header>
+  <section class="hero">
+    <div class="reveal">
+      <span class="eyebrow">Pedagogia dolce &amp; natura</span>
+      <h1>Crescere con calma, <em>curiosità</em> e mani in pasta.</h1>
+      <p class="hero-lead">Uno spazio accogliente dove ogni ritmo viene rispettato: luce naturale, materiali tattili, cucina interna e educatori dedicati accompagnano i primi passi e le prime parole.</p>
+      <div class="hero-actions">
+        <a href="#iscrizioni" class="btn btn-primary">Richiedi info iscrizioni</a>
+        <a href="#giornata" class="btn btn-ghost">Esplora la giornata tipo</a>
+      </div>
+      <div class="age-switcher" role="region" aria-label="Selettore fasce d'età">
+        <span class="age-label">Seleziona la fascia d'età per personalizzare la pagina</span>
+        <div class="age-tabs" id="ageTabs">
+          <button type="button" class="age-tab is-active" data-age="lattanti">
+            <strong>Lattanti</strong>
+            <span>3 – 12 mesi</span>
+          </button>
+          <button type="button" class="age-tab" data-age="semidivezzi">
+            <strong>Semidivezzi</strong>
+            <span>12 – 24 mesi</span>
+          </button>
+          <button type="button" class="age-tab" data-age="primavera">
+            <strong>Sezione Primavera</strong>
+            <span>24 – 36 mesi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80" alt="Bambini impegnati in attività creative su un tavolo in legno luminoso">
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <strong id="mRatio">1 : 4</strong>
+          <span id="mRatioLabel">Rapporto educatore</span>
+        </div>
+        <div class="metric-box">
+          <strong id="mGroup">8 bimbi</strong>
+          <span id="mGroupLabel">Gruppo raccolto</span>
+        </div>
+        <div class="metric-box">
+          <strong id="mFocus">Sensoriale</strong>
+          <span id="mFocusLabel">Focus principale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="giornata" class="section-block">
+    <div class="section-head reveal">
+      <div>
+        <h2>La giornata tipo</h2>
+      </div>
+      <p>Ritmi rassicuranti scanditi da accoglienza graduale, gioco libero, merende fresche e riposo rigenerante.</p>
+    </div>
+    <div class="section-focus-banner reveal" id="ageBanner">
+      <div class="focus-copy">
+        <span class="focus-badge" id="bannerBadge">Fascia Lattanti · 3–12 mesi</span>
+        <h3 id="bannerTitle">Accoglienza cullata e scoperta tattile</h3>
+        <p id="bannerDesc">Tempi lenti, contatto visivo, tappeti morbidi, cestini dei tesori naturali e rispetto individuale del sonno.</p>
+      </div>
+      <div class="focus-chips" id="bannerChips">
+        <span class="chip">Tappeto sensoriale</span>
+        <span class="chip">Canto &amp; ninne nanne</span>
+        <span class="chip">Svezzamento guidato</span>
+      </div>
+    </div>
+    <div class="routine-grid">
+      <dl class="routine-dl reveal" id="routineList"></dl>
+      <aside class="aside-panel reveal">
+        <h3 id="asideTitle">Note per i genitori · Lattanti</h3>
+        <p id="asideText">Ogni ingresso viene concordato con un inserimento graduale di due settimane insieme alla famiglia.</p>
+        <ul class="care-list" id="careList"></ul>
+        <a href="#iscrizioni" class="btn btn-primary" style="width:100%">Prenota una visita conoscitiva</a>
+      </aside>
+    </div>
+  </section>
+  <section id="spazi" class="section-block">
+    <div class="section-head reveal">
+      <div>
+        <h2>I nostri spazi</h2>
+      </div>
+      <p>Ambienti progettati ad altezza bambino, con arredi in legno naturale, luce calda e angoli dedicati al movimento e al riposo.</p>
+    </div>
+    <div class="spaces-grid">
+      <article class="space-card reveal">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Atelier luminoso con materiali naturali e colori a tempera">
+        <div class="space-body">
+          <span class="space-tag">Atelier &amp; Mani</span>
+          <h3 id="space1Title">Atelier dei Materiali</h3>
+          <p id="space1Desc">Tavoli bassi, argilla, carta riciclata, elementi del bosco e colori naturali per esplorare forme, peso e consistenze.</p>
+          <div class="space-meta" id="space1Meta">Luce nord · Pavimento lavabile</div>
+        </div>
+      </article>
+      <article class="space-card reveal">
+        <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=80" alt="Angolo lettura e gioco calmo con cuscini e libri illustrati">
+        <div class="space-body">
+          <span class="space-tag">Calma &amp; Riposo</span>
+          <h3 id="space2Title">Tana Morbida &amp; Lettura</h3>
+          <p id="space2Desc">Cuscini in cotone, libri cartonato illustrati e luce soffusa per leggere insieme, rilassarsi e dormire in serenità.</p>
+          <div class="space-meta" id="space2Meta">Acustica ovattata · Letti personalizzati</div>
+        </div>
+      </article>
+      <article class="space-card reveal">
+        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=80" alt="Giardino esterno con giochi in legno e piante">
+        <div class="space-body">
+          <span class="space-tag">Aria Aperta</span>
+          <h3 id="space3Title">Giardino &amp; Orto</h3>
+          <p id="space3Desc">Cortile protetto con erba, sabbionaia coperta, percorsi motori in legno e piante aromatiche da annusare e annaffiare.</p>
+          <div class="space-meta" id="space3Meta">Uscita quotidiana · Ombra naturale</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="iscrizioni" class="section-block">
+    <div class="section-head reveal">
+      <div>
+        <h2>Info iscrizioni</h2>
+      </div>
+      <p>Compila il modulo per ricevere la scheda retta, la disponibilità posti e fissare un incontro con il team educativo.</p>
+    </div>
+    <div class="enroll-layout">
+      <div class="enroll-perks reveal">
+        <h3>Come funziona l'inserimento</h3>
+        <p>Crediamo in un passaggio sereno tra casa e nido, costruito insieme ai genitori in base ai bisogni del bambino.</p>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Colloquio e visita a porte aperte</strong>
+            <span>Conosci gli spazi, la cucina e il progetto educativo senza fretta.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Inserimento graduale</strong>
+            <span>Due settimane con presenza flessibile del genitore per costruire fiducia.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Diario quotidiano condiviso</strong>
+            <span>Aggiornamenti su pasti, riposo, scoperte e piccoli traguardi.</span>
+          </div>
+        </div>
+      </div>
+      <form class="enroll-form reveal" id="enrollForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="parentName">Nome genitore / tutore *</label>
+            <input id="parentName" name="parentName" type="text" placeholder="Es. Chiara Conti" required>
+          </div>
+          <div class="field">
+            <label for="parentEmail">Email di contatto *</label>
+            <input id="parentEmail" name="parentEmail" type="email" placeholder="chiara.conti@esempio.it" required>
+          </div>
+          <div class="field">
+            <label for="childAge">Fascia d'età desiderata *</label>
+            <select id="childAge" name="childAge" required>
+              <option value="lattanti">Lattanti (3 – 12 mesi)</option>
+              <option value="semidivezzi">Semidivezzi (12 – 24 mesi)</option>
+              <option value="primavera">Sezione Primavera (24 – 36 mesi)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="startMonth">Periodo indicativo d'ingresso</label>
+            <input id="startMonth" name="startMonth" type="month" value="2027-01">
+          </div>
+          <div class="field full">
+            <label for="notes">Esigenze particolari o domande</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Intolleranze alimentari, orari part-time o curiosità sulla routine..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-primary">Invia richiesta informazioni</button>
+          </div>
+        </div>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div><strong>Casa dei Girasoli</strong> · Via dei Tigli 18 · Segreteria: segreteria@casadeigirasoli.it</div>
+    <div>Progetto educativo per la prima infanzia</div>
+  </footer>
+</div>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const profiles={
+  lattanti:{
+    accent:"#2d7a6d",accentDark:"#4ec4ae",accentSoft:"#e2f1ed",accentSoftDark:"rgba(78,196,174,.14)",
+    accent2:"#d97742",accent2Dark:"#f0935c",accent2Soft:"#fcebe2",accent2SoftDark:"rgba(240,147,92,.15)",
+    eyebrow:"Pedagogia dolce & contatto",
+    title:"Crescere con calma, <em>curiosità</em> e mani in pasta.",
+    lead:"Uno spazio accogliente dove ogni ritmo viene rispettato: luce naturale, materiali tattili, cucina interna e educatori dedicati accompagnano i primi passi e le prime parole.",
+    heroImg:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80",
+    heroAlt:"Attività tattili e gioco dolce su un tavolo in legno luminoso",
+    ratio:"1 : 4",ratioLabel:"Rapporto educatore",
+    group:"8 bimbi",groupLabel:"Gruppo raccolto",
+    focus:"Sensoriale",focusLabel:"Focus principale",
+    badge:"Fascia Lattanti · 3–12 mesi",
+    bannerTitle:"Accoglienza cullata e scoperta tattile",
+    bannerDesc:"Tempi lenti, contatto visivo, tappeti morbidi, cestini dei tesori naturali e rispetto individuale del sonno.",
+    chips:["Tappeto sensoriale","Canto & ninne nanne","Svezzamento guidato"],
+    routine:[
+      {time:"07:30 – 09:00",title:"Accoglienza e coccole",desc:"Passaggio graduale dal genitore all'educatrice, gioco libero a terra e latte mattutino."},
+      {time:"09:00 – 10:15",title:"Esplorazione sensoriale",desc:"Cestini in vimini con legno, stoffe, suoni delicati e motricità spontanea."},
+      {time:"10:15 – 11:00",title:"Cambio, igiene e relax",desc:"Cura individuale con ritmi calmi e canzoncine per favorire il riposo del mattino."},
+      {time:"11:00 – 12:00",title:"Pappa e crema fresca",desc:"Menu preparato in cucina con verdure di stagione e consistenze adatte a ogni fase."},
+      {time:"12:00 – 15:00",title:"Nanna nel lettino personale",desc:"Riposo sorvegliato in stanza silenziosa con risveglio dolce a seconda del bambino."},
+      {time:"15:00 – 18:00",title:"Merenda, giardino e uscita",desc:"Frutta o latte, brevi uscite all'aperto e racconto della giornata al rientro a casa."}
+    ],
+    asideTitle:"Note per i genitori · Lattanti",
+    asideText:"Ogni ingresso viene concordato con un inserimento graduale di due settimane insieme alla famiglia.",
+    care:[
+      {k:"Pappe e latte",v:"Personalizzati"},
+      {k:"Sonno mattino/pome",v:"Su misura"},
+      {k:"Cambio pannolino",v:"Ogni 2h o bisogno"}
+    ],
+    spaces:[
+      {t:"Cestini & Trame",d:"Materiali naturali, legno non trattato, feltro e specchi bassi per stimolare vista e tatto.",m:"Zona protetta · Senza spigoli"},
+      {t:"Stanza del Riposo",d:"Letti in legno a doghe, luce calda filtrata e monitoraggio continuo del sonno.",m:"Temperatura costante · Silenzio"},
+      {t:"Prato Ombreggiato",d:"Teli morbidi sull'erba all'ombra degli alberi per osservare foglie, vento e luce.",m:"Uscite brevi · Clima mite"}
+    ]
+  },
+  semidivezzi:{
+    accent:"#3b7a57",accentDark:"#62be8b",accentSoft:"#e4f2ea",accentSoftDark:"rgba(98,190,139,.15)",
+    accent2:"#c96a4b",accent2Dark:"#eb8d6e",accent2Soft:"#fae9e3",accent2SoftDark:"rgba(235,141,110,.16)",
+    eyebrow:"Primi passi & prime parole",
+    title:"Muoversi, <em>esplorare</em> e scoprire insieme.",
+    lead:"Tra i 12 e i 24 mesi il mondo si apre: percorsi motori, travasi, musica e linguaggio condiviso aiutano a costruire autonomia in sicurezza.",
+    heroImg:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=80",
+    heroAlt:"Bambini tra 1 e 2 anni impegnati in attività motorie e creative",
+    ratio:"1 : 6",ratioLabel:"Rapporto educatore",
+    group:"12 bimbi",groupLabel:"Sezione semidivezzi",
+    focus:"Motricità",focusLabel:"Focus principale",
+    badge:"Fascia Semidivezzi · 12–24 mesi",
+    bannerTitle:"Equilibrio, linguaggio e gioco simbolico",
+    bannerDesc:"Spazio al movimento, ai primi scambi tra pari, all'autonomia a tavola e alle filastrocche che stimolano le prime parole.",
+    chips:["Percorsi motori","Travasi & suoni","Prime parole"],
+    routine:[
+      {time:"07:30 – 09:00",title:"Accoglienza e angoli di gioco",desc:"Costruzioni grandi, bambole, macchinine in legno e saluto del mattino in cerchio."},
+      {time:"09:00 – 09:30",title:"Spuntino di frutta fresca",desc:"Pezzetti di mela, pera o banana consumati insieme seduti ai tavolini."},
+      {time:"09:30 – 11:15",title:"Laboratorio motorio o esterno",desc:"Scivoli bassi, tunnel, travasi con acqua/semola oppure gioco in giardino."},
+      {time:"11:15 – 12:15",title:"Pranzo e prime autonomie",desc:"Cucchiaio, bavaglino e condivisione del pasto in un clima sereno e conviviale."},
+      {time:"12:15 – 15:00",title:"Riposo pomeridiano",desc:"Lettura di una breve storia e nanna per ricaricare le energie del pomeriggio."},
+      {time:"15:00 – 18:00",title:"Merenda, musica e gioco libero",desc:"Yogurt o pane e marmellata, ritmo con strumenti a percussione e ricongiungimento."}
+    ],
+    asideTitle:"Note per i genitori · Semidivezzi",
+    asideText:"In questa fase accompagniamo i primi passi sicuri e la transizione verso un unico riposo principale.",
+    care:[
+      {k:"Merenda del mattino",v:"Frutta fresca"},
+      {k:"Autonomia a tavola",v:"Incoraggiata"},
+      {k:"Attività all'aperto",v:"Quotidiana"}
+    ],
+    spaces:[
+      {t:"Palestra Dolce",d:"Moduli in gommapiuma rivestita e rampe basse per arrampicarsi, spingere e mantenere l'equilibrio.",m:"Cadute ammortizzate · Spazio ampio"},
+      {t:"Angolo Storie & Suoni",d:"Poltroncine basse, libri sonori e strumenti a percussione per giocare con il ritmo.",m:"Raccolto · Stimolo linguistico"},
+      {t:"Cortile del Movimento",d:"Tricicli a tre ruote, secchielli e percorsi naturali per correre in sicurezza.",m:"Recintato · Superfici miste"}
+    ]
+  },
+  primavera:{
+    accent:"#4f5fb8",accentDark:"#8c9cf5",accentSoft:"#e7e9fa",accentSoftDark:"rgba(140,156,245,.16)",
+    accent2:"#cf6d3b",accent2Dark:"#f08e5b",accent2Soft:"#fcebe2",accent2SoftDark:"rgba(240,142,91,.16)",
+    eyebrow:"Autonomia, progetti & gruppo",
+    title:"Grandi idee per <em>piccoli</em> esploratori.",
+    lead:"Dai 24 ai 36 mesi i bambini amano costruire storie, sperimentare con colori e numeri, collaborare nei giochi di gruppo e prepararsi alla scuola dell'infanzia.",
+    heroImg:"https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1000&q=80",
+    heroAlt:"Bambini della sezione primavera all'aperto tra giochi e scoperte",
+    ratio:"1 : 8",ratioLabel:"Rapporto educatore",
+    group:"16 bimbi",groupLabel:"Sezione primavera",
+    focus:"Progetti",focusLabel:"Focus principale",
+    badge:"Sezione Primavera · 24–36 mesi",
+    bannerTitle:"Progetti a tema, cooperazione e autonomia",
+    bannerDesc:"Giochi di ruolo, manipolazione, pregrafismo spontaneo, cura dell'orto e prime amicizie per crescere sicuri e partecipi.",
+    chips:["Piccoli progetti","Gioco simbolico","Orto & natura"],
+    routine:[
+      {time:"07:30 – 09:00",title:"Accoglienza e tavoli attivi",desc:"Puzzle, perline grandi, angolo cucina/negozio e scelta libera tra i centri di interesse."},
+      {time:"09:00 – 09:30",title:"Cerchio del buongiorno",desc:"Contiamo chi c'è, osserviamo il meteo, cantiamo insieme e presentiamo il progetto del giorno."},
+      {time:"09:30 – 11:15",title:"Laboratorio di progetto & orto",desc:"Pittura, collage, costruzione di capanne, esperimenti naturali o cura delle piante."},
+      {time:"11:15 – 12:15",title:"Pranzo e riordino condiviso",desc:"Collaborazione nell'apparecchiare e riordinare, con conversazioni ricche e rispetto dei turni."},
+      {time:"12:15 – 14:45",title:"Riposo pomeridiano",desc:"Storie ad alta voce e momento di quiete prima delle attività del pomeriggio."},
+      {time:"14:45 – 18:00",title:"Merenda, giochi di squadra e uscita",desc:"Merenda sana, giochi cooperativi o lettura in attesa dell'arrivo dei genitori."}
+    ],
+    asideTitle:"Note per i genitori · Primavera",
+    asideText:"Un ponte naturale verso la scuola dell'infanzia, valorizzando autonomia personale, linguaggio e collaborazione.",
+    care:[
+      {k:"Autonomia personale",v:"Vestizione & riordino"},
+      {k:"Progetti settimanali",v:"Natura & arte"},
+      {k:"Gioco di gruppo",v:"Cooperativo"}
+    ],
+    spaces:[
+      {t:"Laboratorio Progetti",d:"Banchi di lavoro, tempere, argilla, forbici a punta tonda e materiali di recupero creativo.",m:"Postazioni multiple · Autonomia"},
+      {t:"Biblioteca & Teatro",d:"Piccolo palco morbido, burattini e scaffali a vista per scegliere i libri in autonomia.",m:"Spazio espressivo · Ascolto"},
+      {t:"Orto dei Girasoli",d:"Cassoni rialzati con pomodorini, fragole, salvia e rosmarino curati dai bambini.",m:"Cura quotidiana · Natura viva"}
+    ]
+  }
+};
+const root=document.documentElement;
+const themeToggle=document.getElementById("themeToggle");
+const ageSelect=document.getElementById("childAge");
+const tabs=[...document.querySelectorAll(".age-tab")];
+function applyThemeVars(){
+  const age=document.querySelector(".age-tab.is-active")?.dataset.age||"lattanti";
+  const p=profiles[age];
+  const isDark=root.getAttribute("data-theme")==="dark";
+  root.style.setProperty("--accent",isDark?p.accentDark:p.accent);
+  root.style.setProperty("--accent-soft",isDark?p.accentSoftDark:p.accentSoft);
+  root.style.setProperty("--accent-2",isDark?p.accent2Dark:p.accent2);
+  root.style.setProperty("--accent-2-soft",isDark?p.accent2SoftDark:p.accent2Soft);
+}
+themeToggle.addEventListener("click",()=>{
+  const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  root.setAttribute("data-theme",next);
+  applyThemeVars();
+});
+function setAge(key){
+  const p=profiles[key];
+  if(!p)return;
+  tabs.forEach(t=>t.classList.toggle("is-active",t.dataset.age===key));
+  if(ageSelect)ageSelect.value=key;
+  document.querySelector(".eyebrow").textContent=p.eyebrow;
+  document.querySelector("h1").innerHTML=p.title;
+  document.querySelector(".hero-lead").textContent=p.lead;
+  const img=document.getElementById("heroImg");
+  img.src=p.heroImg;
+  img.alt=p.heroAlt;
+  document.getElementById("mRatio").textContent=p.ratio;
+  document.getElementById("mRatioLabel").textContent=p.ratioLabel;
+  document.getElementById("mGroup").textContent=p.group;
+  document.getElementById("mGroupLabel").textContent=p.groupLabel;
+  document.getElementById("mFocus").textContent=p.focus;
+  document.getElementById("mFocusLabel").textContent=p.focusLabel;
+  document.getElementById("bannerBadge").textContent=p.badge;
+  document.getElementById("bannerTitle").textContent=p.bannerTitle;
+  document.getElementById("bannerDesc").textContent=p.bannerDesc;
+  document.getElementById("bannerChips").innerHTML=p.chips.map(c=>`<span class="chip">${c}</span>`).join("");
+  document.getElementById("routineList").innerHTML=p.routine.map(r=>`
+    <div class="routine-row">
+      <dt>${r.time}</dt>
+      <dd><strong>${r.title}</strong><span>${r.desc}</span></dd>
+    </div>
+  `).join("");
+  document.getElementById("asideTitle").textContent=p.asideTitle;
+  document.getElementById("asideText").textContent=p.asideText;
+  document.getElementById("careList").innerHTML=p.care.map(c=>`
+    <li><span>${c.k}</span><span>${c.v}</span></li>
+  `).join("");
+  const sIds=[["space1Title","space1Desc","space1Meta"],["space2Title","space2Desc","space2Meta"],["space3Title","space3Desc","space3Meta"]];
+  p.spaces.forEach((sp,i)=>{
+    document.getElementById(sIds[i][0]).textContent=sp.t;
+    document.getElementById(sIds[i][1]).textContent=sp.d;
+    document.getElementById(sIds[i][2]).textContent=sp.m;
+  });
+  applyThemeVars();
+}
+tabs.forEach(t=>t.addEventListener("click",()=>setAge(t.dataset.age)));
+ageSelect.addEventListener("change",e=>setAge(e.target.value));
+setAge("lattanti");
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add("is-visible");io.unobserve(en.target)}
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll(".dock-link")];
+const secIds=["giornata","spazi","iscrizioni"];
+window.addEventListener("scroll",()=>{
+  const y=window.scrollY+220;
+  let activeId=secIds[0];
+  secIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.offsetTop<=y)activeId=id;
+  });
+  navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+activeId));
+},{passive:true});
+const form=document.getElementById("enrollForm");
+const fb=document.getElementById("formFeedback");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("parentName").value.trim();
+  const email=document.getElementById("parentEmail").value.trim();
+  const ageVal=ageSelect.options[ageSelect.selectedIndex].text;
+  if(!name||!email||!email.includes("@")){
+    fb.textContent="Inserisci nome ed email valida per inviare la richiesta.";
+    fb.classList.add("show");
+    return;
+  }
+  fb.textContent=`Grazie ${name}: richiesta registrata per la fascia ${ageVal}. Ti scriveremo all'indirizzo ${email}.`;
+  fb.classList.add("show");
+  form.reset();
+  setAge("lattanti");
+});
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&p.classList.contains("active"))c()});
+})();
+</script>
+</body>
+</html>

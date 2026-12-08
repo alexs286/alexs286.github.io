@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdepiano — Progettazione Paesaggistica e Cura del Verde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--surface:#ebe6db;--card:#fbf9f4;--ink:#1c261f;--muted:#526056;--accent:#2f5e42;--accent-soft:rgba(47,94,66,.12);--terra:#9c5a3c;--border:rgba(28,38,31,.13);--radius-lg:28px;--radius-md:18px;--radius-sm:999px;--shadow:0 18px 45px rgba(24,35,27,.08);--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif}
+[data-theme="dark"]{--bg:#121714;--surface:#18201b;--card:#1e2822;--ink:#e9ede9;--muted:#9aa99f;--accent:#68a87e;--accent-soft:rgba(104,168,126,.14);--terra:#c87d59;--border:rgba(233,237,233,.13);--shadow:0 22px 55px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.65;overflow-x:hidden;transition:background .35s ease,color .35s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.ambient-orb{position:fixed;border-radius:50%;filter:blur(85px);pointer-events:none;z-index:0;opacity:.42;animation:driftSlow 18s ease-in-out infinite alternate}
+.orb-one{width:380px;height:380px;background:var(--accent);top:-90px;right:-70px}
+.orb-two{width:320px;height:320px;background:var(--terra);bottom:8%;left:-90px;animation-delay:-7s}
+@keyframes driftSlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(26px,34px) scale(1.08)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.site-header{position:sticky;top:14px;z-index:100;max-width:1240px;margin:14px auto 0;padding:10px 18px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--font-serif);font-size:1.55rem;font-weight:600;letter-spacing:.01em}
+.brand-mark{width:36px;height:36px;border-radius:14px 4px 14px 4px;background:var(--accent);color:#f7f8f6;display:grid;place-items:center;font-family:var(--font-sans);font-size:.82rem;font-weight:600}
+.nav-rail{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-link{padding:7px 14px;border-radius:var(--radius-sm);font-size:.86rem;font-weight:500;color:var(--muted);transition:background .25s,color .25s}
+.nav-link:hover{background:var(--accent-soft);color:var(--ink)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .25s,background .25s}
+.theme-toggle:hover{transform:rotate(14deg);background:var(--accent-soft)}
+.drawer-btn{display:none;padding:8px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:500;cursor:pointer}
+.side-drawer{position:fixed;inset:0;z-index:500;background:rgba(12,18,14,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+.side-drawer.open{opacity:1;visibility:visible}
+.side-drawer-panel{position:absolute;top:0;right:0;width:min(340px,88vw);height:100%;background:var(--card);border-left:1px solid var(--border);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:.38s cubic-bezier(.22,1,.36,1)}
+.side-drawer.open .side-drawer-panel{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.drawer-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.drawer-links{display:flex;flex-direction:column;gap:12px}
+.drawer-links a{padding:12px 16px;border-radius:var(--radius-md);background:var(--surface);font-weight:500}
+.container{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);margin-bottom:18px}
+h2{font-size:clamp(2rem,3.6vw,3.05rem);margin-bottom:12px}
+h3{font-size:1.55rem;margin-bottom:8px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:60ch}
+.hero{padding-top:46px;padding-bottom:64px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-primary{padding:13px 24px;border-radius:var(--radius-sm);background:var(--accent);color:#f7f8f6;border:none;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .25s,opacity .25s}
+.btn-primary:hover{transform:translateY(-2px);opacity:.94}
+.btn-ghost{padding:13px 22px;border-radius:var(--radius-sm);background:transparent;color:var(--ink);border:1px solid var(--border);font-weight:500;cursor:pointer;transition:background .25s}
+.btn-ghost:hover{background:var(--surface)}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.metric-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.metric-box strong{display:block;font-family:var(--font-serif);font-size:1.9rem;color:var(--accent);line-height:1.1}
+.metric-box span{font-size:.82rem;color:var(--muted)}
+.hero-visual{position:relative;border-radius:42px 14px 42px 14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);aspect-ratio:4/5}
+.hero-visual img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s ease}
+.hero-visual:hover img{transform:scale(1.04)}
+.floating-note{position:absolute;bottom:18px;left:18px;right:18px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;font-size:.88rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.filter-btn{padding:10px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.88rem;font-weight:500;cursor:pointer;transition:all .25s}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#f7f8f6;border-color:var(--accent)}
+.portfolio-stack{display:flex;flex-direction:column;gap:34px}
+.project-row{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.project-row.is-hidden{display:none}
+.project-row:nth-child(even) .project-figure{order:2}
+.project-row:nth-child(even) .project-caption{order:1;padding-left:14px}
+.project-figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:var(--surface)}
+.project-figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.project-row:hover .project-figure img{transform:scale(1.03)}
+.project-caption{padding:8px 14px}
+.tag-chip{display:inline-block;padding:5px 12px;border-radius:var(--radius-sm);background:var(--surface);color:var(--terra);font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.project-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:26px 10px 26px 10px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .3s ease}
+.service-card:hover{transform:translateY(-5px)}
+.service-num{font-family:var(--font-serif);font-size:2.1rem;color:var(--accent);line-height:1}
+.service-list{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;color:var(--muted);margin-top:12px}
+.service-list li::before{content:"• ";color:var(--accent);font-weight:700}
+.calendar-shell{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);margin-top:24px}
+.season-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 26px}
+.season-tab{padding:12px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:500;cursor:pointer;transition:all .25s}
+.season-tab.active{background:var(--accent);color:#f7f8f6;border-color:var(--accent)}
+.season-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.care-tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.care-item{background:var(--surface);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)}
+.care-item strong{display:block;font-size:.95rem;margin-bottom:4px;color:var(--ink)}
+.care-item span{font-size:.85rem;color:var(--muted)}
+.botanical-box{background:var(--surface);border-radius:22px;padding:22px;border:1px solid var(--border)}
+.botanical-box h4{font-family:var(--font-serif);font-size:1.45rem;margin-bottom:10px}
+.swatch-row{display:flex;gap:8px;margin-top:14px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid var(--card)}
+.inspection-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start;margin-top:24px}
+.inspection-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.84rem;font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:.92rem}
+.field textarea{min-height:92px;resize:vertical}
+.form-feedback{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--ink);font-size:.9rem;display:none}
+.form-feedback.show{display:block}
+.site-footer{margin-top:40px;padding:34px 0 54px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(16,23,19,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:var(--shadow);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--terra))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s}
+.dv-popup-close:hover{background:var(--accent);color:#f7f8f6;transform:rotate(90deg)}
+.dv-popup-content{padding:54px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 16px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(32px,5vw,46px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:15.5px;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--muted);opacity:.85}
+@media(max-width:960px){
+  .hero-grid,.project-row,.season-panel,.inspection-grid{grid-template-columns:1fr}
+  .project-row:nth-child(even) .project-figure,.project-row:nth-child(even) .project-caption{order:unset;padding-left:8px}
+  .services-grid{grid-template-columns:1fr}
+  .season-tabs{grid-template-columns:repeat(2,1fr)}
+  .nav-rail{display:none}
+  .drawer-btn{display:inline-flex;align-items:center;gap:6px}
+}
+@media(max-width:600px){
+  .hero-metrics,.care-tasks,.form-row{grid-template-columns:1fr}
+  .dv-popup-content{padding:48px 22px 28px}
+  .dv-popup-title{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+<header class="site-header">
+  <a href="#top" class="brand">
+    <span class="brand-mark">VP</span>
+    <span>Verdepiano</span>
+  </a>
+  <nav class="nav-rail" aria-label="Navigazione principale">
+    <a href="#progetti" class="nav-link">Realizzazioni</a>
+    <a href="#servizi" class="nav-link">Cura e Progetto</a>
+    <a href="#calendario" class="nav-link">Calendario Stagionale</a>
+    <a href="#sopralluogo" class="nav-link">Sopralluogo</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro" title="Cambia tema">
+      <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+    <button class="drawer-btn" id="drawerOpen" type="button">Indice</button>
+  </div>
+</header>
+<aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+  <div class="side-drawer-panel">
+    <div>
+      <div class="drawer-head">
+        <span class="brand"><span class="brand-mark">VP</span><span>Verdepiano</span></span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Chiudi menu">×</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#progetti" class="drawer-nav">01 · Realizzazioni per Spazio</a>
+        <a href="#servizi" class="drawer-nav">02 · Manutenzione e Progettazione</a>
+        <a href="#calendario" class="drawer-nav">03 · Calendario Cure Stagionali</a>
+        <a href="#sopralluogo" class="drawer-nav">04 · Richiesta Sopralluogo</a>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted)">Studio botanico e paesaggistico · Pianura e fascia collinare</p>
+  </div>
+</aside>
+<main id="top" class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Paesaggio vivo · Ritmo naturale</span>
+        <h1>Giardini che respirano con le stagioni</h1>
+        <p class="lead">Progettiamo e curiamo spazi verdi resilienti usando specie autoctone, suoli vivi e micro-architetture in pietra, legno e graminacee ornamentali.</p>
+        <div class="hero-cta-row">
+          <a href="#progetti" class="btn-primary">Esplora i progetti</a>
+          <a href="#sopralluogo" class="btn-ghost">Prenota sopralluogo</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-box"><strong>140+</strong><span>Spazi rigenerati</span></div>
+          <div class="metric-box"><strong>68%</strong><span>Minore fabbisogno idrico</span></div>
+          <div class="metric-box"><strong>4</strong><span>Cicli botanici annui</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80" alt="Sentiero in pietra naturale circondato da erbacee perenni e arbusti in un giardino curato">
+        <div class="floating-note"><strong>Progetto Bosco Chiaro:</strong> sentiero drenante in porfido, lavanda, stipa e acero campestre a bassa manutenzione.</div>
+      </div>
+    </div>
+  </section>
+  <section id="progetti">
+    <div class="reveal">
+      <span class="eyebrow">Atlante delle realizzazioni</span>
+      <h2>Spazi modellati sulla luce e sul suolo</h2>
+      <p class="lead">Filtra le opere completate in base alla tipologia di ambiente per osservare soluzioni, materiali e scelte botaniche.</p>
+    </div>
+    <div class="filter-bar reveal" role="tablist" aria-label="Filtro tipologia di spazio">
+      <button class="filter-btn active" data-filter="all" type="button">Tutti gli spazi</button>
+      <button class="filter-btn" data-filter="privato" type="button">Giardino privato</button>
+      <button class="filter-btn" data-filter="terrazzo" type="button">Terrazzo</button>
+      <button class="filter-btn" data-filter="aziendale" type="button">Verde aziendale</button>
+    </div>
+    <div class="portfolio-stack">
+      <article class="project-row reveal" data-category="privato">
+        <figure class="project-figure">
+          <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=80" alt="Giardino privato con aiuole fiorite, bordure naturali e prato all'inglese">
+        </figure>
+        <div class="project-caption">
+          <span class="tag-chip">Giardino privato</span>
+          <h3>Cortile delle Graminacee</h3>
+          <p style="color:var(--muted)">Trasformazione di un prato monocolore in bordure stratificate con Pennisetum, echinacea, salvia nemorosa e pacciamatura organica.</p>
+          <div class="project-meta">
+            <span>Superficie: 420 mq</span>
+            <span>Irrigazione: a goccia a zone</span>
+          </div>
+        </div>
+      </article>
+      <article class="project-row reveal" data-category="terrazzo">
+        <figure class="project-figure">
+          <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1100&q=80" alt="Terrazzo panoramico con fioriere in legno, piante mediterranee e sedute all'aperto">
+        </figure>
+        <div class="project-caption">
+          <span class="tag-chip">Terrazzo</span>
+          <h3>Loggia d'Argento e Rosmarino</h3>
+          <p style="color:var(--muted)">Vasche coibentate in larice su misura, ulivi nani in contenitore, erbe aromatiche perenni e schermature frangivento con bambù non invasivo.</p>
+          <div class="project-meta">
+            <span>Superficie: 85 mq</span>
+            <span>Substrato: vulcanico leggero</span>
+          </div>
+        </div>
+      </article>
+      <article class="project-row reveal" data-category="aziendale">
+        <figure class="project-figure">
+          <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1100&q=80" alt="Spazio verde esterno con piante rigogliose e percorsi pedonali per uffici">
+        </figure>
+        <div class="project-caption">
+          <span class="tag-chip">Verde aziendale</span>
+          <h3>Chiostro Operativo Nord-Est</h3>
+          <p style="color:var(--muted)">Area pausa ombreggiata con pergole verdi, prati fioriti per impollinatori, bacini di laminazione acque meteoriche e panche in castagno.</p>
+          <div class="project-meta">
+            <span>Superficie: 1.350 mq</span>
+            <span>Biodiversità: 44 specie</span>
+          </div>
+        </div>
+      </article>
+      <article class="project-row reveal" data-category="privato">
+        <figure class="project-figure">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1100&q=80" alt="Fogliame verde fitto e atmosfera ombreggiata in un giardino naturale">
+        </figure>
+        <div class="project-caption">
+          <span class="tag-chip">Giardino privato</span>
+          <h3>Sottobosco di Felci e Ortensie</h3>
+          <p style="color:var(--muted)">Recupero di un lato ombreggiato e umido con felci autoctone, ortensie quercifolie, pachysandra e gradini in pietra locale posati a secco.</p>
+          <div class="project-meta">
+            <span>Superficie: 260 mq</span>
+            <span>Esposizione: mezza ombra</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="servizi">
+    <div class="reveal">
+      <span class="eyebrow">Metodo e continuità</span>
+      <h2>Progettazione e manutenzioni programmate</h2>
+      <p class="lead">Ogni intervento unisce rilievo del microclima, salute del terreno e pianificazione stagionale chiara.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div>
+          <div class="service-num">01</div>
+          <h3>Progettazione Paesaggistica</h3>
+          <p style="color:var(--muted);font-size:.93rem">Studio del soleggiamento, analisi del drenaggio, planimetria botanica e scelta dei materiali costruttivi.</p>
+          <ul class="service-list">
+            <li>Rilievo topografico e analisi del suolo</li>
+            <li>Tavole delle essenze per fioritura scalare</li>
+            <li>Computo metrico e direzione lavori</li>
+          </ul>
+        </div>
+        <a href="#sopralluogo" class="btn-ghost" style="text-align:center">Richiedi progetto</a>
+      </article>
+      <article class="service-card reveal">
+        <div>
+          <div class="service-num">02</div>
+          <h3>Manutenzione Ordinaria</h3>
+          <p style="color:var(--muted);font-size:.93rem">Cura regolare senza diserbi chimici aggressivi per mantenere piante vigorose e bordure ordinate.</p>
+          <ul class="service-list">
+            <li>Potature formative e contenimento siepi</li>
+            <li>Nutrizione organica e controllo parassiti</li>
+            <li>Taratura centraline e linee irrigue</li>
+          </ul>
+        </div>
+        <a href="#sopralluogo" class="btn-ghost" style="text-align:center">Attiva piano cura</a>
+      </article>
+      <article class="service-card reveal">
+        <div>
+          <div class="service-num">03</div>
+          <h3>Rigenerazione Terrazzi &amp; Aziende</h3>
+          <p style="color:var(--muted);font-size:.93rem">Soluzioni su misura per spazi in quota e cortili lavorativi con alta resistenza climatica.</p>
+          <ul class="service-list">
+            <li>Rinvaso e sostituzione substrati esausti</li>
+            <li>Spazi esterni per team e accoglienza</li>
+            <li>Report stagionale sullo stato vegetativo</li>
+          </ul>
+        </div>
+        <a href="#sopralluogo" class="btn-ghost" style="text-align:center">Valuta lo spazio</a>
+      </article>
+    </div>
+  </section>
+  <section id="calendario">
+    <div class="reveal">
+      <span class="eyebrow">Calendario cure stagionali</span>
+      <h2>Cosa fare in giardino lungo l'anno</h2>
+      <p class="lead">Seleziona una stagione per consultare le priorità agronomiche, i tempi di potatura e l'attenzione idrica.</p>
+    </div>
+    <div class="calendar-shell reveal">
+      <div class="season-tabs" role="tablist" aria-label="Stagioni dell'anno">
+        <button class="season-tab active" data-season="primavera" type="button">Primavera</button>
+        <button class="season-tab" data-season="estate" type="button">Estate</button>
+        <button class="season-tab" data-season="autunno" type="button">Autunno</button>
+        <button class="season-tab" data-season="inverno" type="button">Inverno</button>
+      </div>
+      <div class="season-panel" id="seasonPanel">
+        <div class="care-tasks" id="careTasks"></div>
+        <aside class="botanical-box" id="botanicalBox"></aside>
+      </div>
+    </div>
+  </section>
+  <section id="sopralluogo">
+    <div class="inspection-grid">
+      <div class="reveal">
+        <span class="eyebrow">Sopralluogo tecnico</span>
+        <h2>Partiamo da un ascolto dal vivo</h2>
+        <p class="lead">Compila il modulo con tipologia di spazio, metratura indicativa e periodo preferito. Riceverai un riscontro con finestra di visita e note preliminari.</p>
+      </div>
+      <form class="inspection-form reveal" id="inspectionForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="clientName">Nome e cognome</label>
+            <input id="clientName" name="clientName" type="text" placeholder="Giulia Conti" required>
+          </div>
+          <div class="field">
+            <label for="clientEmail">Email</label>
+            <input id="clientEmail" name="clientEmail" type="email" placeholder="giulia@esempio.it" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="spaceType">Tipologia di spazio</label>
+            <select id="spaceType" name="spaceType">
+              <option value="Giardino privato">Giardino privato</option>
+              <option value="Terrazzo">Terrazzo</option>
+              <option value="Verde aziendale">Verde aziendale</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="serviceNeed">Esigenza principale</label>
+            <select id="serviceNeed" name="serviceNeed">
+              <option value="Progettazione ex-novo">Progettazione ex-novo</option>
+              <option value="Manutenzione stagionale">Manutenzione stagionale</option>
+              <option value="Riqualificazione area esistente">Riqualificazione area esistente</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="spaceNotes">Metratura stimata e note sul terreno o sull'esposizione</label>
+          <textarea id="spaceNotes" name="spaceNotes" placeholder="Es. circa 180 mq esposti a sud-ovest, terreno argilloso, bisogno di ombra estiva..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Invia richiesta sopralluogo</button>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong style="color:var(--ink)">Verdepiano</strong> · Paesaggio, botanica applicata e cura stagionale</div>
+    <div>Via delle Roveri 14 · Lun–Sab 08:00–18:30</div>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+const rootEl=document.documentElement;
+const themeToggle=document.getElementById("themeToggle");
+const themeIcon=document.getElementById("themeIcon");
+function renderThemeIcon(isDark){
+  themeIcon.innerHTML=isDark
+    ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+function setTheme(theme){
+  rootEl.setAttribute("data-theme",theme);
+  renderThemeIcon(theme==="dark");
+  try{localStorage.setItem("vp_theme",theme)}catch(e){}
+}
+const savedTheme=(()=>{try{return localStorage.getItem("vp_theme")}catch(e){return null}})();
+setTheme(savedTheme||"light");
+themeToggle.addEventListener("click",()=>{
+  const next=rootEl.getAttribute("data-theme")==="dark"?"light":"dark";
+  setTheme(next);
+});
+const sideDrawer=document.getElementById("sideDrawer");
+const drawerOpen=document.getElementById("drawerOpen");
+const drawerClose=document.getElementById("drawerClose");
+const toggleDrawer=(open)=>{
+  sideDrawer.classList.toggle("open",open);
+  sideDrawer.setAttribute("aria-hidden",String(!open));
+};
+drawerOpen.addEventListener("click",()=>toggleDrawer(true));
+drawerClose.addEventListener("click",()=>toggleDrawer(false));
+sideDrawer.addEventListener("click",e=>{if(e.target===sideDrawer)toggleDrawer(false)});
+document.querySelectorAll(".drawer-nav").forEach(a=>a.addEventListener("click",()=>toggleDrawer(false)));
+const revealEls=document.querySelectorAll(".reveal");
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+const filterBtns=document.querySelectorAll(".filter-btn");
+const projectRows=document.querySelectorAll(".project-row");
+filterBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filterBtns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const cat=btn.dataset.filter;
+    projectRows.forEach(row=>{
+      const match=cat==="all"||row.dataset.category===cat;
+      row.classList.toggle("is-hidden",!match);
+      if(match)row.classList.add("is-visible");
+    });
+  });
+});
+const seasonData={
+  primavera:{
+    tasks:[
+      {title:"Risveglio e pacciamatura",desc:"Rinnovo strato di cippato o compost maturo per trattenere umidità e frenare le infestanti."},
+      {title:"Messa a dimora perenni",desc:"Piantagione di erbacee, graminacee e arbusti a radice nuda o in vaso con suolo in temperatura."},
+      {title:"Avvio impianto irriguo",desc:"Verifica gocciolatoi, pressione e programmi calibrati sulle piogge primaverili."},
+      {title:"Potatura fioriture estive",desc:"Taglio di contenimento su arbusti che fioriscono sui rami dell'anno."}
+    ],
+    focusTitle:"Focus di stagione ·Germoglio attivo",
+    focusText:"Le radici esplorano il terreno riscaldato: irrigare in profondità ma con calma stimola apparati radicali solidi e resistenti.",
+    colors:["#4a7c59","#8fb996","#d9c589"]
+  },
+  estate:{
+    tasks:[
+      {title:"Irrigazione alle prime ore",desc:"Apporto idrico tra le 5:30 e le 8:00 per ridurre l'evaporazione e prevenire funghi fogliari."},
+      {title:"Sfascio e cimatura selettiva",desc:"Rimozione dei fiori secchi sulle perenni per prolungare la fioritura fino a fine estate."},
+      {title:"Ombra e vasi in quota",desc:"Protezione delle fioriere in terrazzo dal surriscaldamento del substrato."},
+      {title:"Tutela impollinatori",desc:"Mantenimento di zone fiorite e punti d'acqua bassi con ciottoli."}
+    ],
+    focusTitle:"Focus di stagione · Gestione del calore",
+    focusText:"Evitare potature drastiche sotto il sole intenso: meglio preservare il fogliame che ombreggia il colletto delle piante.",
+    colors:["#2f5e42","#c87d59","#e4b363"]
+  },
+  autunno:{
+    tasks:[
+      {title:"Piantagioni d'autunno",desc:"Periodo ideale per alberi, siepi e bulbose primaverili grazie all'umidità naturale del suolo."},
+      {title:"Raccolta e riuso foglie",desc:"Foglie sane compostate o lasciate in bordura come riparo per insetti utili."},
+      {title:"Arieggiatura e trasemina",desc:"Rigenerazione delle aree calpestate con miscugli adatti al microclima."},
+      {title:"Pulizia gronde e canali",desc:"Rimozione residui vegetali per garantire il deflusso delle piogge autunnali."}
+    ],
+    focusTitle:"Focus di stagione · Radici in formazione",
+    focusText:"L'autunno regala mesi preziosi all'apparato radicale prima del riposo invernale, riducendo lo stress del primo anno.",
+    colors:["#9c5a3c","#b87d4b","#5a6f58"]
+  },
+  inverno:{
+    tasks:[
+      {title:"Potature di struttura",desc:"Interventi mirati su latifoglie decidue e piante da frutto in fase di riposo vegetativo."},
+      {title:"Riparo sensibili al gelo",desc:"Tessuto traspirante per agrumi o specie delicate solo nelle notti a rischio gelate."},
+      {title:"Svuotamento e controllo",desc:"Ispezione valvole esterne, attrezzature e progettazione delle nuove bordure."},
+      {title:"Osservazione delle forme",desc:"Valutazione di cortecce, bacche persistenti e architetture del giardino nudo."}
+    ],
+    focusTitle:"Focus di stagione · Riposo e struttura",
+    focusText:"Il giardino d'inverno rivela la sua ossatura: rami, pietre e graminacee disegnano il paesaggio anche con poca luce.",
+    colors:["#3a4f41","#7a8b80","#b59e7d"]
+  }
+};
+const careTasksEl=document.getElementById("careTasks");
+const botanicalBoxEl=document.getElementById("botanicalBox");
+const seasonTabs=document.querySelectorAll(".season-tab");
+function renderSeason(seasonKey){
+  const item=seasonData[seasonKey]||seasonData.primavera;
+  careTasksEl.innerHTML=item.tasks.map(t=>`<div class="care-item"><strong>${t.title}</strong><span>${t.desc}</span></div>`).join("");
+  const swatches=item.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join("");
+  botanicalBoxEl.innerHTML=`<h4>${item.focusTitle}</h4><p style="font-size:.9rem;color:var(--muted)">${item.focusText}</p><div class="swatch-row">${swatches}</div>`;
+}
+renderSeason("primavera");
+seasonTabs.forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    seasonTabs.forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    renderSeason(tab.dataset.season);
+  });
+});
+const inspectionForm=document.getElementById("inspectionForm");
+const formFeedback=document.getElementById("formFeedback");
+inspectionForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome=document.getElementById("clientName").value.trim()||"Cliente";
+  const spazio=document.getElementById("spaceType").value;
+  const esigenza=document.getElementById("serviceNeed").value;
+  formFeedback.textContent=`Grazie ${nome}: richiesta registrata per "${spazio}" (${esigenza}). Ti contatteremo entro 24 ore lavorative per definire il sopralluogo.`;
+  formFeedback.classList.add("show");
+  inspectionForm.reset();
+});
+(()=>{const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);b.onclick=c;p.onclick=e=>{if(e.target===p)c()}})();
+</script>
+</body>
+</html>

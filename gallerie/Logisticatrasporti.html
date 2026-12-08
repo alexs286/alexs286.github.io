@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERIDIAN CARGO — Logistica e Trasporti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--surface:#ffffff;--surface-2:#e2e8f0;--ink:#0f172a;--muted:#475569;--accent:#d97706;--accent-2:#0284c7;--ok:#059669;--warn:#d97706;--line:#cbd5e1;--radius:10px;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--shadow:0 8px 24px rgba(15,23,42,.07)}
+[data-theme="dark"]{--bg:#0b111a;--surface:#121b29;--surface-2:#192538;--ink:#f1f5f9;--muted:#94a3b8;--accent:#f59e0b;--accent-2:#38bdf8;--ok:#10b981;--warn:#fbbf24;--line:#243349;--shadow:0 12px 32px rgba(0,0,0,.45)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden;transition:background .3s,color .3s}
+.scroll-rail{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:1200}
+.topbar{position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:.95rem;text-transform:uppercase}
+.brand-mark{width:30px;height:30px;border-radius:7px;background:var(--accent);color:#0f172a;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;animation:pulseBeacon 3.2s ease-in-out infinite}
+@keyframes pulseBeacon{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.35)}50%{box-shadow:0 0 0 8px rgba(217,119,6,0)}}
+.dock-nav{display:flex;align-items:center;gap:6px;background:var(--surface-2);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.dock-nav a{text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;padding:6px 13px;border-radius:999px;transition:.2s;white-space:nowrap}
+.dock-nav a:hover,.dock-nav a.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.controls-right{display:flex;align-items:center;gap:10px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;padding:5px 10px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--ok)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.theme-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{max-width:1320px;margin:0 auto;padding:28px 24px 18px;display:grid;grid-template-columns:1.25fr .85fr;gap:20px;align-items:stretch}
+.hero-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-panel::after{content:"";position:absolute;inset:auto -40px -40px auto;width:210px;height:210px;background:radial-gradient(circle,rgba(217,119,6,.14),transparent 70%);pointer-events:none}
+.kicker{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:8px}
+.hero h1{font-size:clamp(1.65rem,3vw,2.45rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:.95rem;max-width:60ch;margin-bottom:18px}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi strong{display:block;font-family:var(--font-mono);font-size:1.15rem;color:var(--ink)}
+.kpi span{font-size:.73rem;color:var(--muted)}
+.hero-visual{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative;min-height:260px;box-shadow:var(--shadow)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hero-visual:hover img{transform:scale(1.04)}
+.hero-caption{position:absolute;inset:auto 0 0 0;padding:14px 16px;background:linear-gradient(transparent,rgba(11,17,26,.88));color:#f8fafc;display:flex;justify-content:space-between;align-items:flex-end;font-size:.8rem}
+.container{max-width:1320px;margin:0 auto;padding:16px 24px 56px;display:flex;flex-direction:column;gap:24px}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.section-head h2{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.section-head span{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+.ops-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:var(--font-sans);font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:7px;cursor:pointer;transition:.2s}
+.tab-btn.active{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+.form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.form-row.three{grid-template-columns:repeat(3,1fr)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.field input,.field select{height:38px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);font-size:.84rem;outline:none;transition:.2s}
+.field input:focus,.field select:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(2,132,199,.16)}
+.btn-primary{height:40px;padding:0 18px;border:none;border-radius:7px;background:var(--accent);color:#0f172a;font-weight:800;font-size:.84rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sample-chip{font-family:var(--font-mono);font-size:.72rem;padding:4px 9px;border-radius:6px;border:1px dashed var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;transition:.15s}
+.sample-chip:hover{color:var(--ink);border-color:var(--accent)}
+.result-box{margin-top:16px;padding:14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:.85rem}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:.7rem;font-weight:700;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.badge.ok{background:rgba(5,150,105,.15);color:var(--ok)}
+.badge.warn{background:rgba(217,119,6,.16);color:var(--warn)}
+.badge.info{background:rgba(2,132,199,.16);color:var(--accent-2)}
+.timeline{margin-top:12px;display:grid;gap:8px;border-left:2px solid var(--line);padding-left:14px;margin-left:5px}
+.tl-item{position:relative;font-size:.8rem}
+.tl-item::before{content:"";position:absolute;left:-19px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.tl-item.done::before{background:var(--ok)}
+.tl-item.active::before{background:var(--accent);box-shadow:0 0 0 4px rgba(245,158,11,.25)}
+.tl-meta{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+.quote-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.q-stat{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px}
+.q-stat span{display:block;font-size:.7rem;color:var(--muted)}
+.q-stat strong{font-family:var(--font-mono);font-size:1rem;color:var(--ink)}
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.dl-item{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.dl-item dt{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.dl-item dd{font-size:.86rem;font-weight:600;color:var(--ink)}
+.dl-item small{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.srv-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.srv-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.srv-card img{width:100%;height:142px;object-fit:cover;display:block}
+.srv-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.srv-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.srv-body h3{font-size:.98rem;font-weight:700}
+.srv-body p{font-size:.8rem;color:var(--muted);flex:1}
+.srv-foot{font-family:var(--font-mono);font-size:.72rem;color:var(--accent-2);border-top:1px solid var(--line);padding-top:8px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.footer{border-top:1px solid var(--line);background:var(--surface);padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(11,17,26,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(36px) scale(.94);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:20px;cursor:pointer;transition:.3s;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#0f172a;border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:42px 34px 32px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.dv-popup-title{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;line-height:1.15;margin-bottom:12px}
+.dv-popup-text{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+.dv-popup-note{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+@media(max-width:1080px){.hero,.ops-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.dock-nav{display:none}.form-row,.form-row.three,.dl-grid,.quote-out,.kpi-strip{grid-template-columns:1fr 1fr}.services-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.form-row,.form-row.three,.dl-grid,.quote-out,.kpi-strip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="scroll-rail" id="scrollRail"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">MC</span>
+    <span>Meridian Cargo</span>
+  </div>
+  <nav class="dock-nav" aria-label="Navigazione operativa">
+    <a href="#operativo" class="active">Tracking &amp; Preventivo</a>
+    <a href="#tratte">Tratte &amp; Mezzi</a>
+    <a href="#servizi">Servizi Dedicati</a>
+  </nav>
+  <div class="controls-right">
+    <span class="live-pill"><span class="live-dot"></span>HUB ATTIVI 18/18</span>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+      <svg id="sunIcon" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+    </button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-panel">
+    <div class="kicker">Rete Intermodale Europea &amp; Mediterranea</div>
+    <h1>Smistamento merci, telemetria tratte e preventivi in tempo reale.</h1>
+    <p>Coordinamento carichi completi, groupage espressi e dogana con controllo colli tramite codice spedizione e calcolo immediato del peso tassabile.</p>
+    <div class="kpi-strip">
+      <div class="kpi"><strong>99,4%</strong><span>Consegne nei tempi SLA</span></div>
+      <div class="kpi"><strong>1.420</strong><span>Mezzi attivi su corridoi</span></div>
+      <div class="kpi"><strong>24/7</strong><span>Torre di controllo doganale</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80" alt="Container e movimentazione merci in hub logistico">
+    <div class="hero-caption">
+      <span>Hub Intermodale Nord — Rotterdam / Milano</span>
+      <span style="font-family:var(--font-mono);color:#fbbf24">SLOT BANCHINA: OK</span>
+    </div>
+  </div>
+</section>
+<main class="container">
+  <div class="ops-grid reveal" id="operativo">
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="trackTab">Tracking Spedizione</button>
+        <button class="tab-btn" type="button" data-tab="quoteTab">Preventivo &amp; Volume</button>
+      </div>
+      <form id="trackForm" data-panel="trackTab">
+        <div class="form-row">
+          <div class="field">
+            <label for="trackCode">Codice Spedizione (AWB / CMR)</label>
+            <input id="trackCode" type="text" value="MRC-80419-IT" placeholder="Es. MRC-80419-IT" required>
+          </div>
+          <div class="field">
+            <label for="trackRef">Riferimento Bolla / Cliente</label>
+            <input id="trackRef" type="text" placeholder="Opzionale (es. DDT-2026-99)">
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Verifica Stato Colli</button>
+        <div class="chip-row">
+          <button type="button" class="sample-chip" data-code="MRC-80419-IT">MRC-80419-IT (In transito)</button>
+          <button type="button" class="sample-chip" data-code="MRC-91204-DE">MRC-91204-DE (In dogana)</button>
+          <button type="button" class="sample-chip" data-code="MRC-77310-NL">MRC-77310-NL (Consegnato)</button>
+        </div>
+        <div class="result-box" id="trackResult" aria-live="polite"></div>
+      </form>
+      <form id="quoteForm" data-panel="quoteTab" style="display:none">
+        <div class="form-row three">
+          <div class="field">
+            <label for="qLen">Lunghezza (cm)</label>
+            <input id="qLen" type="number" min="1" max="1400" value="120" required>
+          </div>
+          <div class="field">
+            <label for="qWid">Larghezza (cm)</label>
+            <input id="qWid" type="number" min="1" max="300" value="80" required>
+          </div>
+          <div class="field">
+            <label for="qHei">Altezza (cm)</label>
+            <input id="qHei" type="number" min="1" max="350" value="140" required>
+          </div>
+        </div>
+        <div class="form-row three">
+          <div class="field">
+            <label for="qKg">Peso Reale (kg)</label>
+            <input id="qKg" type="number" min="1" max="28000" value="240" required>
+          </div>
+          <div class="field">
+            <label for="qPcs">Numero Colli</label>
+            <input id="qPcs" type="number" min="1" max="100" value="2" required>
+          </div>
+          <div class="field">
+            <label for="qMode">Modalità Trasporto</label>
+            <select id="qMode">
+              <option value="road" selected>Stradale Groupage (167 kg/m³)</option>
+              <option value="air">Aereo Espresso (167 kg/m³)</option>
+              <option value="sea">Marittimo LCL (250 kg/m³)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Calcola Peso e Stima</button>
+        <div class="quote-out" id="quoteResult"></div>
+      </form>
+    </div>
+    <div class="card" id="tratte">
+      <div class="section-head">
+        <h2>Tratte &amp; Mezzi Operativi</h2>
+        <span>SPECIFICHE CORRIDOIO</span>
+      </div>
+      <dl class="dl-grid">
+        <div class="dl-item">
+          <dt>Corridoio Centro-Nord</dt>
+          <dd>Milano &harr; Rotterdam / Amburgo</dd>
+          <small>Partenze giornaliere h 19:30 &middot; Transito 24-36h</small>
+        </div>
+        <div class="dl-item">
+          <dt>Asse Adriatico &amp; Sud</dt>
+          <dd>Bologna &harr; Bari / Atene</dd>
+          <small>Autostrada del mare + navetta gomma &middot; 48h</small>
+        </div>
+        <div class="dl-item">
+          <dt>Mezzo FTL Standard</dt>
+          <dd>Semirimorchio Centinato 13,6 m</dd>
+          <small>33 EPAL &middot; Portata utile 24.500 kg &middot; GPS attivo</small>
+        </div>
+        <div class="dl-item">
+          <dt>Mezzo Controllo Termico</dt>
+          <dd>Frigo Bi-Temperatura ATP FRC</dd>
+          <small>Range -25&deg;C / +20&deg;C &middot; Log temperatura continuo</small>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <section class="reveal" id="servizi">
+    <div class="section-head">
+      <h2>Servizi Dedicati</h2>
+      <span>SOLUZIONI B2B PER FILIERA INDUSTRIALE</span>
+    </div>
+    <div class="services-grid">
+      <article class="srv-card">
+        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=700&q=80" alt="Autotreno stradale su autostrada">
+        <div class="srv-body">
+          <div class="srv-top">
+            <h3>Carichi Completi FTL</h3>
+            <span class="badge ok">ATTIVO</span>
+          </div>
+          <p>Assegnazione dedicata del mezzo dal carico allo scarico senza rottura di carico intermedio.</p>
+          <div class="srv-foot">SLA 99,6% &middot; Copertura ADR disponibile</div>
+        </div>
+      </article>
+      <article class="srv-card">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=700&q=80" alt="Nave portacontainer al terminal marittimo">
+        <div class="srv-body">
+          <div class="srv-top">
+            <h3>Marittimo FCL / LCL</h3>
+            <span class="badge info">PROGRAMMATO</span>
+          </div>
+          <p>Consolidamento container marittimi con gestione banchina, polizza all-risk e svincolo rapido.</p>
+          <div class="srv-foot">Partenze settimanali &middot; Tracciamento AIS</div>
+        </div>
+      </article>
+      <article class="srv-card">
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=700&q=80" alt="Scaffalature e gestione pallet in magazzino">
+        <div class="srv-body">
+          <div class="srv-top">
+            <h3>Deposito &amp; Fulfillment</h3>
+            <span class="badge ok">DISPONIBILE</span>
+          </div>
+          <p>Stoccaggio pallet a scaffalatura, picking barcode, etichettatura e spedizione omnicanale.</p>
+          <div class="srv-foot">WMS real-time &middot; Inventario ciclico</div>
+        </div>
+      </article>
+      <article class="srv-card">
+        <img src="https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=700&q=80" alt="Cargo aereo in fase di caricamento">
+        <div class="srv-body">
+          <div class="srv-top">
+            <h3>Cargo Aereo Urgente</h3>
+            <span class="badge warn">PRIORITÀ</span>
+          </div>
+          <p>Prenotazione spazi su voli diretti e next-flight-out per ricambi critici e campionari.</p>
+          <div class="srv-foot">Consegna 24-72h &middot; Sdoganamento express</div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <span>MERIDIAN CARGO LOGISTICS S.R.L. &middot; Via dei Trasporti 42, 20137 Milano</span>
+  <span style="font-family:var(--font-mono)">P.IVA xxxxxxxxxxx &middot; ISO 9001 / AEO-F</span>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" type="button">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const themeBtn=document.getElementById("themeToggle"),sun=document.getElementById("sunIcon"),moon=document.getElementById("moonIcon"),root=document.documentElement;
+const setTheme=t=>{root.setAttribute("data-theme",t);localStorage.setItem("mc_theme",t);const dark=t==="dark";sun.style.display=dark?"block":"none";moon.style.display=dark?"none":"block"};
+setTheme(localStorage.getItem("mc_theme")||"light");
+themeBtn.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+const rail=document.getElementById("scrollRail"),navLinks=[...document.querySelectorAll(".dock-nav a")],sections=navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+window.addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-window.innerHeight;rail.style.width=(h>0?(window.scrollY/h)*100:0)+"%";let cur=sections[0]?.id;sections.forEach(s=>{if(s&&window.scrollY>=s.offsetTop-140)cur=s.id});navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur))},{passive:true});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const target=btn.dataset.tab;
+    document.querySelectorAll("form[data-panel]").forEach(f=>f.style.display=f.dataset.panel===target?"block":"none");
+  });
+});
+const shipments={
+  "MRC-80419-IT":{status:"In transito",badge:"warn",route:"Milano Hub -> Rotterdam Maasvlakte",eta:"Domani, ore 10:30",pallets:"6 EPAL",steps:[
+    {t:"06 Dic 18:10 · Milano Hub",d:"Accettazione merce e scansione barcode completata",s:"done"},
+    {t:"07 Dic 04:45 · Chiasso / Gottardo",d:"Transito corridoio alpino su mezzo centrinato #FT-412",s:"active"},
+    {t:"08 Dic 10:30 · Rotterdam",d:"Arrivo previsto al terminal di consegna finale",s:""}
+  ]},
+  "MRC-91204-DE":{status:"Controllo doganale",badge:"info",route:"Amburgo Terminal -> Bologna Interporto",eta:"Dopodomani, ore 14:00",pallets:"3 casse",steps:[
+    {t:"05 Dic 21:00 · Amburgo",d:"Imbarco su convoglio ferroviario intermodale",s:"done"},
+    {t:"07 Dic 11:20 · Dogana Brennero",d:"Verifica documentale T1 in corso presso ufficio doganale",s:"active"},
+    {t:"09 Dic 14:00 · Bologna",d:"Distribuzione locale su mezzo dedicato",s:""}
+  ]},
+  "MRC-77310-NL":{status:"Consegnato",badge:"ok",route:"Utrecht DC -> Roma Sud",eta:"Consegnato oggi, ore 09:15",pallets:"12 EPAL",steps:[
+    {t:"04 Dic 16:40 · Utrecht",d:"Carico completato e sigillo applicato",s:"done"},
+    {t:"06 Dic 08:00 · Firenze Hub",d:"Smistamento notturno superato",s:"done"},
+    {t:"07 Dic 09:15 · Roma Sud",d:"Scarico firmato da destinatario (POD #99821)",s:"done"}
+  ]}
+};
+const trackForm=document.getElementById("trackForm"),trackInput=document.getElementById("trackCode"),trackOut=document.getElementById("trackResult");
+function renderTrack(code){
+  const key=code.trim().toUpperCase();
+  const item=shipments[key]||{
+    status:"In lavorazione",badge:"info",route:"Verona Quadrante -> Lione Hub",eta:"Stima 48h da presa in carico",pallets:"2 colli",
+    steps:[
+      {t:"Oggi · Verona",d:"Prenotazione ritiro registrata a sistema",s:"done"},
+      {t:"Prossima tappa · Torino",d:"Consolidamento groupage in partenza",s:"active"},
+      {t:"Destinazione · Lione",d:"Consegna prevista a banchina",s:""}
+    ]
+  };
+  trackOut.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Codice: ${key||"N/D"}</strong><span class="badge ${item.badge}">${item.status}</span></div><div style="color:var(--muted);font-size:.78rem;margin-top:4px">${item.route} &middot; ${item.pallets} &middot; <strong>${item.eta}</strong></div><div class="timeline">${item.steps.map(st=>`<div class="tl-item ${st.s}"><div class="tl-meta">${st.t}</div><div>${st.d}</div></div>`).join("")}</div>`;
+}
+trackForm.addEventListener("submit",e=>{e.preventDefault();renderTrack(trackInput.value)});
+document.querySelectorAll(".sample-chip").forEach(ch=>ch.addEventListener("click",()=>{trackInput.value=ch.dataset.code;renderTrack(ch.dataset.code)}));
+renderTrack(trackInput.value);
+const quoteForm=document.getElementById("quoteForm"),quoteOut=document.getElementById("quoteResult");
+function calcQuote(){
+  const l=Math.max(1,+document.getElementById("qLen").value||1),w=Math.max(1,+document.getElementById("qWid").value||1),h=Math.max(1,+document.getElementById("qHei").value||1);
+  const realKg=Math.max(1,+document.getElementById("qKg").value||1),pcs=Math.max(1,+document.getElementById("qPcs").value||1),mode=document.getElementById("qMode").value;
+  const factor=mode==="sea"?250:167;
+  const volM3=((l*w*h)/1e6)*pcs;
+  const volKg=volM3*factor;
+  const chargeKg=Math.max(realKg,volKg);
+  const rate=mode==="air"?2.45:mode==="sea"?0.55:0.78;
+  const estEur=Math.round(chargeKg*rate+45);
+  quoteOut.innerHTML=`<div class="q-stat"><span>Volume Totale</span><strong>${volM3.toFixed(2)} m³</strong></div><div class="q-stat"><span>Peso Tassabile</span><strong>${Math.ceil(chargeKg)} kg</strong></div><div class="q-stat"><span>Stima Indicativa</span><strong>&euro; ${estEur}</strong></div>`;
+}
+quoteForm.addEventListener("submit",e=>{e.preventDefault();calcQuote()});
+calcQuote();
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prana &amp; Respiro — Studio Yoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2eb;--surface:#fcfbf7;--surface-2:#ebe5d8;--ink:#1d2420;--muted:#58635c;--line:rgba(29,36,32,.12);--accent:#4a6b58;--accent-soft:rgba(74,107,88,.14);--clay:#a86448;--clay-soft:rgba(168,100,72,.14);--sand:#8c7346;--sand-soft:rgba(140,115,70,.15);--shadow:0 14px 36px rgba(29,36,32,.08);--overlay:rgba(24,29,26,.68)}
+[data-theme="dark"]{--bg:#131715;--surface:#1b211e;--surface-2:#242c28;--ink:#edf1ee;--muted:#9aa69f;--line:rgba(237,241,238,.12);--accent:#7ba38c;--accent-soft:rgba(123,163,140,.18);--clay:#d48c6d;--clay-soft:rgba(212,140,109,.18);--sand:#c9ab72;--sand-soft:rgba(201,171,114,.18);--shadow:0 18px 44px rgba(0,0,0,.45);--overlay:rgba(9,12,10,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background .35s ease,color .35s ease;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.02em}
+button,select{font-family:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+.brand-name{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600}
+.brand-sub{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.nav-links{display:flex;gap:24px;font-size:.9rem}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.icon-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.icon-sun,.icon-moon{display:none;width:19px;height:19px}
+[data-theme="light"] .icon-moon{display:block}
+[data-theme="dark"] .icon-sun{display:block}
+.cta-pill{padding:10px 18px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:.86rem;font-weight:600;cursor:pointer;transition:transform .2s,opacity .2s}
+[data-theme="dark"] .cta-pill{color:#101512}
+.cta-pill:hover{transform:translateY(-1px);opacity:.92}
+.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.3rem,4.5vw,3.8rem);line-height:1.08;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:1.02rem;max-width:54ch;margin-bottom:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-stat strong{display:block;font-family:'Fraunces',serif;font-size:1.45rem;color:var(--ink)}
+.hero-stat span{font-size:.8rem;color:var(--muted)}
+.hero-visual{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:4/3;background:var(--surface-2)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 9s ease-out}
+.hero-visual:hover img{transform:scale(1.05)}
+.breath-badge{position:absolute;left:18px;bottom:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.pulse-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.35);opacity:1}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.section{padding:52px 0}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
+.section-head h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.section-head p{color:var(--muted);max-width:46ch;font-size:.94rem}
+.styles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.style-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease}
+.style-card:hover{transform:translateY(-4px)}
+.style-card[data-style="Vinyasa"]{border-top:4px solid var(--clay)}
+.style-card[data-style="Yin"]{border-top:4px solid var(--sand)}
+.style-card[data-style="Hatha"]{border-top:4px solid var(--accent)}
+.style-img{height:175px;width:100%;object-fit:cover;display:block}
+.style-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.style-card[data-style="Vinyasa"] .pill{background:var(--clay-soft);color:var(--clay)}
+.style-card[data-style="Yin"] .pill{background:var(--sand-soft);color:var(--sand)}
+.style-card[data-style="Hatha"] .pill{background:var(--accent-soft);color:var(--accent)}
+.tempo{font-size:.78rem;color:var(--muted)}
+.style-body h3{font-size:1.35rem}
+.style-body p{font-size:.9rem;color:var(--muted);flex:1}
+.filter-trigger{margin-top:6px;align-self:flex-start;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:.82rem;font-weight:600;cursor:pointer;transition:background .2s}
+.filter-trigger:hover{background:var(--accent-soft);border-color:var(--accent)}
+.controls-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:22px;display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:14px;align-items:end;box-shadow:var(--shadow)}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl-label{display:block;font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] .chip.active{color:#101512}
+select.ctrl-select{width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);font-size:.86rem;cursor:pointer}
+.reset-btn{padding:9px 15px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.reset-btn:hover{border-color:var(--accent)}
+.today-banner{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:16px 20px;margin-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.today-list{display:flex;flex-wrap:wrap;gap:8px}
+.today-pill{font-size:.8rem;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--ink);border:1px solid var(--line)}
+.cal-wrap{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.cal-grid{display:grid;grid-template-columns:86px repeat(7,minmax(145px,1fr));overflow-x:auto}
+.cal-head,.cal-time,.cal-cell{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cal-head:last-child,.cal-cell:last-child{border-right:none}
+.cal-head{padding:14px 10px;text-align:center;background:var(--surface-2);font-size:.82rem;font-weight:600}
+.cal-head span{display:block;font-size:.72rem;font-weight:400;color:var(--muted);margin-top:2px}
+.cal-head.is-today{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.cal-head.is-today span{color:var(--accent);font-weight:600}
+.cal-time{padding:12px 8px;font-size:.76rem;font-weight:600;color:var(--muted);text-align:center;background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+.cal-cell{padding:8px;min-height:112px;display:flex;flex-direction:column;gap:8px;transition:background .25s}
+.cal-cell.is-today{background:color-mix(in srgb,var(--accent-soft) 38%,transparent)}
+.slot-card{border-radius:12px;padding:9px 10px;border:1px solid var(--line);background:var(--bg);font-size:.78rem;transition:transform .2s,opacity .25s,box-shadow .2s;cursor:pointer}
+.slot-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.slot-card[data-style="Vinyasa"]{border-left:3px solid var(--clay);background:color-mix(in srgb,var(--clay-soft) 55%,var(--bg))}
+.slot-card[data-style="Yin"]{border-left:3px solid var(--sand);background:color-mix(in srgb,var(--sand-soft) 55%,var(--bg))}
+.slot-card[data-style="Hatha"]{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent-soft) 55%,var(--bg))}
+.slot-title{font-weight:700;font-size:.82rem;margin-bottom:2px}
+.slot-meta{color:var(--muted);font-size:.72rem}
+.slot-now{display:inline-block;margin-top:5px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff}
+[data-theme="dark"] .slot-now{color:#101512}
+.slot-dimmed{opacity:.22;filter:grayscale(.6)}
+.empty-slot{color:var(--muted);font-size:.72rem;text-align:center;margin:auto;opacity:.55}
+.teachers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.teacher-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.teacher-card img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-soft);flex-shrink:0}
+.teacher-card h3{font-size:1.1rem;margin-bottom:3px}
+.teacher-card p{font-size:.82rem;color:var(--muted)}
+.teacher-link{margin-top:7px;display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline}
+.studio-footer{margin-top:36px;padding:34px 0 46px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:.86rem;color:var(--muted)}
+.dv-popup-overlay{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.42);transform:translateY(34px) scale(.94);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--sand),var(--clay))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:20px;cursor:pointer;transition:transform .3s ease,background .25s ease;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+[data-theme="dark"] .dv-popup-close:hover{color:#101512}
+.dv-popup-content{padding:48px 36px 34px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 14px;border-radius:40px;background:var(--accent-soft);border:1px solid var(--line);color:var(--accent);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,2.6rem);font-weight:400;line-height:1.12;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:.98rem;line-height:1.7;color:var(--muted);margin-bottom:16px}
+.dv-popup-note{font-size:.8rem;line-height:1.6;color:var(--muted);opacity:.8}
+@media(max-width:960px){
+.hero{grid-template-columns:1fr;padding-top:40px}
+.styles-grid,.teachers-grid{grid-template-columns:1fr}
+.controls-panel{grid-template-columns:1fr 1fr}
+.nav-links{display:none}
+}
+@media(max-width:600px){
+.controls-panel{grid-template-columns:1fr}
+.dv-popup-content{padding:44px 22px 28px}
+}
+@media(prefers-reduced-motion:reduce){
+.reveal,.style-card,.slot-card,.pulse-dot,.hero-visual img,.dv-popup{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="8"/>
+          <path d="M12 4v16M4 12h16"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Prana &amp; Respiro</div>
+        <div class="brand-sub">Studio Yoga</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#stili">Stili</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#insegnanti">Insegnanti</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a href="#calendario"><button type="button" class="cta-pill">Prenota tappetino</button></a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap hero reveal">
+    <div>
+      <div class="eyebrow">Spazio di pratica · Luce naturale</div>
+      <h1>Movimento consapevole, respiro calmo, equilibrio reale.</h1>
+      <p>Un calendario settimanale pensato per accompagnare il ritmo dei tuoi giorni tra sequenze fluide, allungamenti profondi e radicamento posturale.</p>
+      <div class="hero-meta">
+        <div class="hero-stat"><strong>21</strong><span>Lezioni a settimana</span></div>
+        <div class="hero-stat"><strong>16</strong><span>Tappetini per sala</span></div>
+        <div class="hero-stat"><strong>3</strong><span>Tradizioni dedicate</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1000&q=80" alt="Pratica di yoga in una sala luminosa con luce naturale">
+      <div class="breath-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <div style="font-size:.82rem;font-weight:700">Respiro guidato</div>
+          <div style="font-size:.73rem;color:var(--muted)">Inspira 4s · Espira 6s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="stili" class="wrap section reveal">
+    <div class="section-head">
+      <div>
+        <h2>Tre stili, una sola presenza</h2>
+        <p>Ogni disciplina coltiva una qualità diversa del corpo e dell'attenzione. Seleziona uno stile per filtrare subito la settimana.</p>
+      </div>
+    </div>
+    <div class="styles-grid">
+      <article class="style-card" data-style="Vinyasa">
+        <img class="style-img" src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=800&q=80" alt="Sequenza dinamica di Vinyasa yoga">
+        <div class="style-body">
+          <div class="tag-row"><span class="pill">Vinyasa</span><span class="tempo">Ritmo fluido</span></div>
+          <h3>Vinyasa Flow</h3>
+          <p>Transizioni continue sincronizzate con il respiro per sviluppare calore interno, mobilità articolare e focus dinamico.</p>
+          <button type="button" class="filter-trigger" data-jump-style="Vinyasa">Mostra lezioni Vinyasa</button>
+        </div>
+      </article>
+      <article class="style-card" data-style="Yin">
+        <img class="style-img" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Posizione rilassata di Yin yoga a terra">
+        <div class="style-body">
+          <div class="tag-row"><span class="pill">Yin</span><span class="tempo">Tenuta lunga</span></div>
+          <h3>Yin Yoga</h3>
+          <p>Posizioni a terra mantenute per 3–5 minuti con supporti morbidi per sciogliere tensioni profonde e calmare il sistema nervoso.</p>
+          <button type="button" class="filter-trigger" data-jump-style="Yin">Mostra lezioni Yin</button>
+        </div>
+      </article>
+      <article class="style-card" data-style="Hatha">
+        <img class="style-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Allineamento posturale di Hatha yoga">
+        <div class="style-body">
+          <div class="tag-row"><span class="pill">Hatha</span><span class="tempo">Allineamento</span></div>
+          <h3>Hatha Classico</h3>
+          <p>Asana stabili, pranayama e ascolto posturale per costruire forza equilibrata, chiarezza respiratoria e centratura.</p>
+          <button type="button" class="filter-trigger" data-jump-style="Hatha">Mostra lezioni Hatha</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="calendario" class="wrap section reveal">
+    <div class="section-head">
+      <div>
+        <h2>Calendario Settimanale</h2>
+        <p>Filtra per stile, livello o insegnante. Il giorno corrente e le lezioni di oggi sono evidenziati automaticamente.</p>
+      </div>
+    </div>
+    <div class="controls-panel">
+      <div>
+        <span class="ctrl-label">Stile di yoga</span>
+        <div class="chip-group" id="styleChips">
+          <button type="button" class="chip active" data-style="ALL">Tutti</button>
+          <button type="button" class="chip" data-style="Vinyasa">Vinyasa</button>
+          <button type="button" class="chip" data-style="Yin">Yin</button>
+          <button type="button" class="chip" data-style="Hatha">Hatha</button>
+        </div>
+      </div>
+      <div>
+        <label class="ctrl-label" for="levelFilter">Livello</label>
+        <select id="levelFilter" class="ctrl-select">
+          <option value="ALL">Tutti i livelli</option>
+          <option value="Tutti">Aperto a tutti</option>
+          <option value="Principianti">Principianti</option>
+          <option value="Intermedio">Intermedio</option>
+        </select>
+      </div>
+      <div>
+        <label class="ctrl-label" for="teacherFilter">Insegnante</label>
+        <select id="teacherFilter" class="ctrl-select">
+          <option value="ALL">Tutti gli insegnanti</option>
+          <option value="Chiara Conti">Chiara Conti</option>
+          <option value="Lorenzo Riva">Lorenzo Riva</option>
+          <option value="Elena Ferri">Elena Ferri</option>
+        </select>
+      </div>
+      <button type="button" class="reset-btn" id="resetFilters">Azzera filtri</button>
+    </div>
+    <div class="today-banner" id="todayBanner"></div>
+    <div class="cal-wrap">
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+  <section id="insegnanti" class="wrap section reveal">
+    <div class="section-head">
+      <div>
+        <h2>Insegnanti</h2>
+        <p>Guide presenti in sala durante la settimana con approccio attento e personalizzato.</p>
+      </div>
+    </div>
+    <div class="teachers-grid">
+      <article class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" alt="Chiara Conti insegnante di Vinyasa">
+        <div>
+          <h3>Chiara Conti</h3>
+          <p>Vinyasa Flow · Fluidità, respiro e mobilità dinamica.</p>
+          <button type="button" class="teacher-link" data-pick-teacher="Chiara Conti">Filtra lezioni di Chiara</button>
+        </div>
+      </article>
+      <article class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Lorenzo Riva insegnante di Hatha">
+        <div>
+          <h3>Lorenzo Riva</h3>
+          <p>Hatha Classico · Allineamento, postura e controllo del respiro.</p>
+          <button type="button" class="teacher-link" data-pick-teacher="Lorenzo Riva">Filtra lezioni di Lorenzo</button>
+        </div>
+      </article>
+      <article class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Elena Ferri insegnante di Yin">
+        <div>
+          <h3>Elena Ferri</h3>
+          <p>Yin Yoga · Rilascio profondo, quiete e recupero serale.</p>
+          <button type="button" class="teacher-link" data-pick-teacher="Elena Ferri">Filtra lezioni di Elena</button>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap studio-footer">
+  <div><strong>Prana &amp; Respiro</strong> · Via della Quiete 14 · Lun–Dom 07:30–21:00</div>
+  <div>Tappetini e cuscini inclusi in sala</div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">&times;</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const themeBtn=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("yoga-theme")||"light";
+document.documentElement.setAttribute("data-theme",savedTheme);
+themeBtn.addEventListener("click",()=>{
+  const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  localStorage.setItem("yoga-theme",next);
+});
+const days=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+const slots=["08:00","12:30","18:30"];
+const lessons=[
+  {day:0,time:"08:00",title:"Risveglio Fluido",style:"Vinyasa",level:"Intermedio",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:0,time:"12:30",title:"Pausa Posturale",style:"Hatha",level:"Principianti",teacher:"Lorenzo Riva",room:"Sala Loto"},
+  {day:0,time:"18:30",title:"Sera Rigenerante",style:"Yin",level:"Tutti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:1,time:"08:00",title:"Radici e Respiro",style:"Hatha",level:"Tutti",teacher:"Lorenzo Riva",room:"Sala Cedro"},
+  {day:1,time:"12:30",title:"Vinyasa Essenziale",style:"Vinyasa",level:"Principianti",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:1,time:"18:30",title:"Yin &amp; Meridiani",style:"Yin",level:"Tutti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:2,time:"08:00",title:"Flusso Mattutino",style:"Vinyasa",level:"Intermedio",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:2,time:"12:30",title:"Equilibrio Hatha",style:"Hatha",level:"Intermedio",teacher:"Lorenzo Riva",room:"Sala Loto"},
+  {day:2,time:"18:30",title:"Quietude Profonda",style:"Yin",level:"Principianti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:3,time:"08:00",title:"Hatha del Mattino",style:"Hatha",level:"Tutti",teacher:"Lorenzo Riva",room:"Sala Cedro"},
+  {day:3,time:"12:30",title:"Vinyasa Dolce",style:"Vinyasa",level:"Principianti",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:3,time:"18:30",title:"Yin Serale",style:"Yin",level:"Tutti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:4,time:"08:00",title:"Energia Vinyasa",style:"Vinyasa",level:"Intermedio",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:4,time:"12:30",title:"Respiro e Forza",style:"Hatha",level:"Principianti",teacher:"Lorenzo Riva",room:"Sala Loto"},
+  {day:4,time:"18:30",title:"Rilascio Fine Settimana",style:"Yin",level:"Tutti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:5,time:"08:00",title:"Sabato Solare",style:"Vinyasa",level:"Tutti",teacher:"Chiara Conti",room:"Sala Cedro"},
+  {day:5,time:"12:30",title:"Hatha Integrale",style:"Hatha",level:"Intermedio",teacher:"Lorenzo Riva",room:"Sala Loto"},
+  {day:5,time:"18:30",title:"Yin Ristorativo",style:"Yin",level:"Tutti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:6,time:"08:00",title:"Lenta Apertura",style:"Yin",level:"Principianti",teacher:"Elena Ferri",room:"Sala Loto"},
+  {day:6,time:"12:30",title:"Hatha Consapevole",style:"Hatha",level:"Tutti",teacher:"Lorenzo Riva",room:"Sala Cedro"},
+  {day:6,time:"18:30",title:"Vinyasa del Tramonto",style:"Vinyasa",level:"Intermedio",teacher:"Chiara Conti",room:"Sala Cedro"}
+];
+const now=new Date();
+const todayIdx=(now.getDay()+6)%7;
+const state={style:"ALL",level:"ALL",teacher:"ALL"};
+const gridEl=document.getElementById("calendarGrid");
+const bannerEl=document.getElementById("todayBanner");
+const levelSelect=document.getElementById("levelFilter");
+const teacherSelect=document.getElementById("teacherFilter");
+const chips=[...document.querySelectorAll("#styleChips .chip")];
+function matches(item){
+  if(state.style!=="ALL"&&item.style!==state.style)return false;
+  if(state.level!=="ALL"&&item.level!==state.level)return false;
+  if(state.teacher!=="ALL"&&item.teacher!==state.teacher)return false;
+  return true;
+}
+function renderTodayBanner(){
+  const todayLessons=lessons.filter(l=>l.day===todayIdx);
+  const pills=todayLessons.map(l=>`<span class="today-pill"><strong>${l.time}</strong> · ${l.title} (${l.style})</span>`).join("");
+  bannerEl.innerHTML=`<div><strong style="color:var(--accent)">Oggi · ${days[todayIdx]}</strong><div style="font-size:.82rem;color:var(--muted)">Lezioni in programma oggi nello studio</div></div><div class="today-list">${pills}</div>`;
+}
+function renderCalendar(){
+  let html=`<div class="cal-head">Ora<span>Fascia</span></div>`;
+  days.forEach((d,i)=>{
+    const isT=i===todayIdx;
+    html+=`<div class="cal-head${isT?" is-today":""}">${d}<span>${isT?"Oggi":"Settimana"}</span></div>`;
+  });
+  slots.forEach(t=>{
+    html+=`<div class="cal-time">${t}</div>`;
+    days.forEach((_,dIdx)=>{
+      const isT=dIdx===todayIdx;
+      const cellItems=lessons.filter(l=>l.day===dIdx&&l.time===t);
+      const cards=cellItems.map(item=>{
+        const ok=matches(item);
+        return `<article class="slot-card${ok?"":" slot-dimmed"}" data-style="${item.style}" title="${item.title} con ${item.teacher}">
+          <div class="slot-title">${item.title}</div>
+          <div class="slot-meta">${item.style} · ${item.level}</div>
+          <div class="slot-meta">${item.teacher} · ${item.room}</div>
+          ${isT&&ok?`<span class="slot-now">Oggi</span>`:""}
+        </article>`;
+      }).join("");
+      html+=`<div class="cal-cell${isT?" is-today":""}">${cards||`<span class="empty-slot">—</span>`}</div>`;
+    });
+  });
+  gridEl.innerHTML=html;
+}
+function syncChips(){
+  chips.forEach(c=>c.classList.toggle("active",c.dataset.style===state.style));
+}
+chips.forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    state.style=chip.dataset.style;
+    syncChips();
+    renderCalendar();
+  });
+});
+levelSelect.addEventListener("change",e=>{
+  state.level=e.target.value;
+  renderCalendar();
+});
+teacherSelect.addEventListener("change",e=>{
+  state.teacher=e.target.value;
+  renderCalendar();
+});
+document.getElementById("resetFilters").addEventListener("click",()=>{
+  state.style="ALL";
+  state.level="ALL";
+  state.teacher="ALL";
+  levelSelect.value="ALL";
+  teacherSelect.value="ALL";
+  syncChips();
+  renderCalendar();
+});
+document.querySelectorAll("[data-jump-style]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    state.style=btn.dataset.jumpStyle;
+    syncChips();
+    renderCalendar();
+    document.getElementById("calendario").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.querySelectorAll("[data-pick-teacher]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    state.teacher=btn.dataset.pickTeacher;
+    teacherSelect.value=state.teacher;
+    renderCalendar();
+    document.getElementById("calendario").scrollIntoView({behavior:"smooth"});
+  });
+});
+renderTodayBanner();
+renderCalendar();
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

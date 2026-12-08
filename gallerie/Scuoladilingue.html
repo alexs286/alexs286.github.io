@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koto &amp; Parole — Scuola di Lingue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--surface:#fffdf8;--surface-alt:#ede5d5;--ink:#1c2520;--muted:#5a655e;--accent:#1b5e4b;--accent-2:#c85a32;--accent-soft:rgba(27,94,75,.11);--border:rgba(28,37,32,.14);--ring:#c85a32;--radius:18px;--shadow:0 18px 45px rgba(28,37,32,.08);--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:10px}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes pulseBar{0%,100%{opacity:.75;transform:scaleX(.96)}50%{opacity:1;transform:scaleX(1)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.scroll-track{position:fixed;top:0;left:0;width:100%;height:4px;z-index:200;background:rgba(28,37,32,.07)}
+.scroll-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:left}
+.nav{position:sticky;top:0;z-index:90;backdrop-filter:blur(12px);background:rgba(246,241,231,.86);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fffdf8;display:grid;place-items:center;font-size:1.1rem;animation:floatSlow 7s ease-in-out infinite}
+.nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;transition:color .25s ease}
+.nav-links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid transparent;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background-color .25s ease,border-color .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fffdf8}
+.btn-primary:hover{background:#14493a}
+.btn-warm{background:var(--accent-2);color:#fffdf8}
+.btn-warm:hover{background:#ab4925}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.btn-sm{padding:9px 15px;font-size:.82rem}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;letter-spacing:-.015em}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.75rem);margin-bottom:18px}
+.hero h1 span{color:var(--accent-2)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:56ch;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:540px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.metric strong{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--accent)}
+.metric span{font-size:.8rem;color:var(--muted)}
+.hero-visual{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface);min-height:420px}
+.hero-visual img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.hero-visual:hover img{transform:scale(1.03)}
+.hero-card-float{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-card-float ruby{font-size:1.35rem;font-weight:700;color:var(--accent)}
+.hero-card-float rt{font-size:.72rem;color:var(--accent-2);font-weight:700}
+section{padding:68px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.75rem,3vw,2.5rem)}
+.sec-head p{color:var(--muted);max-width:48ch;font-size:.96rem}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.level-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;box-shadow:0 8px 24px rgba(28,37,32,.04);transition:transform .35s var(--ease),border-color .3s ease,box-shadow .35s ease}
+.level-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow)}
+.level-card.is-recommended{border:2px solid var(--accent-2);background:linear-gradient(180deg,#fffdf8 0%,#fdf2eb 100%)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.level-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+.b-a1{background:#e3f1ea;color:#15523f}
+.b-a2{background:#e0efe8;color:#1a5c47}
+.b-b1{background:#fae9df;color:#9e3e1c}
+.b-b2{background:#f7e0d2;color:#8c3213}
+.b-c1{background:#e5e9f4;color:#27386b}
+.b-c2{background:#232c27;color:#f6f1e7}
+.rec-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-2)}
+.level-card h3{font-size:1.25rem;margin-bottom:8px}
+.level-desc{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.example-box{background:var(--surface-alt);border-radius:12px;padding:12px 14px;border-left:3px solid var(--accent)}
+.example-box ruby{font-size:1.1rem;font-weight:700;color:var(--ink)}
+.example-box rt{font-size:.68rem;color:var(--accent);font-weight:600}
+.example-sub{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.mini-result{margin-top:10px;font-size:.82rem;font-weight:600;color:var(--accent);min-height:1.2em}
+.quiz-wrap{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.quiz-progress{height:8px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-bottom:24px}
+.quiz-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s var(--ease)}
+.quiz-q-meta{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);margin-bottom:8px}
+.quiz-question{font-family:'Fraunces',serif;font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:20px}
+.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:24px}
+.opt-btn{text-align:left;padding:16px 18px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .2s var(--ease),border-color .2s ease,background-color .2s ease}
+.opt-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.opt-btn[aria-pressed="true"]{background:var(--accent);color:#fffdf8;border-color:var(--accent)}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-result{border-radius:18px;padding:24px;background:var(--surface-alt);border:1px solid var(--border)}
+.quiz-result h3{font-size:1.6rem;color:var(--accent);margin-bottom:8px}
+.quiz-result p{color:var(--muted);margin-bottom:16px}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.method-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:transform .35s var(--ease)}
+.method-card:hover{transform:translateY(-4px)}
+.method-num{font-family:'Fraunces',serif;font-size:2rem;color:var(--accent-2);line-height:1;margin-bottom:10px}
+.method-card h3{font-size:1.18rem;margin-bottom:8px}
+.method-card p{color:var(--muted);font-size:.92rem}
+.footer{background:#18211c;color:#e9e3d5;padding:48px 0 32px;margin-top:32px}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(233,227,213,.14)}
+.footer p{color:#b7c0ba;font-size:.9rem;margin-top:10px}
+.footer h4{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:12px;color:#fffdf8}
+.footer ul{list-style:none;display:grid;gap:8px;font-size:.88rem;color:#b7c0ba}
+.footer a{color:inherit;text-decoration:none}
+.footer a:hover{color:#fffdf8;text-decoration:underline}
+.footer-bottom{padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#9da7a1}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(24,33,28,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s var(--ease);padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);color:var(--ink);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(24,33,28,.35);transform:translateY(36px) scale(.94);transition:transform .45s var(--ease)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:pulseBar 3.2s ease-in-out infinite}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;background:var(--surface-alt);color:var(--ink);font-size:22px;cursor:pointer;transition:transform .3s var(--ease),background-color .25s ease,color .25s ease;font-family:'Plus Jakarta Sans',sans-serif;display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent-2);color:#fffdf8;border-color:var(--accent-2);transform:rotate(90deg)}
+.dv-popup-content{padding:52px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:999px;background:var(--accent-soft);border:1px solid rgba(27,94,75,.22);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,2.85rem);font-weight:700;line-height:1.12;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:1rem;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:.82rem;line-height:1.65;color:#747f78;background:var(--surface-alt);padding:12px 16px;border-radius:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}}
+@media(max-width:600px){.hero-metrics{grid-template-columns:1fr}.quiz-wrap{padding:20px}.dv-popup-content{padding:48px 22px 28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">語</span>
+      <span>Koto &amp; Parole</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#livelli">Livelli A1–C2</a>
+      <a href="#diagnostico">Test Diagnostico</a>
+      <a href="#metodo">Metodo</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero container">
+    <div>
+      <span class="eyebrow">Scuola di Lingue · Percorsi QCER A1–C2</span>
+      <h1>Parla con naturalezza, <span>leggezza</span> e precisione.</h1>
+      <p>Corsi strutturati per giapponese, inglese e spagnolo con lettura guidata, pronuncia chiara e valutazione continua dal primo passo fino alla padronanza madrelingua.</p>
+      <div class="hero-actions">
+        <a class="btn btn-warm" href="#diagnostico">Avvia quiz diagnostico</a>
+        <a class="btn btn-ghost" href="#livelli">Esplora i livelli A1–C2</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <strong>A1 → C2</strong>
+          <span>6 livelli graduali</span>
+        </div>
+        <div class="metric">
+          <strong>12 min</strong>
+          <span>Micro-sessioni attive</span>
+        </div>
+        <div class="metric">
+          <strong>100%</strong>
+          <span>Feedback immediato</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Studenti riuniti intorno a un tavolo con appunti e libri durante una lezione di lingua">
+      <div class="hero-card-float">
+        <div>
+          <ruby>言葉<rt>ことば · kotoba</rt></ruby>
+          <span class="example-sub">Parola del giorno: linguaggio, espressione viva</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#livelli">Mini-test</a>
+      </div>
+    </div>
+  </section>
+  <section id="livelli" class="container reveal">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Architettura Didattica</span>
+        <h2>Schede livello da A1 a C2</h2>
+      </div>
+      <p>Ogni scheda include un esempio contestualizzato con supporto fonetico e un mini-test rapido per verificare subito la tua soglia.</p>
+    </div>
+    <div class="levels-grid" id="levelsGrid">
+      <article class="level-card" data-level="A1">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-a1">Livello A1</span>
+            <span class="rec-tag" id="rec-A1"></span>
+          </div>
+          <h3>Principiante Assoluto</h3>
+          <p class="level-desc">Saluti quotidiani, presentazioni semplici, numeri e frasi essenziali in contesti familiari.</p>
+          <div class="example-box">
+            <ruby>初めまして<rt>はじめまして · hajimemashite</rt></ruby>
+            <span class="example-sub">«Piacere di conoscerti» — primo scambio formale</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="A1">Mini-test A1</button>
+          <div class="mini-result" id="mini-A1" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="level-card" data-level="A2">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-a2">Livello A2</span>
+            <span class="rec-tag" id="rec-A2"></span>
+          </div>
+          <h3>Elementare</h3>
+          <p class="level-desc">Routine, acquisti, indicazioni stradali e racconti brevi al presente e al passato prossimo.</p>
+          <div class="example-box">
+            <ruby>駅はどこですか<rt>えきはどこですか · eki wa doko desu ka</rt></ruby>
+            <span class="example-sub">«Dov’è la stazione?» — orientamento urbano</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="A2">Mini-test A2</button>
+          <div class="mini-result" id="mini-A2" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="level-card" data-level="B1">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-b1">Livello B1</span>
+            <span class="rec-tag" id="rec-B1"></span>
+          </div>
+          <h3>Intermedio</h3>
+          <p class="level-desc">Espressione di opinioni, progetti, viaggi imprevisti e comprensione di testi chiari su temi noti.</p>
+          <div class="example-box">
+            <ruby>練習すれば上手になる<rt>れんしゅうすればじょうずになる</rt></ruby>
+            <span class="example-sub">«Se ti alleni, diventi bravo» — ipotesi reale</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="B1">Mini-test B1</button>
+          <div class="mini-result" id="mini-B1" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="level-card" data-level="B2">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-b2">Livello B2</span>
+            <span class="rec-tag" id="rec-B2"></span>
+          </div>
+          <h3>Intermedio Superiore</h3>
+          <p class="level-desc">Argomentazione articolata, sfumature modali, dibattiti e lettura di articoli tecnici o culturali.</p>
+          <div class="example-box">
+            <ruby>意見が異なるのは自然だ<rt>いけんがことなるのはしぜんだ</rt></ruby>
+            <span class="example-sub">«È naturale che le opinioni divergano» — registro analitico</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="B2">Mini-test B2</button>
+          <div class="mini-result" id="mini-B2" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="level-card" data-level="C1">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-c1">Livello C1</span>
+            <span class="rec-tag" id="rec-C1"></span>
+          </div>
+          <h3>Avanzato</h3>
+          <p class="level-desc">Uso flessibile ed efficace in ambito accademico e professionale, con impliciti, registri e idiomi.</p>
+          <div class="example-box">
+            <ruby>文脈に応じて使い分ける<rt>ぶんみゃくにおうじてつかいわける</rt></ruby>
+            <span class="example-sub">«Dosare le espressioni in base al contesto» — precisione stilistica</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="C1">Mini-test C1</button>
+          <div class="mini-result" id="mini-C1" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="level-card" data-level="C2">
+        <div>
+          <div class="card-top">
+            <span class="level-badge b-c2">Livello C2</span>
+            <span class="rec-tag" id="rec-C2"></span>
+          </div>
+          <h3>Padronanza</h3>
+          <p class="level-desc">Comprensione senza sforzo di ogni testo e sfumatura ironica, letteraria o specialistica.</p>
+          <div class="example-box">
+            <ruby>言外の意味を読み取る<rt>げんがいのいみをよみとる</rt></ruby>
+            <span class="example-sub">«Cogliere il senso non detto» — padronanza espressiva</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-minitest="C2">Mini-test C2</button>
+          <div class="mini-result" id="mini-C2" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="diagnostico" class="container reveal">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Valutazione Rapida</span>
+        <h2>Quiz diagnostico orientativo</h2>
+      </div>
+      <p>Rispondi a 5 domande a scelta multipla per ricevere una stima iniziale del tuo livello e il corso consigliato.</p>
+    </div>
+    <div class="quiz-wrap" id="quizBox"></div>
+  </section>
+  <section id="metodo" class="container reveal">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Come Studiamo</span>
+        <h2>Un metodo progressivo in tre fasi</h2>
+      </div>
+      <p>Ogni lezione combina riconoscimento visivo, ascolto attivo e produzione guidata senza sovraccarichi.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-num">01</div>
+        <h3>Decodifica Guidata</h3>
+        <p>Lettura con supporto fonetico e annotazioni essenziali per collegare subito suono, struttura e significato.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">02</div>
+        <h3>Pratica Contestuale</h3>
+        <p>Dialoghi realistici e micro-sfide che fissano le regole grammaticali mentre le usi in situazioni concrete.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">03</div>
+        <h3>Consolidamento Mirato</h3>
+        <p>Ripasso calibrato sui punti deboli emersi nei test per avanzare con sicurezza verso il livello successivo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#top" style="color:#fffdf8">
+          <span class="brand-mark" aria-hidden="true">語</span>
+          <span>Koto &amp; Parole</span>
+        </a>
+        <p>Percorsi linguistici strutturati dai fondamenti A1 alla padronanza C2 con esercizi interattivi immediati.</p>
+      </div>
+      <div>
+        <h4>Percorsi</h4>
+        <ul>
+          <li><a href="#livelli">Schede Livello A1–C2</a></li>
+          <li><a href="#diagnostico">Quiz Diagnostico</a></li>
+          <li><a href="#metodo">Metodo Didattico</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sessioni</h4>
+        <ul>
+          <li>Laboratorio Conversazione</li>
+          <li>Lettura &amp; Fonetica</li>
+          <li>Preparazione Certificazioni</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Koto &amp; Parole · Scuola di Lingue</span>
+      <span>Scala di riferimento QCER: A1, A2, B1, B2, C1, C2</span>
+    </div>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const fill=document.getElementById("scrollFill");
+const updateScroll=()=>{
+const h=document.documentElement;
+const max=h.scrollHeight-h.clientHeight;
+const pct=max>0?(window.scrollY/max)*100:0;
+fill.style.width=pct.toFixed(2)+"%";
+};
+window.addEventListener("scroll",updateScroll,{passive:true});
+updateScroll();
+const io=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}
+});
+},{threshold:.14,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const miniTests={
+A1:{q:"Cosa significa «初めまして» (hajimemashite)?",opts:["Piacere di conoscerti","Buonanotte","Grazie mille"],ans:0},
+A2:{q:"Quale frase chiede dov’è un luogo?",opts:["駅はどこですか","今日は雨です","お願いします"],ans:0},
+B1:{q:"In «練習すれば上手になる», cosa esprime «すれば»?",opts:["Una condizione reale","Un rimpianto passato","Una domanda indiretta"],ans:0},
+B2:{q:"Qual è il tono di «意見が異なるのは自然だ»?",opts:["Analitico e formale","Infantile e onomatopeico","Esclamativo familiare"],ans:0},
+C1:{q:"Cosa indica «文脈に応じて»?",opts:["In base al contesto","A caso senza criterio","Sempre per iscritto"],ans:0},
+C2:{q:"Cosa significa «言外の意味を読み取る»?",opts:["Cogliere il senso implicito","Tradurre parola per parola","Ripetere ad alta voce"],ans:0}
+};
+let miniIdx=0;
+document.querySelectorAll("[data-minitest]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const lvl=btn.getAttribute("data-minitest");
+const data=miniTests[lvl];
+const out=document.getElementById("mini-"+lvl);
+if(!data||!out)return;
+const pick=data.opts[miniIdx%data.opts.length];
+const isCorrect=pick===data.opts[data.ans];
+miniIdx++;
+out.textContent=data.q+" → Risposta provata: «"+pick+"» · "+(isCorrect?"Corretta!":"Riprova per trovare l’opzione esatta.");
+out.style.color=isCorrect?"var(--accent)":"var(--accent-2)";
+});
+});
+const questions=[
+{q:"Come ti presenti in modo cortese quando incontri qualcuno per la prima volta?",opts:["Non ho ancora studiato basi","Uso saluti semplici come «Piacere» e il mio nome","Costruisco frasi collegate su cosa faccio nel tempo libero","Spiego le mie motivazioni con sfumature e connettivi"],scores:["A1","A2","B1","B2"]},
+{q:"Come te la cavi leggendo un articolo o un testo non semplificato?",opts:["Riconosco solo parole isolate o nomi","Capisco il senso generale di brevi avvisi o messaggi","Seguo il filo principale su argomenti familiari","Colgo tesi, esempi impliciti e registri diversi"],scores:["A1","A2","B1","C1"]},
+{q:"Quando devi esprimere un’opinione o un’ipotesi:",opts:["Preferisco ascoltare e ripetere frasi brevi","Uso espressioni base come «mi piace» o «penso che sì»","Spiego pro e contro in modo chiaro e collegato","Modula il grado di certezza, ironia o sfumatura sottile"],scores:["A1","A2","B2","C2"]},
+{q:"Qual è il tuo obiettivo principale in questo momento?",opts:["Partire da zero con alfabeto, suoni e prime frasi","Consolidare le basi per viaggiare e gestire la routine","Sbloccare la fluidità e superare l’intermedio","Raggiungere precisione accademica, lavorativa o letteraria"],scores:["A1","A2","B1","C1"]},
+{q:"Come reagisci davanti a un’espressione idiomatica o a un doppio senso?",opts:["È un’area nuova che voglio scoprire","Chiedo una spiegazione semplice e letterale","Provo a dedurla dal contesto della frase","Ne riconosco il sottotesto e l’uso stilistico appropriato"],scores:["A1","A2","B2","C2"]}
+];
+const courses={
+A1:{title:"Corso Fondamenta A1",desc:"Alfabeto, pronuncia, strutture essenziali e primi dialoghi guidati passo dopo passo."},
+A2:{title:"Corso Quotidiano A2",desc:"Espansione del lessico pratico, tempi verbali base e comprensione di situazioni frequenti."},
+B1:{title:"Corso Intermedio Attivo B1",desc:"Frasi complesse, narrazione fluida, opinioni argomentate e ascolto su temi vari."},
+B2:{title:"Corso Padronanza Intermedia B2",desc:"Dibattito, analisi di testi autentici, sfumature grammaticali e maggiore autonomia."},
+C1:{title:"Corso Avanzato C1",desc:"Registro preciso, strutture sofisticate, comprensione profonda e scrittura articolata."},
+C2:{title:"Corso Eccellenza C2",desc:"Perfezionamento stilistico, sfumature idiomatiche, sottotesti e fluidità completa."}
+};
+const order=["A1","A2","B1","B2","C1","C2"];
+const quizBox=document.getElementById("quizBox");
+let step=0;
+const answers=new Array(questions.length).fill(null);
+const renderQuiz=()=>{
+if(step<questions.length){
+const item=questions[step];
+const pct=((step+(answers[step]!==null?1:0))/questions.length)*100;
+quizBox.innerHTML=`
+<div class="quiz-progress" aria-hidden="true"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+<div class="quiz-q-meta">Domanda ${step+1} di ${questions.length}</div>
+<h3 class="quiz-question">${item.q}</h3>
+<div class="quiz-options" role="group" aria-label="${item.q}">
+${item.opts.map((opt,i)=>`<button type="button" class="opt-btn" data-opt="${i}" aria-pressed="${answers[step]===i}">${opt}</button>`).join("")}
+</div>
+<div class="quiz-footer">
+<button type="button" class="btn btn-ghost btn-sm" id="qPrev" ${step===0?"disabled":""}>Indietro</button>
+<button type="button" class="btn btn-primary btn-sm" id="qNext">${step===questions.length-1?"Vedi risultato":"Avanti"}</button>
+</div>`;
+quizBox.querySelectorAll("[data-opt]").forEach(b=>{
+b.addEventListener("click",()=>{
+answers[step]=Number(b.getAttribute("data-opt"));
+renderQuiz();
+});
+});
+const prevBtn=document.getElementById("qPrev");
+const nextBtn=document.getElementById("qNext");
+prevBtn.addEventListener("click",()=>{if(step>0){step--;renderQuiz()}});
+nextBtn.addEventListener("click",()=>{
+if(answers[step]===null)answers[step]=0;
+step++;
+renderQuiz();
+});
+return;
+}
+const tally={A1:0,A2:0,B1:0,B2:0,C1:0,C2:0};
+answers.forEach((optIdx,qIdx)=>{
+const safeIdx=optIdx===null?0:optIdx;
+const lvl=questions[qIdx].scores[safeIdx];
+tally[lvl]+=1;
+});
+let best="A1";
+let bestScore=-1;
+order.forEach(lvl=>{
+if(tally[lvl]>=bestScore){bestScore=tally[lvl];best=lvl}
+});
+const c=courses[best];
+document.querySelectorAll(".level-card").forEach(card=>{
+const cardLvl=card.getAttribute("data-level");
+const tag=document.getElementById("rec-"+cardLvl);
+const isRec=cardLvl===best;
+card.classList.toggle("is-recommended",isRec);
+if(tag)tag.textContent=isRec?"Consigliato":"";
+});
+quizBox.innerHTML=`
+<div class="quiz-progress" aria-hidden="true"><div class="quiz-progress-fill" style="width:100%"></div></div>
+<div class="quiz-result">
+<span class="level-badge b-${best.toLowerCase()}" style="margin-bottom:12px">Livello Orientativo: ${best}</span>
+<h3>${c.title}</h3>
+<p>${c.desc}</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn btn-primary btn-sm" href="#livelli">Vai alla scheda ${best}</a>
+<button type="button" class="btn btn-ghost btn-sm" id="qRestart">Ripeti il test</button>
+</div>
+</div>`;
+document.getElementById("qRestart").addEventListener("click",()=>{
+step=0;
+answers.fill(null);
+renderQuiz();
+});
+};
+renderQuiz();
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>

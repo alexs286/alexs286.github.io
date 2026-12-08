@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottega Fornello — Scuola di Cucina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f2;--surface:#ffffff;--surface-2:#f3ece2;--ink:#1f1916;--muted:#675c53;--accent:#c84b28;--accent-2:#2c6e49;--border:rgba(31,25,22,.12);--shadow:0 16px 40px rgba(31,25,22,.08);--radius:18px;--font-serif:'Fraunces',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif}
+[data-theme="dark"]{--bg:#151210;--surface:#1f1a17;--surface-2:#29221e;--ink:#f6efe6;--muted:#b5a798;--accent:#e46844;--accent-2:#4da372;--border:rgba(246,239,230,.14);--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.65;transition:background .35s,color .35s;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,input,select,textarea{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92vw);margin-inline:auto}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(200,75,40,.35)}70%{box-shadow:0 0 0 12px rgba(200,75,40,0)}100%{box-shadow:0 0 0 0 rgba(200,75,40,0)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:none}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-serif);font-size:1.3rem;font-weight:700}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;animation:pulseRing 3.2s infinite}
+.nav{display:flex;gap:22px;font-size:.95rem;font-weight:600;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.controls-top{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:.25s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .icon-sun{display:none}
+[data-theme="dark"] .theme-btn .icon-sun{display:block}
+[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.08;font-weight:700;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:56ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
+.btn-primary{padding:14px 24px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-weight:700;font-size:.98rem;cursor:pointer;transition:.25s}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-secondary{padding:14px 22px;border-radius:14px;border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:.98rem;cursor:pointer;transition:.25s}
+.btn-secondary:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.stat-num{font-family:var(--font-serif);font-size:1.65rem;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:.85rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-frame{aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);animation:floatSlow 7s ease-in-out infinite}
+.floating-badge{position:absolute;bottom:-18px;left:20px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.floating-badge strong{display:block;font-size:.95rem}
+.floating-badge span{font-size:.82rem;color:var(--muted)}
+.section{padding:56px 0}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.section-head h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15}
+.section-head p{color:var(--muted);max-width:48ch}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:30px;box-shadow:var(--shadow)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.field select,.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);font-size:.98rem;transition:.2s}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease}
+.course-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.course-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+.course-chip{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:999px;background:rgba(21,18,16,.78);color:#fff;font-size:.78rem;font-weight:700;backdrop-filter:blur(6px)}
+.course-price{position:absolute;bottom:12px;right:12px;padding:6px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:.92rem}
+.course-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.course-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.84rem;color:var(--muted);font-weight:600}
+.course-title{font-family:var(--font-serif);font-size:1.42rem;line-height:1.22}
+.course-desc{font-size:.96rem;color:var(--muted)}
+.steps-box{background:var(--surface-2);border-radius:14px;padding:14px 16px 14px 34px}
+.steps-box-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-2);margin-left:-18px;margin-bottom:6px}
+.steps-box ol{display:grid;gap:5px;font-size:.92rem}
+.course-footer{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border)}
+.btn-card{padding:11px 16px;border-radius:11px;border:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
+.btn-card:hover{background:var(--accent);color:#fff}
+.empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel h3{font-family:var(--font-serif);font-size:1.45rem;margin-bottom:8px}
+.panel-sub{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.stepper{display:flex;align-items:center;gap:10px;margin:14px 0 22px}
+.stepper-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);font-size:1.3rem;font-weight:700;cursor:pointer}
+.stepper-btn:hover{border-color:var(--accent);color:var(--accent)}
+.servings-readout{flex:1;text-align:center;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-weight:700;font-size:1.15rem}
+.ing-list{list-style:none;display:grid;gap:10px;margin-top:16px}
+.ing-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.ing-qty{font-weight:700;color:var(--accent);white-space:nowrap;margin-left:12px}
+.enroll-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+.allergy-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.tag-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.form-feedback{margin-top:14px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--accent-2) 15%,transparent);border:1px solid var(--accent-2);color:var(--ink);font-size:.95rem;display:none}
+.form-feedback.show{display:block}
+.footer{margin-top:64px;border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-size:.92rem}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(21,18,16,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:560px;background:var(--surface);border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(40px) scale(.92);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:none;border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;transition:.35s}
+.dv-popup-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.dv-popup-content{padding:54px 38px 36px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:7px 15px;border-radius:40px;background:var(--surface-2);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.dv-popup-title{font-family:var(--font-serif);font-size:clamp(32px,5vw,44px);font-weight:700;line-height:1.12;color:var(--ink);margin-bottom:16px}
+.dv-popup-text{font-size:16px;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.dv-popup-note{font-size:13px;line-height:1.65;color:var(--muted);opacity:.85}
+@media(max-width:960px){.hero-grid,.lab-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.nav{display:none}}
+@media(max-width:600px){.filters,.enroll-form,.stats{grid-template-columns:1fr}.dv-popup-content{padding:48px 22px 28px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+      </span>
+      <span>Bottega Fornello</span>
+    </a>
+    <nav class="nav">
+      <a href="#corsi">Corsi</a>
+      <a href="#calcolatore">Porzioni</a>
+      <a href="#iscrizione">Iscrizione</a>
+    </nav>
+    <div class="controls-top">
+      <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Scuola di Cucina Pratica · Postazioni Individuali</span>
+        <h1>Impari la tecnica sul fuoco vero, passo dopo passo.</h1>
+        <p>Lezioni in piccoli gruppi con schede chiare, ricette calibrabili per qualsiasi numero di ospiti e attenzione concreta a allergie e intolleranze alimentari.</p>
+        <div class="hero-actions">
+          <a href="#corsi" class="btn-primary">Esplora i corsi</a>
+          <a href="#calcolatore" class="btn-secondary">Calcola porzioni</a>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num">12</div>
+            <div class="stat-lbl">Posti max per classe</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">4 / 3</div>
+            <div class="stat-lbl">Schede visive ad alta leggibilità</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Adattamento intolleranze</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80" alt="Piano di lavoro da cucina con ingredienti freschi e pentole">
+        </div>
+        <div class="floating-badge">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <strong>Prossima sessione serale</strong>
+            <span>Martedì · Pasta fresca &amp; ragù lento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="corsi" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Calendario e schede corso</h2>
+          <p>Filtra per tradizione culinaria, livello o giorno della settimana. Ogni scheda include le fasi essenziali della lezione.</p>
+        </div>
+      </div>
+      <div class="filters reveal">
+        <div class="field">
+          <label for="filterCuisine">Cucina</label>
+          <select id="filterCuisine">
+            <option value="all">Tutte le cucine</option>
+            <option value="Italiana">Italiana</option>
+            <option value="Giapponese">Giapponese</option>
+            <option value="Mediterranea">Mediterranea</option>
+            <option value="Pasticceria">Pasticceria</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterLevel">Livello</label>
+          <select id="filterLevel">
+            <option value="all">Tutti i livelli</option>
+            <option value="Base">Base</option>
+            <option value="Intermedio">Intermedio</option>
+            <option value="Avanzato">Avanzato</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterDay">Giorno</label>
+          <select id="filterDay">
+            <option value="all">Tutti i giorni</option>
+            <option value="Martedì">Martedì</option>
+            <option value="Mercoledì">Mercoledì</option>
+            <option value="Giovedì">Giovedì</option>
+            <option value="Sabato">Sabato</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="resetFilters">Azioni</label>
+          <button type="button" id="resetFilters" class="btn-secondary" style="padding:11px 14px">Mostra tutti</button>
+        </div>
+      </div>
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+  <section id="calcolatore" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Calcolatore porzioni e ingredienti</h2>
+          <p>Seleziona una ricetta anteprima e regola il numero di porzioni per aggiornare subito le grammature sul banco.</p>
+        </div>
+      </div>
+      <div class="lab-grid reveal">
+        <div class="panel">
+          <h3>Dosatore ricetta</h3>
+          <p class="panel-sub">Ideale per preparare la lista della spesa o scalare una prova in cucina.</p>
+          <div class="field">
+            <label for="recipeSelect">Ricetta anteprima</label>
+            <select id="recipeSelect"></select>
+          </div>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="decServings" aria-label="Diminuisci porzioni">−</button>
+            <div class="servings-readout" id="servingsReadout">4 porzioni</div>
+            <button type="button" class="stepper-btn" id="incServings" aria-label="Aumenta porzioni">+</button>
+          </div>
+          <div class="field">
+            <label for="servingsRange">Cursore rapido (1–16 porzioni)</label>
+            <input type="range" id="servingsRange" min="1" max="16" value="4">
+          </div>
+        </div>
+        <div class="panel">
+          <h3 id="recipeTitle">Tagliatelle all'uovo e ragù di manzo</h3>
+          <p class="panel-sub" id="recipeNotes">Tempo stimato: 95 minuti · Cottura dolce con sfumatura lenta.</p>
+          <ul class="ing-list" id="ingredientsList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="iscrizione" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Iscrizione alla lezione</h2>
+          <p>Prenota il tuo posto e indica eventuali allergie o intolleranze: prepariamo alternative dedicate prima dell'inizio.</p>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <form id="enrollForm" class="enroll-form" novalidate>
+          <div class="field">
+            <label for="studentName">Nome e cognome</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Es. Chiara Ferretti" required>
+          </div>
+          <div class="field">
+            <label for="studentEmail">Email</label>
+            <input type="email" id="studentEmail" name="studentEmail" placeholder="chiara@esempio.it" required>
+          </div>
+          <div class="field">
+            <label for="courseChoice">Corso scelto</label>
+            <select id="courseChoice" name="courseChoice"></select>
+          </div>
+          <div class="field">
+            <label for="guestsCount">Posti da prenotare</label>
+            <select id="guestsCount" name="guestsCount">
+              <option value="1">1 posto (singolo)</option>
+              <option value="2">2 posti (coppia / amico)</option>
+              <option value="3">3 posti</option>
+              <option value="4">4 posti</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="allergiesInput">Allergie, intolleranze o preferenze alimentari</label>
+            <input type="text" id="allergiesInput" name="allergiesInput" placeholder="Es. intolleranza al lattosio, celiachia, allergia frutta a guscio...">
+            <div class="allergy-tags" id="allergyTags">
+              <button type="button" class="tag-chip" data-allergy="Senza glutine">Senza glutine</button>
+              <button type="button" class="tag-chip" data-allergy="Senza lattosio">Senza lattosio</button>
+              <button type="button" class="tag-chip" data-allergy="Frutta a guscio">Frutta a guscio</button>
+              <button type="button" class="tag-chip" data-allergy="Crostacei / pesce">Crostacei / pesce</button>
+              <button type="button" class="tag-chip" data-allergy="Vegetariano">Vegetariano</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="notesInput">Note aggiuntive per lo chef</label>
+            <textarea id="notesInput" name="notesInput" rows="2" placeholder="Esperienza pregressa o richieste particolari sul banco di lavoro..."></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-primary">Conferma pre-iscrizione</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><strong>Bottega Fornello</strong> · Via delle Erbe 18 · Cucina didattica</div>
+    <div>Orari segreteria: Mar–Sab 10:00–19:30</div>
+  </div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+  <div class="dv-popup">
+    <div class="dv-popup-bar"></div>
+    <button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+    <div class="dv-popup-content">
+      <div class="dv-popup-badge">Informazione Tecnica</div>
+      <h2 class="dv-popup-title">Avviso</h2>
+      <p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+      <div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+    </div>
+  </div>
+</div>
+<script>
+const courses=[
+  {id:"sfoglia-ragu",title:"Sfoglia tirata a mano e ragù lento",cuisine:"Italiana",level:"Base",day:"Martedì",time:"18:30 – 21:30",price:"€ 75",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=80",desc:"Impasto all'uovo, stesura uniforme e cottura a fuoco dolce per un condimento avvolgente.",steps:["Impasta farina e uova fino a ottenere una massa liscia e riposala 30 minuti.","Rosola il battuto di sedano, carota e cipolla, aggiungi la carne e sfuma.","Stendi la sfoglia allo spessore desiderato, taglia le strisce e risotta con il ragù."]},
+  {id:"ramen-brodo",title:"Ramen casalingo, tare e uovo marinato",cuisine:"Giapponese",level:"Intermedio",day:"Mercoledì",time:"18:30 – 22:00",price:"€ 88",img:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80",desc:"Costruzione del brodo aromatico, bilanciamento della sapidità e impiattamento ordinato.",steps:["Tosta gli aromi e sobbolli lentamente il brodo per estrarre corpo e profumo.","Prepara la marinatura per le uova a tuorlo morbido e componi la base tare.","Cuoci i noodles al dente, versa il brodo bollente e disponi i topping in ordine."]},
+  {id:"meze-forno",title:"Meze mediterranei e focaccia lievitata",cuisine:"Mediterranea",level:"Base",day:"Giovedì",time:"18:00 – 21:00",price:"€ 70",img:"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1000&q=80",desc:"Creme di legumi, verdure arrosto e lievitato ad alta idratazione con crosta dorata.",steps:["Ammolla i legumi e prepara l'impasto della focaccia con olio extravergine.","Arrostisci melanzane, peperoni e spezie per emulsioni fresche e bilanciate.","Sforna la focaccia dorata e servi le ciotole con erbe fresche e olio a crudo."]},
+  {id:"frolla-bavarese",title:"Crostate di frolla e crema leggera",cuisine:"Pasticceria",level:"Avanzato",day:"Sabato",time:"10:00 – 14:00",price:"€ 95",img:"https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=80",desc:"Cottura in bianco senza ritiro, crema pasticcera vellutata e finitura con frutta fresca.",steps:["Sabbiatura rapida del burro freddo con farina e zucchero per una frolla friabile.","Cuoci il guscio in bianco con pesi fino a doratura uniforme e lascialo raffreddare.","Monta la crema, farcisci la base fredda e rifinisci con frutta lucidata."]}
+];
+const recipes=[
+  {id:"tagliatelle",title:"Tagliatelle all'uovo e ragù di manzo",baseServings:4,notes:"Tempo stimato: 95 minuti · Dosaggi calibrati per porzione completa.",ingredients:[{name:"Farina tipo 00",qty:100,unit:"g"},{name:"Uova intere medie",qty:1,unit:"pz"},{name:"Polpa di manzo macinata",qty:90,unit:"g"},{name:"Passata di pomodoro",qty:110,unit:"g"},{name:"Sedano, carota e cipolla",qty:45,unit:"g"},{name:"Olio extravergine d'oliva",qty:12,unit:"ml"}]},
+  {id:"risotto-zucca",title:"Risotto alla zucca, rosmarino e crema di formaggio",baseServings:4,notes:"Tempo stimato: 40 minuti · Brodo vegetale mantenuto caldo a lato.",ingredients:[{name:"Riso Carnaroli o Arborio",qty:85,unit:"g"},{name:"Polpa di zucca delica",qty:120,unit:"g"},{name:"Brodo vegetale caldo",qty:240,unit:"ml"},{name:"Scalogno tritato",qty:20,unit:"g"},{name:"Burro o alternativa vegetale",qty:18,unit:"g"},{name:"Formaggio stagionato grattugiato",qty:22,unit:"g"}]},
+  {id:"hummus-ceci",title:"Hummus cremoso, ceci croccanti e pane caldo",baseServings:4,notes:"Tempo stimato: 25 minuti · Ottimo anche come antipasto o piatto unico.",ingredients:[{name:"Ceci cotti sgocciolati",qty:140,unit:"g"},{name:"Tahina (crema di sesamo)",qty:25,unit:"g"},{name:"Succo di limone fresco",qty:15,unit:"ml"},{name:"Acqua ghiacciata",qty:25,unit:"ml"},{name:"Olio extravergine d'oliva",qty:15,unit:"ml"},{name:"Cumino macinato",qty:1.5,unit:"g"}]}
+];
+const coursesGrid=document.getElementById("coursesGrid");
+const filterCuisine=document.getElementById("filterCuisine");
+const filterLevel=document.getElementById("filterLevel");
+const filterDay=document.getElementById("filterDay");
+const resetFilters=document.getElementById("resetFilters");
+const courseChoice=document.getElementById("courseChoice");
+function renderCourses(){
+  const c=filterCuisine.value,l=filterLevel.value,d=filterDay.value;
+  const list=courses.filter(x=>(c==="all"||x.cuisine===c)&&(l==="all"||x.level===l)&&(d==="all"||x.day===d));
+  if(!list.length){
+    coursesGrid.innerHTML='<div class="empty-state">Nessun corso corrisponde ai filtri selezionati. Prova a reimpostare i criteri.</div>';
+    return;
+  }
+  coursesGrid.innerHTML=list.map(item=>`
+    <article class="course-card reveal is-visible">
+      <div class="course-media">
+        <img src="${item.img}" alt="${item.title}">
+        <span class="course-chip">${item.cuisine} · ${item.level}</span>
+        <span class="course-price">${item.price}</span>
+      </div>
+      <div class="course-body">
+        <div class="course-meta">
+          <span>${item.day}</span>
+          <span>·</span>
+          <span>${item.time}</span>
+        </div>
+        <h3 class="course-title">${item.title}</h3>
+        <p class="course-desc">${item.desc}</p>
+        <div class="steps-box">
+          <div class="steps-box-title">Fasi della lezione</div>
+          <ol>${item.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+        </div>
+        <div class="course-footer">
+          <span style="font-size:.86rem;color:var(--muted);font-weight:600">Postazioni attrezzate</span>
+          <button type="button" class="btn-card" data-select-course="${item.title}">Iscriviti</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+  coursesGrid.querySelectorAll("[data-select-course]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      courseChoice.value=btn.dataset.selectCourse;
+      document.getElementById("iscrizione").scrollIntoView({behavior:"smooth"});
+      document.getElementById("studentName").focus();
+    });
+  });
+}
+courseChoice.innerHTML=courses.map(c=>`<option value="${c.title}">${c.title} (${c.day} · ${c.price})</option>`).join("");
+[filterCuisine,filterLevel,filterDay].forEach(el=>el.addEventListener("change",renderCourses));
+resetFilters.addEventListener("click",()=>{filterCuisine.value="all";filterLevel.value="all";filterDay.value="all";renderCourses()});
+renderCourses();
+const recipeSelect=document.getElementById("recipeSelect");
+const servingsReadout=document.getElementById("servingsReadout");
+const servingsRange=document.getElementById("servingsRange");
+const recipeTitle=document.getElementById("recipeTitle");
+const recipeNotes=document.getElementById("recipeNotes");
+const ingredientsList=document.getElementById("ingredientsList");
+let currentServings=4;
+recipeSelect.innerHTML=recipes.map((r,i)=>`<option value="${i}">${r.title}</option>`).join("");
+function formatQty(val,unit){
+  const rounded=Math.round(val*10)/10;
+  if(unit==="pz") return `${rounded} ${rounded===1?"pz":"pz"}`;
+  return `${rounded} ${unit}`;
+}
+function renderRecipe(){
+  const r=recipes[Number(recipeSelect.value)||0];
+  const factor=currentServings/r.baseServings;
+  servingsReadout.textContent=`${currentServings} ${currentServings===1?"porzione":"porzioni"}`;
+  servingsRange.value=currentServings;
+  recipeTitle.textContent=r.title;
+  recipeNotes.textContent=r.notes;
+  ingredientsList.innerHTML=r.ingredients.map(ing=>`
+    <li class="ing-item">
+      <span>${ing.name}</span>
+      <span class="ing-qty">${formatQty(ing.qty*factor,ing.unit)}</span>
+    </li>
+  `).join("");
+}
+function setServings(n){
+  currentServings=Math.min(16,Math.max(1,n));
+  renderRecipe();
+}
+recipeSelect.addEventListener("change",renderRecipe);
+document.getElementById("decServings").addEventListener("click",()=>setServings(currentServings-1));
+document.getElementById("incServings").addEventListener("click",()=>setServings(currentServings+1));
+servingsRange.addEventListener("input",e=>setServings(Number(e.target.value)));
+renderRecipe();
+const allergiesInput=document.getElementById("allergiesInput");
+document.querySelectorAll(".tag-chip").forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    chip.classList.toggle("active");
+    const active=[...document.querySelectorAll(".tag-chip.active")].map(c=>c.dataset.allergy);
+    const custom=allergiesInput.value.split(",").map(s=>s.trim()).filter(s=>s && !["Senza glutine","Senza lattosio","Frutta a guscio","Crostacei / pesce","Vegetariano"].includes(s));
+    allergiesInput.value=[...active,...custom].join(", ");
+  });
+});
+const enrollForm=document.getElementById("enrollForm");
+const formFeedback=document.getElementById("formFeedback");
+enrollForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("studentName").value.trim();
+  const email=document.getElementById("studentEmail").value.trim();
+  const course=courseChoice.value;
+  const guests=document.getElementById("guestsCount").value;
+  const allergies=allergiesInput.value.trim()||"Nessuna segnalata";
+  if(!name||!email){
+    formFeedback.className="form-feedback show";
+    formFeedback.style.borderColor="var(--accent)";
+    formFeedback.textContent="Inserisci almeno nome e indirizzo email per registrare la richiesta.";
+    return;
+  }
+  formFeedback.className="form-feedback show";
+  formFeedback.style.borderColor="var(--accent-2)";
+  formFeedback.innerHTML=`<strong>Richiesta registrata per ${name}</strong> (${email}) — Corso: <em>${course}</em>, ${guests} ${guests==="1"?"posto":"posti"}. Segnalazioni allergie/intolleranze: <strong>${allergies}</strong>.`;
+});
+const themeToggle=document.getElementById("themeToggle");
+const savedTheme=localStorage.getItem("bf_theme")||"light";
+document.documentElement.setAttribute("data-theme",savedTheme);
+themeToggle.addEventListener("click",()=>{
+  const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  localStorage.setItem("bf_theme",next);
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+(()=>{const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);b.onclick=c;p.onclick=e=>{if(e.target===p)c()}})();
+</script>
+</body>
+</html>

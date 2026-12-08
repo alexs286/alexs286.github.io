@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaece3">
+<title>ÉLORA — Spa & Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf0e8;--surface:#f8f8f2;--surface2:#e3e8dc;--text:#26352c;--muted:#788277;--accent:#71836b;--accent2:#a9b79c;--line:rgba(38,53,44,.12);--shadow:0 20px 60px rgba(38,53,44,.09);--nav:rgba(237,240,232,.86);--white:#fff;--radius:22px}
+[data-theme="dark"]{--bg:#171e19;--surface:#202a23;--surface2:#29372d;--text:#e9eee5;--muted:#a3afa1;--accent:#a5ba98;--accent2:#718a6d;--line:rgba(230,240,225,.12);--shadow:0 20px 60px rgba(0,0,0,.24);--nav:rgba(23,30,25,.88);--white:#26332a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .4s ease,color .4s ease;overflow-x:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+::selection{background:var(--accent);color:white}
+.nav{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:1000;top:0;width:100%;background:var(--nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);transition:.4s}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:5px;font-weight:500}
+.logo span{font-size:9px;display:block;letter-spacing:4px;text-align:center;color:var(--muted);font-family:'DM Sans'}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:12px;letter-spacing:1px;color:var(--muted)}
+.nav-links a{transition:.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:50%;display:grid;place-items:center;transition:.3s}
+.icon-btn:hover{transform:rotate(12deg);background:var(--surface2)}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+.hero{min-height:780px;height:100svh;max-height:1000px;padding:140px 8% 70px;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-image{position:absolute;inset:0 0 0 43%;width:57%;height:100%;border-radius:0 0 0 180px}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 42%),linear-gradient(0deg,rgba(0,0,0,.15),transparent 40%)}
+.hero-image img{height:100%;object-position:center}
+.hero-content{position:relative;z-index:2;max-width:570px}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--accent)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}
+.hero h1{font-size:clamp(54px,7vw,100px);line-height:1.04;letter-spacing:-2px;margin-bottom:28px}
+.hero h1 em{color:var(--accent);font-weight:400}
+.hero-description{font-size:14px;line-height:2;color:var(--muted);max-width:390px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 28px;background:var(--accent);color:white;border:1px solid var(--accent);font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.4s ease}
+.btn:hover{background:transparent;color:var(--text);transform:translateY(-4px)}
+.btn svg{width:15px;height:15px}
+.hero-bottom{position:absolute;bottom:40px;left:8%;display:flex;align-items:center;gap:20px;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.scroll-line{height:1px;width:65px;background:var(--accent)}
+.hero-number{position:absolute;right:7%;bottom:45px;color:white;font-family:'Playfair Display';font-size:40px;z-index:2}
+.section{padding:125px 8%}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:55px}
+.section-title{font-size:clamp(38px,5vw,63px);line-height:1.12;max-width:570px}
+.section-title em{color:var(--accent)}
+.section-subtitle{font-size:13px;line-height:1.9;color:var(--muted);max-width:320px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.intro-image{height:550px;position:relative}
+.intro-image img{height:100%;border-radius:180px 180px 12px 12px}
+.image-caption{position:absolute;bottom:25px;left:25px;background:rgba(255,255,255,.9);color:#29372d;padding:18px 22px;font-size:10px;letter-spacing:2px}
+.intro-copy h2{font-size:clamp(40px,5vw,64px);line-height:1.15;margin-bottom:28px}
+.intro-copy p{font-size:14px;line-height:2.1;color:var(--muted);margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px;padding-top:30px;border-top:1px solid var(--line)}
+.stat strong{font-family:'Playfair Display';font-size:38px;font-weight:400;color:var(--accent);display:block}
+.stat span{font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.treatments{background:var(--surface)}
+.treatment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.treatment-card{background:var(--bg);overflow:hidden;transition:.4s ease;border:1px solid var(--line)}
+.treatment-card:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.treatment-image{height:300px;overflow:hidden;position:relative}
+.treatment-image img{height:100%;transition:transform .8s}
+.treatment-card:hover img{transform:scale(1.07)}
+.treatment-tag{position:absolute;top:18px;left:18px;background:var(--surface);color:var(--text);padding:9px 13px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.treatment-body{padding:27px}
+.treatment-body h3{font-size:29px;margin-bottom:12px}
+.treatment-body p{font-size:12px;line-height:1.9;color:var(--muted);min-height:68px}
+.treatment-body dl{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-top:20px;font-size:10px}
+.treatment-body dt{color:var(--muted)}
+.treatment-body dd{font-weight:600}
+.treatment-footer{display:flex;justify-content:space-between;align-items:center;margin-top:23px}
+.price{font-family:'Playfair Display';font-size:25px}
+.card-link{width:42px;height:42px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;transition:.3s}
+.card-link:hover{background:var(--accent);color:white;transform:rotate(-40deg)}
+.ritual{display:grid;grid-template-columns:1fr 1fr;min-height:650px;background:var(--surface2)}
+.ritual-image{min-height:650px}
+.ritual-image img{height:100%}
+.ritual-content{padding:100px 12%;display:flex;flex-direction:column;justify-content:center}
+.ritual-content h2{font-size:clamp(42px,5vw,66px);line-height:1.12;margin-bottom:25px}
+.ritual-content p{font-size:13px;color:var(--muted);line-height:2;margin-bottom:32px}
+.ritual-points{display:grid;gap:20px;margin-bottom:35px}
+.ritual-point{display:flex;gap:16px;align-items:center;font-size:12px}
+.ritual-point span{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent)}
+.booking{background:var(--bg)}
+.booking-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.booking-info{position:sticky;top:130px}
+.booking-info h2{font-size:clamp(42px,5vw,66px);line-height:1.15;margin-bottom:25px}
+.booking-info p{font-size:13px;line-height:2;color:var(--muted)}
+.booking-info img{height:230px;margin-top:35px;border-radius:3px}
+.booking-panel{background:var(--surface);padding:45px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.step-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.progress{height:3px;background:var(--surface2);margin-bottom:35px}
+.progress span{display:block;height:100%;background:var(--accent);width:33.33%;transition:.4s}
+.step{display:none;animation:stepIn .5s ease}
+.step.active{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.step h3{font-size:35px;margin-bottom:12px}
+.step>p{font-size:12px;color:var(--muted);margin-bottom:28px;line-height:1.8}
+.option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.option{border:1px solid var(--line);padding:20px 12px;background:var(--bg);text-align:left;transition:.3s;min-height:150px;color:var(--text)}
+.option:hover,.option.selected{border-color:var(--accent);background:var(--surface2);transform:translateY(-3px)}
+.option-icon{width:35px;height:35px;margin-bottom:18px;color:var(--accent)}
+.option strong{display:block;font-size:12px;margin-bottom:7px}
+.option small{font-size:10px;color:var(--muted);line-height:1.6}
+.duration-list{display:grid;gap:12px}
+.duration-option{display:flex;align-items:center;justify-content:space-between;padding:20px;border:1px solid var(--line);background:var(--bg);color:var(--text);transition:.3s;text-align:left}
+.duration-option.selected,.duration-option:hover{border-color:var(--accent);background:var(--surface2)}
+.duration-option strong{font-size:13px}
+.duration-option span{font-size:11px;color:var(--muted)}
+.duration-option b{font-family:'Playfair Display';font-size:22px;font-weight:400}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:18px}
+.field{display:grid;gap:9px;margin-bottom:18px}
+.field label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{width:100%;padding:16px;background:var(--bg);border:1px solid var(--line);outline:none;color:var(--text);font-size:12px;transition:.3s}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.step-actions{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.step-actions .btn{flex:1}
+.back-btn{background:transparent;border:1px solid var(--line);color:var(--text);padding:16px 22px;font-size:10px;letter-spacing:1px}
+.back-btn:hover{background:var(--surface2)}
+.summary{padding:24px;background:var(--surface2);margin:20px 0}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.summary-row:last-child{border:0}
+.summary-row span{color:var(--muted)}
+.success{display:none;text-align:center;padding:35px 0}
+.success-icon{width:65px;height:65px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;margin:0 auto 25px;color:var(--accent);font-size:28px}
+.success h3{font-size:38px;margin-bottom:15px}
+.success p{color:var(--muted);font-size:13px;line-height:1.9}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:14px}
+.gallery img{height:100%;transition:.5s}
+.gallery-item{overflow:hidden;position:relative}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item:nth-child(2){grid-column:span 2}
+.gallery-caption{position:absolute;bottom:17px;left:17px;color:white;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.testimonial{padding:110px 8%;text-align:center;background:var(--surface2)}
+.quote-mark{font-family:'Playfair Display';font-size:90px;color:var(--accent);line-height:1}
+.testimonial blockquote{font-family:'Playfair Display';font-size:clamp(25px,4vw,43px);max-width:850px;margin:15px auto 35px;line-height:1.4}
+.testimonial small{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.footer{padding:75px 8% 30px;background:var(--surface);border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px}
+.footer-brand p{font-size:12px;color:var(--muted);line-height:2;margin-top:22px;max-width:260px}
+.footer-col h4{font-size:10px;letter-spacing:2px;margin-bottom:24px}
+.footer-col a,.footer-col p{display:block;font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.7;transition:.3s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:25px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.dv-popup-overlay{position:fixed;inset:0;background:rgba(15,22,17,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.45s;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:530px;background:var(--surface);border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.35);transform:translateY(40px) scale(.94);transition:.45s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--text);font-size:22px;cursor:pointer;transition:.35s}
+.dv-popup-close:hover{background:var(--accent);color:white;transform:rotate(90deg)}
+.dv-popup-content{padding:55px 40px 38px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:8px 15px;border-radius:30px;background:var(--surface2);border:1px solid var(--line);color:var(--accent);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.dv-popup-title{font-family:'Playfair Display',serif;font-size:46px;font-weight:400;line-height:1.1;color:var(--text);margin-bottom:18px}
+.dv-popup-text{font-size:13px;line-height:1.9;color:var(--muted);font-weight:400;margin-bottom:22px}
+.dv-popup-note{font-size:10px;line-height:1.8;color:var(--muted)}
+@media(max-width:950px){.nav-links{gap:16px}.hero-image{left:35%;width:65%}.section{padding:90px 6%}.treatment-grid{gap:14px}.treatment-body{padding:20px}.booking-layout{gap:35px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.nav{height:70px;padding:0 6%}.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;padding:25px;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.menu-btn{display:grid}.hero{height:850px;min-height:0;max-height:none;align-items:flex-start;padding:150px 7% 60px}.hero-image{left:0;top:400px;width:100%;height:450px;border-radius:100px 0 0 0;opacity:.85}.hero-image:after{background:linear-gradient(180deg,var(--bg),transparent 45%),linear-gradient(0deg,rgba(0,0,0,.2),transparent)}.hero-content{max-width:100%}.hero h1{font-size:62px}.hero-description{max-width:340px}.hero-bottom{display:none}.hero-number{bottom:25px}.section-header{display:block}.section-subtitle{margin-top:20px}.intro-grid{grid-template-columns:1fr;gap:40px}.intro-image{height:430px}.treatment-grid{grid-template-columns:1fr}.treatment-image{height:280px}.treatment-body p{min-height:0}.ritual{grid-template-columns:1fr}.ritual-image{min-height:400px;height:400px}.ritual-content{padding:65px 8%}.booking-layout{grid-template-columns:1fr;gap:35px}.booking-info{position:static}.booking-info img{display:none}.booking-panel{padding:25px 18px}.option-grid{grid-template-columns:1fr}.option{min-height:0;display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;padding:15px}.option-icon{grid-row:span 2;margin:0}.option strong{margin:0}.option small{grid-column:2}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.gallery-item:first-child{grid-row:span 2}.gallery-item:nth-child(2){grid-column:span 1}.footer-grid{grid-template-columns:1fr 1fr;gap:30px}.footer-bottom{gap:15px;flex-direction:column}.form-row{grid-template-columns:1fr}.section{padding:75px 6%}}
+@media(max-width:400px){.hero h1{font-size:52px}.logo{font-size:23px}.stats{gap:10px}.stat strong{font-size:30px}.gallery{grid-template-rows:180px 140px 140px}.dv-popup-content{padding:50px 23px 30px}.dv-popup-title{font-size:38px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a href="#" class="logo">ÉLORA<span>SPA & WELLNESS</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#filosofia">FILOSOFIA</a>
+<a href="#trattamenti">TRATTAMENTI</a>
+<a href="#rituale">ESPERIENZA</a>
+<a href="#spazio">GLI SPAZI</a>
+<a href="#prenota">PRENOTA</a>
+</div>
+<div class="nav-actions">
+<button class="icon-btn" id="themeToggle" aria-label="Cambia tema">
+<svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Apri menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+</button>
+</div>
+</nav>
+<header class="hero">
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85" alt="Ambiente rilassante di una spa">
+</div>
+<div class="hero-content reveal">
+<div class="eyebrow">IL TUO TEMPO, IL TUO BENESSERE</div>
+<h1>Ritrova<br>la tua <em>armonia.</em></h1>
+<p class="hero-description">Un rifugio lontano dal rumore, dove ogni gesto diventa un rituale e ogni momento è dedicato esclusivamente a te.</p>
+<a href="#prenota" class="btn">SCOPRI IL TUO RITUALE <span>↗</span></a>
+</div>
+<div class="hero-bottom"><span class="scroll-line"></span> SCOPRI UN NUOVO EQUILIBRIO</div>
+<div class="hero-number">01 / 04</div>
+</header>
+<section class="section" id="filosofia">
+<div class="intro-grid">
+<div class="intro-image reveal">
+<img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=85" alt="Massaggio rilassante">
+<div class="image-caption">IL BENESSERE È UN'ARTE</div>
+</div>
+<div class="intro-copy reveal">
+<div class="eyebrow">LA FILOSOFIA ÉLORA</div>
+<h2>Uno spazio per <em>rallentare.</em></h2>
+<p>Crediamo che il benessere inizi quando impari ad ascoltarti. ÉLORA nasce dall'incontro tra natura, equilibrio e cura autentica della persona.</p>
+<p>Ogni trattamento è pensato per accompagnarti in un viaggio sensoriale, attraverso rituali personalizzati, ingredienti selezionati e mani esperte.</p>
+<div class="stats">
+<div class="stat"><strong>12</strong><span>Rituali esclusivi</span></div>
+<div class="stat"><strong>8+</strong><span>Anni di esperienza</span></div>
+<div class="stat"><strong>100%</strong><span>Cura personale</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section treatments" id="trattamenti">
+<div class="section-header reveal">
+<div>
+<div class="eyebrow">LE NOSTRE ESPERIENZE</div>
+<h2 class="section-title">Il benessere ha<br>molte <em>forme.</em></h2>
+</div>
+<p class="section-subtitle">Trattamenti studiati per rispondere alle esigenze del tuo corpo e della tua mente.</p>
+</div>
+<div class="treatment-grid">
+<article class="treatment-card reveal">
+<div class="treatment-image">
+<img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85" alt="Massaggio relax">
+<span class="treatment-tag">01 · Relax</span>
+</div>
+<div class="treatment-body">
+<h3>Deep Serenity</h3>
+<p>Un massaggio avvolgente con movimenti lenti e distensivi, pensato per ritrovare calma e leggerezza.</p>
+<dl><div><dt>Durata</dt><dd>60 / 90 min</dd></div><div><dt>Beneficio</dt><dd>Rilassamento</dd></div></dl>
+<div class="treatment-footer"><span class="price">€ 75</span><a href="#prenota" class="card-link" aria-label="Prenota Deep Serenity">↗</a></div>
+</div>
+</article>
+<article class="treatment-card reveal">
+<div class="treatment-image">
+<img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85" alt="Trattamento muscolare">
+<span class="treatment-tag">02 · Recupero</span>
+</div>
+<div class="treatment-body">
+<h3>Body Balance</h3>
+<p>Un trattamento mirato per sciogliere le tensioni e favorire il recupero muscolare dopo le attività quotidiane.</p>
+<dl><div><dt>Durata</dt><dd>60 / 90 min</dd></div><div><dt>Beneficio</dt><dd>Distensione</dd></div></dl>
+<div class="treatment-footer"><span class="price">€ 85</span><a href="#prenota" class="card-link" aria-label="Prenota Body Balance">↗</a></div>
+</div>
+</article>
+<article class="treatment-card reveal">
+<div class="treatment-image">
+<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" alt="Trattamento viso">
+<span class="treatment-tag">03 · Purificante</span>
+</div>
+<div class="treatment-body">
+<h3>Pure Radiance</h3>
+<p>Un rituale dedicato alla pelle, con detersione delicata, esfoliazione e idratazione profonda.</p>
+<dl><div><dt>Durata</dt><dd>45 / 75 min</dd></div><div><dt>Beneficio</dt><dd>Vitalità</dd></div></dl>
+<div class="treatment-footer"><span class="price">€ 90</span><a href="#prenota" class="card-link" aria-label="Prenota Pure Radiance">↗</a></div>
+</div>
+</article>
+</div>
+</section>
+<section class="ritual" id="rituale">
+<div class="ritual-image reveal">
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85" alt="Piscina wellness">
+</div>
+<div class="ritual-content reveal">
+<div class="eyebrow">UN RITUALE COMPLETO</div>
+<h2>Lascia fuori<br>il <em>mondo.</em></h2>
+<p>Non è soltanto un trattamento. È un'esperienza costruita intorno a te, in cui ogni dettaglio contribuisce a creare una sensazione di autentica tranquillità.</p>
+<div class="ritual-points">
+<div class="ritual-point"><span>01</span> Accoglienza e tisana di benvenuto</div>
+<div class="ritual-point"><span>02</span> Percorso sensoriale personalizzato</div>
+<div class="ritual-point"><span>03</span> Momento di relax e recupero</div>
+</div>
+<a href="#prenota" class="btn">CREA IL TUO PERCORSO ↗</a>
+</div>
+</section>
+<section class="section booking" id="prenota">
+<div class="booking-layout">
+<div class="booking-info reveal">
+<div class="eyebrow">IL TUO MOMENTO</div>
+<h2>Costruiamo il tuo <em>percorso.</em></h2>
+<p>Raccontaci di cosa hai bisogno. Ti guideremo nella scelta del rituale più adatto al tuo momento, con un'esperienza pensata per te.</p>
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Area relax della spa">
+</div>
+<div class="booking-panel reveal">
+<div class="step-label"><span id="stepName">01 — IL TUO OBIETTIVO</span><span id="stepCount">01 / 03</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<form id="bookingForm">
+<div class="step active" data-step="1">
+<h3>Di cosa hai bisogno?</h3>
+<p>Seleziona ciò che desideri ritrovare attraverso il tuo percorso.</p>
+<div class="option-grid">
+<button type="button" class="option" data-goal="Relax" data-description="Ritrovare calma e serenità">
+<svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10Z"/><path d="M12 17V7m-3 5 3-3 3 3"/></svg>
+<strong>Relax</strong><small>Calma, equilibrio e serenità.</small>
+</button>
+<button type="button" class="option" data-goal="Recupero muscolare" data-description="Distendere tensioni e muscoli">
+<svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 3v5l-3 4v5a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-5l-3-4V3"/><path d="M7 8h10M9 13h6m-5 3h4"/></svg>
+<strong>Recupero</strong><small>Distensione e recupero muscolare.</small>
+</button>
+<button type="button" class="option" data-goal="Purificante" data-description="Prendersi cura della pelle">
+<svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13Z"/><path d="M9 16c.5 2 2 3 4 3"/></svg>
+<strong>Purificante</strong><small>Vitalità e cura della pelle.</small>
+</button>
+</div>
+<div class="step-actions"><span></span><button type="button" class="btn" id="next1" disabled>CONTINUA →</button></div>
+</div>
+<div class="step" data-step="2">
+<h3>Quanto tempo vuoi dedicarti?</h3>
+<p>Scegli la durata ideale per vivere il tuo rituale senza fretta.</p>
+<div class="duration-list">
+<button type="button" class="duration-option" data-duration="45 minuti" data-price="65">
+<strong>45 minuti<br><span>Una pausa rigenerante</span></strong><b>€ 65</b>
+</button>
+<button type="button" class="duration-option" data-duration="60 minuti" data-price="85">
+<strong>60 minuti<br><span>Il giusto equilibrio</span></strong><b>€ 85</b>
+</button>
+<button type="button" class="duration-option" data-duration="90 minuti" data-price="115">
+<strong>90 minuti<br><span>Un'esperienza completa</span></strong><b>€ 115</b>
+</button>
+</div>
+<div class="step-actions"><button type="button" class="back-btn" data-back="1">← INDIETRO</button><button type="button" class="btn" id="next2" disabled>CONTINUA →</button></div>
+</div>
+<div class="step" data-step="3">
+<h3>Un ultimo dettaglio.</h3>
+<p>Inserisci i tuoi riferimenti per preparare la richiesta del tuo percorso.</p>
+<div class="form-row">
+<div class="field"><label for="firstName">Nome</label><input id="firstName" type="text" placeholder="Il tuo nome" required></div>
+<div class="field"><label for="lastName">Cognome</label><input id="lastName" type="text" placeholder="Il tuo cognome" required></div>
+</div>
+<div class="field"><label for="email">Indirizzo email</label><input id="email" type="email" placeholder="nome@email.com" required></div>
+<div class="field"><label for="date">Data preferita</label><input id="date" type="date" required></div>
+<div class="field"><label for="notes">Note aggiuntive (facoltativo)</label><input id="notes" type="text" placeholder="Preferenze o richieste particolari"></div>
+<div class="summary">
+<div class="summary-row"><span>Obiettivo</span><strong id="summaryGoal">—</strong></div>
+<div class="summary-row"><span>Durata</span><strong id="summaryDuration">—</strong></div>
+<div class="summary-row"><span>Investimento</span><strong id="summaryPrice">—</strong></div>
+</div>
+<div class="step-actions"><button type="button" class="back-btn" data-back="2">← INDIETRO</button><button type="submit" class="btn">INVIA RICHIESTA ↗</button></div>
+</div>
+</form>
+<div class="success" id="success">
+<div class="success-icon">✓</div>
+<h3>Un momento per te.</h3>
+<p>La tua richiesta è stata preparata correttamente.<br>Questa è una dimostrazione: nessuna prenotazione è stata realmente inviata.</p>
+<button class="btn" id="resetForm" style="margin-top:25px">NUOVO PERCORSO ↗</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="spazio">
+<div class="section-header reveal">
+<div><div class="eyebrow">IL NOSTRO MONDO</div><h2 class="section-title">Ogni spazio<br>ha la sua <em>magia.</em></h2></div>
+<p class="section-subtitle">Materiali naturali, luci delicate e atmosfere studiate per accompagnarti lontano dalla quotidianità.</p>
+</div>
+<div class="gallery reveal">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85" alt="Piscina spa"><span class="gallery-caption">Acqua & Silenzio</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85" alt="Sala massaggi"><span class="gallery-caption">Rituali</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85" alt="Trattamenti"><span class="gallery-caption">Trattamenti</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85" alt="Area benessere"><span class="gallery-caption">Benessere</span></div>
+</div>
+</section>
+<section class="testimonial">
+<div class="quote-mark">“</div>
+<blockquote>Ci sono luoghi in cui il tempo sembra rallentare. ÉLORA è uno di questi.</blockquote>
+<small>UN'ESPERIENZA DI BENESSERE · ÉLORA SPA</small>
+</section>
+<footer class="footer">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo">ÉLORA<span>SPA & WELLNESS</span></a>
+<p>Un luogo dedicato alla bellezza dell'equilibrio, alla cura del corpo e alla serenità della mente.</p>
+</div>
+<div class="footer-col"><h4>ESPLORA</h4><a href="#filosofia">La filosofia</a><a href="#trattamenti">Trattamenti</a><a href="#rituale">Esperienze</a><a href="#spazio">Gli spazi</a></div>
+<div class="footer-col"><h4>INFORMAZIONI</h4><a href="#prenota">Prenotazioni</a><a href="#prenota">Percorsi</a><a href="#prenota">Contatti</a></div>
+<div class="footer-col"><h4>ORARI</h4><p>Lunedì — Venerdì<br>09:00 — 20:00</p><p>Sabato — Domenica<br>10:00 — 19:00</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 ÉLORA SPA — PROGETTO DIMOSTRATIVO</span><span>MADE FOR WELLNESS ♡</span></div>
+</footer>
+<div class="dv-popup-overlay" id="dvPopup">
+<div class="dv-popup">
+<div class="dv-popup-bar"></div>
+<button class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi">×</button>
+<div class="dv-popup-content">
+<div class="dv-popup-badge">Informazione tecnica</div>
+<h2 class="dv-popup-title">Avviso</h2>
+<p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+<div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+</div>
+</div>
+</div>
+<script>
+(()=>{
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const root=document.documentElement;
+const themeToggle=$("#themeToggle");
+const themeIcon=$("#themeIcon");
+const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+const moon='<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/>';
+let savedTheme=localStorage.getItem("elora-theme")||"light";
+root.dataset.theme=savedTheme;
+function updateTheme(){
+themeIcon.innerHTML=root.dataset.theme==="dark"?sun:moon;
+}
+updateTheme();
+themeToggle.addEventListener("click",()=>{
+root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+localStorage.setItem("elora-theme",root.dataset.theme);
+updateTheme();
+});
+$("#menuBtn").addEventListener("click",()=>{
+$("#navLinks").classList.toggle("open");
+});
+$$(".nav-links a").forEach(a=>a.addEventListener("click",()=>{
+$("#navLinks").classList.remove("open");
+}));
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+$$(".reveal").forEach(el=>observer.observe(el));
+let goal="",duration="",price=0,currentStep=1;
+const steps=$$(".step");
+const progress=$("#progressBar");
+const stepName=$("#stepName");
+const stepCount=$("#stepCount");
+function showStep(n){
+currentStep=n;
+steps.forEach(s=>s.classList.toggle("active",Number(s.dataset.step)===n));
+progress.style.width=(n*100/3)+"%";
+stepCount.textContent="0"+n+" / 03";
+stepName.textContent=["","01 — IL TUO OBIETTIVO","02 — LA DURATA","03 — I TUOI DATI"][n];
+if(n===3){
+$("#summaryGoal").textContent=goal;
+$("#summaryDuration").textContent=duration;
+$("#summaryPrice").textContent="€ "+price;
+}
+}
+$$(".option").forEach(btn=>{
+btn.addEventListener("click",()=>{
+$$(".option").forEach(b=>b.classList.remove("selected"));
+btn.classList.add("selected");
+goal=btn.dataset.goal;
+$("#next1").disabled=false;
+});
+});
+$("#next1").addEventListener("click",()=>showStep(2));
+$$(".duration-option").forEach(btn=>{
+btn.addEventListener("click",()=>{
+$$(".duration-option").forEach(b=>b.classList.remove("selected"));
+btn.classList.add("selected");
+duration=btn.dataset.duration;
+price=Number(btn.dataset.price);
+$("#next2").disabled=false;
+});
+});
+$("#next2").addEventListener("click",()=>showStep(3));
+$$("[data-back]").forEach(btn=>{
+btn.addEventListener("click",()=>showStep(Number(btn.dataset.back)));
+});
+const dateInput=$("#date");
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+dateInput.min=localDate;
+$("#bookingForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(!$("#bookingForm").reportValidity())return;
+$("#bookingForm").style.display="none";
+$("#success").style.display="block";
+});
+$("#resetForm").addEventListener("click",()=>{
+$("#bookingForm").reset();
+$("#bookingForm").style.display="block";
+$("#success").style.display="none";
+$$(".option,.duration-option").forEach(b=>b.classList.remove("selected"));
+goal="";
+duration="";
+price=0;
+$("#next1").disabled=true;
+$("#next2").disabled=true;
+showStep(1);
+});
+const popup=$("#dvPopup");
+const closePopup=()=>{
+popup.classList.remove("active");
+document.body.style.overflow="";
+};
+$("#dvPopupClose").addEventListener("click",closePopup);
+popup.addEventListener("click",e=>{
+if(e.target===popup)closePopup();
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closePopup();
+});
+setTimeout(()=>{
+popup.classList.add("active");
+document.body.style.overflow="hidden";
+},1800);
+})();
+</script>
+</body>
+</html>

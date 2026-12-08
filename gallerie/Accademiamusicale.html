@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accademia Musicale — Armonia &amp; Pratica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f6f1e7;
+--bg-elev:#fffdf9;
+--bg-soft:#ede4d3;
+--ink:#1b1613;
+--ink-muted:#5c5148;
+--accent:#9e3b24;
+--accent-2:#b8832a;
+--accent-soft:rgba(158,59,36,.11);
+--border:rgba(27,22,19,.14);
+--shadow:0 16px 40px rgba(27,22,19,.08);
+--glass:rgba(246,241,231,.82);
+--popup-bg:#fffdf9;
+--popup-overlay:rgba(20,16,13,.68);
+--radius:18px;
+--font-display:'Cormorant Garamond',Georgia,serif;
+--font-sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+--scroll-p:0
+}
+[data-theme="dark"]{
+--bg:#13100e;
+--bg-elev:#1c1714;
+--bg-soft:#251f1b;
+--ink:#f3ece1;
+--ink-muted:#b5a899;
+--accent:#e06a49;
+--accent-2:#dca343;
+--accent-soft:rgba(224,106,73,.16);
+--border:rgba(243,236,225,.14);
+--shadow:0 20px 48px rgba(0,0,0,.45);
+--glass:rgba(19,16,14,.8);
+--popup-bg:#1c1714;
+--popup-overlay:rgba(7,6,5,.78)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--ink);
+font-family:var(--font-sans);
+line-height:1.6;
+overflow-x:hidden;
+transition:background .35s ease,color .35s ease
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
+background-image:radial-gradient(var(--border) 1px,transparent 1px);
+background-size:26px 26px;
+opacity:.55;
+transform:translateY(calc(var(--scroll-p) * -36px))
+}
+.progress-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:transparent}
+.progress-fill{height:100%;width:calc(var(--scroll-p) * 100%);background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side-rail{
+position:sticky;
+top:0;
+height:100vh;
+padding:28px 20px;
+border-right:1px solid var(--border);
+background:var(--glass);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+gap:20px;
+z-index:40
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{
+width:42px;height:42px;border-radius:12px;
+background:linear-gradient(135deg,var(--accent),var(--accent-2));
+color:#fff;display:grid;place-items:center;
+box-shadow:0 8px 20px var(--accent-soft);
+flex-shrink:0
+}
+.brand-title{font-family:var(--font-display);font-size:1.35rem;font-weight:700;line-height:1.05;letter-spacing:.01em}
+.brand-sub{font-size:.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.12em}
+.rail-nav{display:flex;flex-direction:column;gap:6px}
+.rail-link{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px 14px;
+border-radius:12px;
+text-decoration:none;
+color:var(--ink-muted);
+font-size:.9rem;
+font-weight:500;
+transition:all .22s ease
+}
+.rail-link:hover,.rail-link.active{color:var(--ink);background:var(--accent-soft)}
+.rail-link.active::before{
+content:"";
+position:absolute;
+left:0;
+top:22%;
+bottom:22%;
+width:3px;
+border-radius:4px;
+background:var(--accent)
+}
+.rail-num{font-family:var(--font-display);font-style:italic;font-size:.95rem;color:var(--accent)}
+.rail-foot{display:flex;flex-direction:column;gap:12px}
+.theme-btn{
+display:flex;align-items:center;justify-content:center;gap:8px;
+width:100%;padding:10px 14px;border-radius:12px;
+border:1px solid var(--border);background:var(--bg-elev);
+color:var(--ink);font-family:inherit;font-size:.86rem;font-weight:600;
+cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .25s ease
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.mobile-top{
+display:none;
+position:sticky;top:0;z-index:50;
+padding:12px 18px;
+background:var(--glass);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border-bottom:1px solid var(--border);
+align-items:center;justify-content:space-between;gap:12px
+}
+.mobile-actions{display:flex;align-items:center;gap:8px}
+.icon-pill{
+width:38px;height:38px;border-radius:10px;
+border:1px solid var(--border);background:var(--bg-elev);
+color:var(--ink);display:grid;place-items:center;cursor:pointer
+}
+.icon-pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.main{padding:36px clamp(20px,4vw,56px) 84px;max-width:1240px;width:100%;margin:0 auto}
+.hero{
+display:grid;grid-template-columns:1.25fr .85fr;gap:28px;align-items:center;
+padding:34px;border-radius:26px;
+background:linear-gradient(135deg,var(--bg-elev) 0%,var(--bg-soft) 100%);
+border:1px solid var(--border);box-shadow:var(--shadow);
+position:relative;overflow:hidden
+}
+.hero::after{
+content:"";position:absolute;right:-70px;bottom:-70px;width:240px;height:240px;
+border-radius:50%;background:radial-gradient(circle,var(--accent-soft) 0%,transparent 70%);
+transform:translateY(calc(var(--scroll-p) * -45px));pointer-events:none
+}
+.eyebrow{
+display:inline-flex;align-items:center;gap:8px;
+padding:6px 12px;border-radius:99px;
+background:var(--accent-soft);color:var(--accent);
+font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+margin-bottom:14px
+}
+h1{font-family:var(--font-display);font-size:clamp(2.4rem,4.6vw,4rem);font-weight:700;line-height:1.03;margin-bottom:14px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--ink-muted);font-size:1rem;max-width:54ch;margin-bottom:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-primary{
+display:inline-flex;align-items:center;gap:8px;
+padding:12px 22px;border-radius:12px;border:none;
+background:var(--accent);color:#fff;font-family:inherit;font-size:.92rem;font-weight:600;
+text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--accent-soft)}
+.btn-ghost{
+display:inline-flex;align-items:center;gap:8px;
+padding:12px 20px;border-radius:12px;
+border:1px solid var(--border);background:var(--bg-elev);color:var(--ink);
+font-family:inherit;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;
+transition:border-color .2s ease,transform .2s ease
+}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hero-stage{
+background:var(--bg-elev);border:1px solid var(--border);border-radius:20px;
+padding:18px;display:flex;flex-direction:column;gap:14px;
+transform:translateY(calc(var(--scroll-p) * -18px))
+}
+.hero-art{
+width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+background:linear-gradient(145deg,var(--accent-soft),transparent);
+border:1px solid var(--border);display:grid;place-items:center
+}
+.hero-art svg{width:92%;height:92%}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{padding:10px;border-radius:12px;background:var(--bg-soft);text-align:center}
+.metric strong{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent);line-height:1.1}
+.metric span{font-size:.72rem;color:var(--ink-muted)}
+section{margin-top:68px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(1.85rem,3vw,2.65rem);line-height:1.1}
+.sec-head p{color:var(--ink-muted);max-width:48ch;font-size:.94rem}
+.filter-bar{
+display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+padding:16px 18px;border-radius:16px;
+background:var(--bg-elev);border:1px solid var(--border);margin-bottom:24px
+}
+.filter-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filter-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-muted);margin-right:4px}
+.chip{
+padding:7px 14px;border-radius:99px;border:1px solid var(--border);
+background:transparent;color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:500;
+cursor:pointer;transition:all .2s ease
+}
+.chip:hover{border-color:var(--accent)}
+.chip.is-active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.courses-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.course-card{
+display:flex;flex-direction:column;justify-content:space-between;
+background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+padding:20px;box-shadow:var(--shadow);
+transition:transform .26s ease,border-color .26s ease,box-shadow .26s ease
+}
+.course-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.course-card.is-hidden{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.inst-badge{
+display:inline-flex;align-items:center;gap:8px;
+font-size:.78rem;font-weight:700;color:var(--accent);
+background:var(--accent-soft);padding:5px 11px;border-radius:99px
+}
+.inst-badge svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.freq-tag{font-size:.76rem;color:var(--ink-muted);font-weight:600}
+.course-card h3{font-family:var(--font-display);font-size:1.55rem;line-height:1.15;margin-bottom:8px}
+.course-card p{color:var(--ink-muted);font-size:.89rem;margin-bottom:16px}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:.73rem;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--bg-soft);color:var(--ink);border:1px solid var(--border)}
+.tag.lvl{color:var(--accent-2)}
+.card-foot{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding-top:14px;border-top:1px solid var(--border)
+}
+.card-meta{font-size:.8rem;color:var(--ink-muted)}
+.card-meta strong{color:var(--ink);font-size:.95rem}
+.select-course-btn{
+padding:8px 13px;border-radius:10px;border:1px solid var(--accent);
+background:transparent;color:var(--accent);font-family:inherit;font-size:.82rem;font-weight:600;
+cursor:pointer;transition:all .2s ease
+}
+.select-course-btn:hover,.select-course-btn.picked{background:var(--accent);color:#fff}
+.empty-state{
+display:none;grid-column:1/-1;text-align:center;padding:40px 20px;
+border:1px dashed var(--border);border-radius:var(--radius);color:var(--ink-muted)
+}
+.empty-state.show{display:block}
+.split-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.panel{background:var(--bg-elev);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.panel-title{font-family:var(--font-display);font-size:1.65rem;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.teachers-list{display:grid;gap:14px}
+.teacher-item{
+display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;
+padding:14px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border)
+}
+.avatar{
+width:54px;height:54px;border-radius:14px;
+background:linear-gradient(135deg,var(--accent),var(--accent-2));
+color:#fff;font-family:var(--font-display);font-size:1.3rem;font-weight:700;
+display:grid;place-items:center
+}
+.teacher-item h4{font-size:1rem;font-weight:700}
+.teacher-role{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:3px}
+.teacher-bio{font-size:.84rem;color:var(--ink-muted)}
+.recital-list{display:flex;flex-direction:column;gap:12px}
+.recital-row{
+display:flex;align-items:center;justify-content:space-between;gap:14px;
+padding:14px 16px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border)
+}
+.recital-date{
+min-width:62px;text-align:center;padding:8px 6px;border-radius:10px;
+background:var(--bg-elev);border:1px solid var(--border)
+}
+.recital-date strong{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1;color:var(--accent)}
+.recital-date span{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted)}
+.recital-info h4{font-size:.96rem;font-weight:700}
+.recital-info p{font-size:.82rem;color:var(--ink-muted)}
+.hall-pill{font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.trial-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:.82rem;font-weight:600;color:var(--ink)}
+input,select,textarea{
+width:100%;padding:11px 14px;border-radius:12px;
+border:1px solid var(--border);background:var(--bg-soft);color:var(--ink);
+font-family:inherit;font-size:.9rem;transition:border-color .2s ease,box-shadow .2s ease
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.days-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day-btn{
+padding:10px 8px;border-radius:11px;border:1px solid var(--border);
+background:var(--bg-soft);color:var(--ink);font-family:inherit;font-size:.83rem;font-weight:600;
+cursor:pointer;transition:all .2s ease;text-align:center
+}
+.day-btn:hover{border-color:var(--accent)}
+.day-btn.is-selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.form-feedback{
+display:none;padding:16px 18px;border-radius:14px;
+background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);font-size:.9rem
+}
+.form-feedback.show{display:block}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+@keyframes floatWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float-note{animation:floatWave 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.reveal{opacity:1;transform:none;transition:none}
+.float-note{animation:none}
+body::before,.hero::after,.hero-stage{transform:none}
+}
+@media(max-width:980px){
+.shell{grid-template-columns:1fr}
+.side-rail{display:none}
+.mobile-top{display:flex}
+.hero{grid-template-columns:1fr;padding:24px}
+.courses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.courses-grid{grid-template-columns:1fr}
+.trial-form{grid-template-columns:1fr}
+.days-grid{grid-template-columns:repeat(3,1fr)}
+.hero-metrics{grid-template-columns:1fr}
+}
+.dv-popup-overlay{position:fixed;inset:0;background:var(--popup-overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;visibility:hidden;transition:.4s ease;padding:24px}
+.dv-popup-overlay.active{opacity:1;visibility:visible}
+.dv-popup{width:100%;max-width:540px;background:var(--popup-bg);border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:var(--shadow);transform:translateY(36px) scale(.94);transition:.42s cubic-bezier(.16,1,.3,1)}
+.dv-popup-overlay.active .dv-popup{transform:translateY(0) scale(1)}
+.dv-popup-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.dv-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--bg-soft);color:var(--ink);font-size:21px;line-height:1;cursor:pointer;transition:.3s ease;font-family:var(--font-sans);display:grid;place-items:center}
+.dv-popup-close:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(90deg)}
+.dv-popup-content{padding:48px 36px 34px;text-align:center}
+.dv-popup-badge{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;font-family:var(--font-sans)}
+.dv-popup-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.85rem);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:14px}
+.dv-popup-text{font-size:.98rem;line-height:1.7;color:var(--ink-muted);margin-bottom:16px;font-family:var(--font-sans)}
+.dv-popup-note{font-size:.82rem;line-height:1.6;color:var(--ink-muted);opacity:.82;font-family:var(--font-sans)}
+@media(max-width:600px){.dv-popup-content{padding:44px 22px 28px}}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+<header class="mobile-top">
+<a href="#top" class="brand">
+<span class="brand-mark" aria-hidden="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</span>
+<div>
+<div class="brand-title">Accademia Vespero</div>
+<div class="brand-sub">Musica &amp; Arti</div>
+</div>
+</a>
+<div class="mobile-actions">
+<button type="button" class="icon-pill theme-toggle-btn" aria-label="Cambia tema">
+<svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<svg class="icon-sun" style="display:none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+</button>
+<a href="#prova" class="btn-primary" style="padding:8px 13px;font-size:.82rem">Prova</a>
+</div>
+</header>
+<div class="shell" id="top">
+<aside class="side-rail">
+<div>
+<a href="#top" class="brand">
+<span class="brand-mark" aria-hidden="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</span>
+<div>
+<div class="brand-title">Accademia Vespero</div>
+<div class="brand-sub">Scuola di Musica</div>
+</div>
+</a>
+<nav class="rail-nav" aria-label="Sezioni accademia">
+<a href="#corsi" class="rail-link active"><span>Strumenti &amp; Corsi</span><span class="rail-num">01</span></a>
+<a href="#docenti-saggi" class="rail-link"><span>Docenti &amp; Saggi</span><span class="rail-num">02</span></a>
+<a href="#prova" class="rail-link"><span>Lezione di Prova</span><span class="rail-num">03</span></a>
+</nav>
+</div>
+<div class="rail-foot">
+<button type="button" class="theme-btn theme-toggle-btn">
+<svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<svg class="icon-sun" style="display:none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+<span class="theme-label">Modalità Scura</span>
+</button>
+</div>
+</aside>
+<main class="main">
+<section class="hero reveal" style="margin-top:0">
+<div>
+<div class="eyebrow">Anno Accademico 2026/27 · Aule Acustiche</div>
+<h1>Dove il suono prende <em>forma e respiro</em></h1>
+<p>Percorsi individuali e laboratori d'insieme pensati per chi muove i primi passi e per chi perfeziona tecnica, repertorio e presenza scenica in aule trattate acusticamente.</p>
+<div class="hero-cta">
+<a href="#corsi" class="btn-primary">Esplora i corsi</a>
+<a href="#prova" class="btn-ghost">Prenota una prova gratuita</a>
+</div>
+</div>
+<div class="hero-stage">
+<div class="hero-art">
+<svg viewBox="0 0 360 220" role="img" aria-label="Illustrazione stilizzata di pentagramma, onde sonore e chiavi musicali">
+<rect x="18" y="18" width="324" height="184" rx="14" fill="none" stroke="currentColor" stroke-opacity=".16"/>
+<line x1="36" y1="68" x2="324" y2="68" stroke="currentColor" stroke-opacity=".24" stroke-width="1.2"/>
+<line x1="36" y1="84" x2="324" y2="84" stroke="currentColor" stroke-opacity=".24" stroke-width="1.2"/>
+<line x1="36" y1="100" x2="324" y2="100" stroke="currentColor" stroke-opacity=".24" stroke-width="1.2"/>
+<line x1="36" y1="116" x2="324" y2="116" stroke="currentColor" stroke-opacity=".24" stroke-width="1.2"/>
+<line x1="36" y1="132" x2="324" y2="132" stroke="currentColor" stroke-opacity=".24" stroke-width="1.2"/>
+<g class="float-note">
+<path d="M92 146V58l34-8v76" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="81" cy="147" rx="12" ry="9" transform="rotate(-16 81 147)" fill="var(--accent)"/>
+<ellipse cx="115" cy="127" rx="12" ry="9" transform="rotate(-16 115 127)" fill="var(--accent)"/>
+</g>
+<path d="M168 100 Q192 52 216 100 T264 100 T312 100" fill="none" stroke="var(--accent-2)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="216" cy="100" r="5" fill="var(--accent)"/>
+<circle cx="264" cy="100" r="5" fill="var(--accent-2)"/>
+<text x="40" y="182" fill="currentColor" fill-opacity=".65" font-size="11" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="2">SALA VESPASIANO · 440 HZ</text>
+</svg>
+</div>
+<div class="hero-metrics">
+<div class="metric"><strong>14</strong><span>Aule insonorizzate</span></div>
+<div class="metric"><strong>18</strong><span>Docenti attivi</span></div>
+<div class="metric"><strong>6+</strong><span>Saggi l'anno</span></div>
+</div>
+</div>
+</section>
+<section id="corsi" class="reveal">
+<div class="sec-head">
+<div>
+<h2>Strumenti e Corsi</h2>
+<p>Filtra per strumento o fascia d'età per individuare il percorso più adatto al tuo ritmo di studio.</p>
+</div>
+</div>
+<div class="filter-bar" role="region" aria-label="Filtri corsi">
+<div class="filter-group" id="instrumentFilters">
+<span class="filter-label">Strumento</span>
+<button type="button" class="chip is-active" data-filter-inst="tutti">Tutti</button>
+<button type="button" class="chip" data-filter-inst="pianoforte">Pianoforte</button>
+<button type="button" class="chip" data-filter-inst="chitarra">Chitarra</button>
+<button type="button" class="chip" data-filter-inst="violino">Violino</button>
+<button type="button" class="chip" data-filter-inst="canto">Canto</button>
+<button type="button" class="chip" data-filter-inst="batteria">Batteria</button>
+</div>
+<div class="filter-group" id="ageFilters">
+<span class="filter-label">Età</span>
+<button type="button" class="chip is-active" data-filter-age="tutte">Tutte le fasce</button>
+<button type="button" class="chip" data-filter-age="bambini">Bambini (6–10)</button>
+<button type="button" class="chip" data-filter-age="ragazzi">Ragazzi (11–17)</button>
+<button type="button" class="chip" data-filter-age="adulti">Adulti (18+)</button>
+</div>
+</div>
+<div class="courses-grid" id="coursesGrid">
+<article class="course-card" data-inst="pianoforte" data-age="bambini ragazzi adulti" data-course-name="Pianoforte Classico &amp; Moderno">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v8M12 4v8M16 4v8"/></svg>
+Pianoforte
+</span>
+<span class="freq-tag">1 lezione / sett.</span>
+</div>
+<h3>Pianoforte Classico &amp; Moderno</h3>
+<p>Impostazione posturale, lettura a prima vista, armonia e brani dal repertorio cameristico fino all'arrangiamento contemporaneo.</p>
+<div class="tags-row">
+<span class="tag">Bambini</span>
+<span class="tag">Ragazzi</span>
+<span class="tag">Adulti</span>
+<span class="tag lvl">Base – Avanzato</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>45 min</strong> · Indiv. o coppia</div>
+<button type="button" class="select-course-btn" data-pick="Pianoforte Classico &amp; Moderno">Scegli corso</button>
+</div>
+</article>
+<article class="course-card" data-inst="chitarra" data-age="ragazzi adulti" data-course-name="Chitarra Acustica, Classica &amp; Fingerpicking">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M15.5 11.5 20 7M18 5l2 2"/></svg>
+Chitarra
+</span>
+<span class="freq-tag">1 lezione / sett.</span>
+</div>
+<h3>Chitarra Acustica, Classica &amp; Fingerpicking</h3>
+<p>Dinamica della mano destra, scale modali, accompagnamento ritmico e composizione su chitarra classica o folk-acustica.</p>
+<div class="tags-row">
+<span class="tag">Ragazzi</span>
+<span class="tag">Adulti</span>
+<span class="tag lvl">Principiante – Intermedio</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>45 min</strong> · Indiv. + ensemble</div>
+<button type="button" class="select-course-btn" data-pick="Chitarra Acustica, Classica &amp; Fingerpicking">Scegli corso</button>
+</div>
+</article>
+<article class="course-card" data-inst="violino" data-age="bambini ragazzi" data-course-name="Violino &amp; Pratica d'Arco">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><path d="M4 20 19 5"/><circle cx="7" cy="17" r="3"/><path d="M16 4l4 4"/></svg>
+Violino
+</span>
+<span class="freq-tag">2 incontri / sett.</span>
+</div>
+<h3>Violino &amp; Pratica d'Arco</h3>
+<p>Controllo dell'arcata, intonazione naturale e avviamento all'orchestra giovanile con strumenti a noleggio graduati.</p>
+<div class="tags-row">
+<span class="tag">Bambini</span>
+<span class="tag">Ragazzi</span>
+<span class="tag lvl">Avviamento – Intermedio</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>40 min</strong> · Metodo graduale</div>
+<button type="button" class="select-course-btn" data-pick="Violino &amp; Pratica d'Arco">Scegli corso</button>
+</div>
+</article>
+<article class="course-card" data-inst="canto" data-age="ragazzi adulti" data-course-name="Canto Lirico, Moderno &amp; Respirazione">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+Canto
+</span>
+<span class="freq-tag">1 lezione / sett.</span>
+</div>
+<h3>Canto Lirico, Moderno &amp; Respirazione</h3>
+<p>Sostegno diaframmatico, estensione vocale, dizione, interpretazione e lavoro con base o pianoforte accompagnatore.</p>
+<div class="tags-row">
+<span class="tag">Ragazzi</span>
+<span class="tag">Adulti</span>
+<span class="tag lvl">Tutti i livelli</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>50 min</strong> · Sessione singola</div>
+<button type="button" class="select-course-btn" data-pick="Canto Lirico, Moderno &amp; Respirazione">Scegli corso</button>
+</div>
+</article>
+<article class="course-card" data-inst="batteria" data-age="bambini ragazzi adulti" data-course-name="Batteria, Groove &amp; Lettura Ritmica">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8" ry="4"/><path d="M4 14v5c0 2.2 3.6 4 8 4s8-1.8 8-4v-5M6 6l6 4 6-4"/></svg>
+Batteria
+</span>
+<span class="freq-tag">1 lezione / sett.</span>
+</div>
+<h3>Batteria, Groove &amp; Lettura Ritmica</h3>
+<p>Indipendenza degli arti, rudimenti, time-keeping con metronomo e interplay su stili pop, funk, latin e jazz.</p>
+<div class="tags-row">
+<span class="tag">Bambini</span>
+<span class="tag">Ragazzi</span>
+<span class="tag">Adulti</span>
+<span class="tag lvl">Base – Avanzato</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>45 min</strong> · Box acustico</div>
+<button type="button" class="select-course-btn" data-pick="Batteria, Groove &amp; Lettura Ritmica">Scegli corso</button>
+</div>
+</article>
+<article class="course-card" data-inst="pianoforte" data-age="bambini" data-course-name="Gioco Musicale &amp; Prime Note">
+<div>
+<div class="card-top">
+<span class="inst-badge">
+<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+Propedeutica
+</span>
+<span class="freq-tag">1 incontro / sett.</span>
+</div>
+<h3>Gioco Musicale &amp; Prime Note</h3>
+<p>Percorso ludico-sensoriale su ritmo, altezza, ascolto attivo e tastiera didattica per avvicinare i più piccoli alla musica.</p>
+<div class="tags-row">
+<span class="tag">Bambini</span>
+<span class="tag lvl">Prima infanzia / Base</span>
+</div>
+</div>
+<div class="card-foot">
+<div class="card-meta"><strong>40 min</strong> · Piccoli gruppi</div>
+<button type="button" class="select-course-btn" data-pick="Gioco Musicale &amp; Prime Note">Scegli corso</button>
+</div>
+</article>
+<div class="empty-state" id="emptyCourses">
+Nessun corso corrisponde alla combinazione selezionata. Prova a reimpostare uno dei filtri.
+</div>
+</div>
+</section>
+<section id="docenti-saggi" class="reveal">
+<div class="sec-head">
+<div>
+<h2>Docenti e Saggi</h2>
+<p>Insegnanti concertisti e rassegne aperte al pubblico per mettere alla prova studio, ascolto e palco.</p>
+</div>
+</div>
+<div class="split-grid">
+<div class="panel">
+<div class="panel-title"><span>Corpo Docente</span><span style="font-size:.82rem;font-family:var(--font-sans);color:var(--ink-muted)">Selezione docenti</span></div>
+<div class="teachers-list">
+<div class="teacher-item">
+<div class="avatar">ML</div>
+<div>
+<h4>Marta Lombardi</h4>
+<div class="teacher-role">Pianoforte &amp; Musica da Camera</div>
+<div class="teacher-bio">Diplomatica in pianoforte e perfezionamento cameristico; segue allievi dai 7 anni ai percorsi pre-accademici.</div>
+</div>
+</div>
+<div class="teacher-item">
+<div class="avatar">GC</div>
+<div>
+<h4>Gabriele Conti</h4>
+<div class="teacher-role">Chitarra Acustica, Classica &amp; Armonia</div>
+<div class="teacher-bio">Didatta e arrangiatore con focus su tecnica digitale, improvvisazione e composizione per ensemble.</div>
+</div>
+</div>
+<div class="teacher-item">
+<div class="avatar">SR</div>
+<div>
+<h4>Sofia Rinaldi</h4>
+<div class="teacher-role">Violino &amp; Orchestra Giovanile</div>
+<div class="teacher-bio">Spalla di formazioni da camera e docente di propedeutica d'arco con metodo attento alla postura.</div>
+</div>
+</div>
+<div class="teacher-item">
+<div class="avatar">DB</div>
+<div>
+<h4>Davide Bellini</h4>
+<div class="teacher-role">Batteria, Ritmica &amp; Canto Vocale</div>
+<div class="teacher-bio">Polistrumentista e vocal coach, coordina i laboratori d'insieme e la preparazione ai saggi tematici.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-title"><span>Calendario Saggi</span><span style="font-size:.82rem;font-family:var(--font-sans);color:var(--accent)">Ingresso libero</span></div>
+<div class="recital-list">
+<div class="recital-row">
+<div class="recital-date"><strong>19</strong><span>Gen</span></div>
+<div class="recital-info">
+<h4>Rassegna d'Inverno — Tastiere &amp; Archi</h4>
+<p>Ore 18:30 · Brani solistici e duetti allievi-docenti</p>
+</div>
+<span class="hall-pill">Sala Grande</span>
+</div>
+<div class="recital-row">
+<div class="recital-date"><strong>14</strong><span>Mar</span></div>
+<div class="recital-info">
+<h4>Voci &amp; Chitarre in Acustica</h4>
+<p>Ore 17:30 · Repertorio leggero, cantautorato e fingerstyle</p>
+</div>
+<span class="hall-pill">Auditorium</span>
+</div>
+<div class="recital-row">
+<div class="recital-date"><strong>23</strong><span>Mag</span></div>
+<div class="recital-info">
+<h4>Saggio di Fine Anno &amp; Ensemble Ritmico</h4>
+<p>Ore 19:00 · Tutti i corsi, batteria d'insieme e coro</p>
+</div>
+<span class="hall-pill">Teatro Civico</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="prova" class="reveal">
+<div class="sec-head">
+<div>
+<h2>Lezione di Prova</h2>
+<p>Prenota un incontro conoscitivo individuale con il docente del corso scelto: portiamo noi lo strumento in aula.</p>
+</div>
+</div>
+<div class="panel">
+<form class="trial-form" id="trialForm" novalidate>
+<div class="field">
+<label for="studentName">Nome e cognome dell'allievo</label>
+<input type="text" id="studentName" name="studentName" placeholder="Es. Lorenzo Ferretti" required>
+</div>
+<div class="field">
+<label for="studentEmail">Email di riferimento</label>
+<input type="email" id="studentEmail" name="studentEmail" placeholder="nome@esempio.it" required>
+</div>
+<div class="field">
+<label for="courseSelect">Corso o strumento</label>
+<select id="courseSelect" name="courseSelect">
+<option value="Pianoforte Classico &amp; Moderno">Pianoforte Classico &amp; Moderno</option>
+<option value="Chitarra Acustica, Classica &amp; Fingerpicking">Chitarra Acustica, Classica &amp; Fingerpicking</option>
+<option value="Violino &amp; Pratica d'Arco">Violino &amp; Pratica d'Arco</option>
+<option value="Canto Lirico, Moderno &amp; Respirazione">Canto Lirico, Moderno &amp; Respirazione</option>
+<option value="Batteria, Groove &amp; Lettura Ritmica">Batteria, Groove &amp; Lettura Ritmica</option>
+<option value="Gioco Musicale &amp; Prime Note">Gioco Musicale &amp; Prime Note</option>
+</select>
+</div>
+<div class="field">
+<label for="ageGroup">Fascia d'età</label>
+<select id="ageGroup" name="ageGroup">
+<option value="Bambini (6–10 anni)">Bambini (6–10 anni)</option>
+<option value="Ragazzi (11–17 anni)">Ragazzi (11–17 anni)</option>
+<option value="Adulti (18+ anni)">Adulti (18+ anni)</option>
+</select>
+</div>
+<div class="field full">
+<label>Giorno preferito per la prova</label>
+<div class="days-grid" id="preferredDays" role="group" aria-label="Giorno preferito per la prova">
+<button type="button" class="day-btn is-selected" data-day="Lunedì">Lunedì</button>
+<button type="button" class="day-btn" data-day="Martedì">Martedì</button>
+<button type="button" class="day-btn" data-day="Mercoledì">Mercoledì</button>
+<button type="button" class="day-btn" data-day="Giovedì">Giovedì</button>
+<button type="button" class="day-btn" data-day="Venerdì">Venerdì</button>
+</div>
+<input type="hidden" id="selectedDay" name="selectedDay" value="Lunedì">
+</div>
+<div class="field full">
+<label for="notes">Esperienza o preferenze orarie (facoltativo)</label>
+<textarea id="notes" name="notes" rows="3" placeholder="Es. Zero esperienza precedente, preferenza tardo pomeriggio..."></textarea>
+</div>
+<div class="field full" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+<button type="submit" class="btn-primary">Richiedi lezione di prova</button>
+<span id="summaryHint" style="font-size:.84rem;color:var(--ink-muted)">Giorno selezionato: <strong>Lunedì</strong></span>
+</div>
+<div class="form-feedback full" id="formFeedback" role="status" aria-live="polite"></div>
+</form>
+</div>
+</section>
+</main>
+</div>
+<div class="dv-popup-overlay" id="dvPopup">
+<div class="dv-popup">
+<div class="dv-popup-bar"></div>
+<button type="button" class="dv-popup-close" id="dvPopupClose" aria-label="Chiudi avviso">×</button>
+<div class="dv-popup-content">
+<div class="dv-popup-badge">Informazione Tecnica</div>
+<h2 class="dv-popup-title">Avviso</h2>
+<p class="dv-popup-text">Questo sito è solamente un esempio dimostrativo realizzato a scopo illustrativo.</p>
+<div class="dv-popup-note">Il produttore si astiene dall’utilizzare intenzionalmente brand, marchi o riferimenti reali.</div>
+</div>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const themeBtns=document.querySelectorAll(".theme-toggle-btn");
+const themeLabel=document.querySelector(".theme-label");
+const moonIcons=document.querySelectorAll(".icon-moon");
+const sunIcons=document.querySelectorAll(".icon-sun");
+const savedTheme=localStorage.getItem("vespero_theme");
+const applyTheme=(mode)=>{
+const isDark=mode==="dark";
+root.setAttribute("data-theme",isDark?"dark":"light");
+localStorage.setItem("vespero_theme",isDark?"dark":"light");
+if(themeLabel)themeLabel.textContent=isDark?"Modalità Chiara":"Modalità Scura";
+moonIcons.forEach(el=>el.style.display=isDark?"none":"block");
+sunIcons.forEach(el=>el.style.display=isDark?"block":"none");
+};
+applyTheme(savedTheme==="dark"?"dark":"light");
+themeBtns.forEach(btn=>btn.addEventListener("click",()=>{
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+applyTheme(next);
+}));
+let ticking=false;
+const updateScrollVars=()=>{
+const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+const p=Math.min(1,Math.max(0,window.scrollY/maxScroll));
+root.style.setProperty("--scroll-p",p.toFixed(4));
+ticking=false;
+};
+window.addEventListener("scroll",()=>{
+if(!ticking){window.requestAnimationFrame(updateScrollVars);ticking=true;}
+},{passive:true});
+updateScrollVars();
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add("in-view");obs.unobserve(entry.target);}
+});
+},{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+reveals.forEach(el=>obs.observe(el));
+}else{reveals.forEach(el=>el.classList.add("in-view"));}
+const navLinks=document.querySelectorAll(".rail-link");
+const sections=document.querySelectorAll("main section[id]");
+if("IntersectionObserver" in window&&navLinks.length){
+const secObs=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+const id=entry.target.getAttribute("id");
+navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+id));
+}
+});
+},{threshold:0.35});
+sections.forEach(sec=>secObs.observe(sec));
+}
+let activeInst="tutti";
+let activeAge="tutte";
+const instChips=document.querySelectorAll("[data-filter-inst]");
+const ageChips=document.querySelectorAll("[data-filter-age]");
+const cards=document.querySelectorAll(".course-card");
+const emptyEl=document.getElementById("emptyCourses");
+const filterCourses=()=>{
+let visibleCount=0;
+cards.forEach(card=>{
+const cInst=card.getAttribute("data-inst")||"";
+const cAges=(card.getAttribute("data-age")||"").split(" ");
+const matchInst=activeInst==="tutti"||cInst===activeInst;
+const matchAge=activeAge==="tutte"||cAges.includes(activeAge);
+const show=matchInst&&matchAge;
+card.classList.toggle("is-hidden",!show);
+if(show)visibleCount++;
+});
+if(emptyEl)emptyEl.classList.toggle("show",visibleCount===0);
+};
+instChips.forEach(chip=>chip.addEventListener("click",()=>{
+instChips.forEach(c=>c.classList.remove("is-active"));
+chip.classList.add("is-active");
+activeInst=chip.getAttribute("data-filter-inst");
+filterCourses();
+}));
+ageChips.forEach(chip=>chip.addEventListener("click",()=>{
+ageChips.forEach(c=>c.classList.remove("is-active"));
+chip.classList.add("is-active");
+activeAge=chip.getAttribute("data-filter-age");
+filterCourses();
+}));
+const courseSelect=document.getElementById("courseSelect");
+const pickBtns=document.querySelectorAll(".select-course-btn");
+pickBtns.forEach(btn=>btn.addEventListener("click",()=>{
+const courseName=btn.getAttribute("data-pick");
+pickBtns.forEach(b=>b.classList.remove("picked"));
+btn.classList.add("picked");
+if(courseSelect){
+for(const opt of courseSelect.options){
+if(opt.value===courseName){courseSelect.value=courseName;break;}
+}
+}
+document.getElementById("prova")?.scrollIntoView({behavior:"smooth"});
+}));
+const dayBtns=document.querySelectorAll(".day-btn");
+const selectedDayInput=document.getElementById("selectedDay");
+const summaryHint=document.getElementById("summaryHint");
+dayBtns.forEach(btn=>btn.addEventListener("click",()=>{
+dayBtns.forEach(b=>b.classList.remove("is-selected"));
+btn.classList.add("is-selected");
+const day=btn.getAttribute("data-day")||"Lunedì";
+if(selectedDayInput)selectedDayInput.value=day;
+if(summaryHint)summaryHint.innerHTML="Giorno selezionato: <strong>"+day+"</strong>";
+}));
+const trialForm=document.getElementById("trialForm");
+const formFeedback=document.getElementById("formFeedback");
+if(trialForm&&formFeedback){
+trialForm.addEventListener("submit",(e)=>{
+e.preventDefault();
+const nameVal=document.getElementById("studentName")?.value.trim()||"";
+const emailVal=document.getElementById("studentEmail")?.value.trim()||"";
+const courseVal=courseSelect?.value||"";
+const ageVal=document.getElementById("ageGroup")?.value||"";
+const dayVal=selectedDayInput?.value||"Lunedì";
+if(!nameVal||!emailVal||!emailVal.includes("@")){
+formFeedback.className="form-feedback full show";
+formFeedback.textContent="Inserisci nome, cognome e un indirizzo email valido per prenotare la lezione di prova.";
+return;
+}
+formFeedback.className="form-feedback full show";
+formFeedback.innerHTML="Richiesta registrata per <strong>"+nameVal+"</strong> ("+ageVal+") — corso: <strong>"+courseVal+"</strong>, giorno preferito: <strong>"+dayVal+"</strong>. Ti scriveremo all'indirizzo <strong>"+emailVal+"</strong> per confermare l'orario in aula.";
+});
+}
+const p=document.getElementById("dvPopup"),b=document.getElementById("dvPopupClose"),c=()=>{p.classList.remove("active");document.body.style.overflow=""};
+setTimeout(()=>{p.classList.add("active");document.body.style.overflow="hidden"},1800);
+b.onclick=c;
+p.onclick=e=>{if(e.target===p)c()};
+})();
+</script>
+</body>
+</html>
