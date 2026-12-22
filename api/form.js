@@ -211,7 +211,7 @@ export default async function handler(req, res) {
                     error: 'Le nuove richieste sono temporaneamente sospese.'
                 });
             }
-            const collectionRef = db.collection('form_richieste');
+            const collectionRef = db.collection('richieste_preventivo');
             const newDoc = await collectionRef.add({
                 content: content.trim(),
                 timestamp: admin.firestore.FieldValue.serverTimestamp()
