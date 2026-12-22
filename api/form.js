@@ -44,7 +44,7 @@ async function checkPromoCode(db, rawCode) {
         };
     }
     const snapshot = await db
-        .collection('condici_promozionali')
+        .collection('codici_promozionali')
         .where('codice', '==', code)
         .limit(1)
         .get();
