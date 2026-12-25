@@ -1555,6 +1555,19 @@ if (action === 'delete_support_request') {
             await ref.delete();
             return sendJson(res, 200, { success: true, message: 'Richiesta eliminata' });
         }
+        if (action === 'delete_form_request') {
+            const requestId = body.requestId;
+            if (!validDocumentId(requestId)) {
+                return sendJson(res, 400, { error: 'ID richiesta non valido' });
+            }
+            const ref = db.collection('richieste_preventivo').doc(requestId);
+            const snapshot = await ref.get();
+            if (!snapshot.exists) {
+                return sendJson(res, 404, { error: 'Richiesta non trovata' });
+            }
+            await ref.delete();
+            return sendJson(res, 200, { success: true, message: 'Richiesta eliminata' });
+        }
         if (action === 'update_status') {
             const stato = cleanString(body.stato, 100).toLowerCase();
             if (!STATUS_VALUES.has(stato)) {
