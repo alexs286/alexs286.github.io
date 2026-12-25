@@ -3,6 +3,27 @@ const ALLOWED_ORIGINS = new Set([
     'https://creatorweb.cc',
     'https://www.creatorweb.cc'
 ]);
+
+async function notifyAdmin(subject, text) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.RESEND_FROM_EMAIL;
+    const to = process.env.ADMIN_NOTIFICATION_EMAIL;
+    if (!apiKey || !from || !to) return;
+    try {
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ from, to: [to], subject, text })
+        });
+        if (!response.ok) console.error('Notifica email non inviata:', response.status);
+    } catch (error) {
+        console.error('Notifica email non inviata:', error.message);
+    }
+}
+
 function getFirestoreDb() {
     if (admin.apps.length) {
         return admin.firestore();
@@ -216,6 +237,16 @@ export default async function handler(req, res) {
                 content: content.trim(),
                 timestamp: admin.firestore.FieldValue.serverTimestamp()
             });
+            await notifyAdmin(
+                'Nuova richiesta di preventivo CreatorWeb',
+                [
+                    `Email: ${String(submittedData.email || '-').slice(0, 254)}`,
+                    `Telefono: ${String(submittedData.telefono || '-').slice(0, 50)}`,
+                    `Attività: ${String(submittedData.tipo_attivita || '-').slice(0, 200)}`,
+                    '',
+                    'Apri la pagina privata: https://creatorweb.cc/paginaprivata'
+                ].join('\n')
+            );
             return res.status(200).json({
                 id: newDoc.id,
                 success: true

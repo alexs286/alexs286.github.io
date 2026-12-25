@@ -41,6 +41,27 @@ if (!admin.apps.length) {
 
 const db = admin.firestore();
 
+
+async function notifyAdmin(subject, text) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.RESEND_FROM_EMAIL;
+    const to = process.env.ADMIN_NOTIFICATION_EMAIL;
+    if (!apiKey || !from || !to) return;
+    try {
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ from, to: [to], subject, text })
+        });
+        if (!response.ok) console.error('Notifica email non inviata:', response.status);
+    } catch (error) {
+        console.error('Notifica email non inviata:', error.message);
+    }
+}
+
 function setSecurityHeaders(req, res) {
     const origin = req.headers.origin;
     if (origin === ALLOWED_ORIGIN) res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
@@ -271,7 +292,7 @@ module.exports = async function handler(req, res) {
             return res.status(400).json({ error: 'Tipo e messaggio della richiesta sono obbligatori.' });
         }
 
-        await db.collection('richieste_supporto').add({
+        const requestRef = await db.collection('richieste_supporto').add({
             userId: uid,
             tipo_richiesta: type,
             messaggio: message,
@@ -284,6 +305,18 @@ module.exports = async function handler(req, res) {
             data: admin.firestore.FieldValue.serverTimestamp(),
             stato: 'Da gestire'
         });
+        await notifyAdmin(
+            `Nuova richiesta dashboard CreatorWeb: ${type}`,
+            [
+                `Cliente: ${cleanString(profile.nome, 200)} ${cleanString(profile.cognome, 200)}`.trim(),
+                `Email: ${cleanString(profile.email, 254) || '-'}`,
+                `Sito: ${cleanUrl(profile.url_sito || profile.sito_web, 1000) || '-'}`,
+                '',
+                message,
+                '',
+                'Apri la pagina privata: https://creatorweb.cc/paginaprivata'
+            ].join('\n')
+        );
         return res.status(200).json({ success: true });
     } catch (error) {
         const status = Number.isInteger(error?.status) ? error.status : 500;
